@@ -36,7 +36,7 @@ order: 2                        # Sort position in navigation
 pages: [team, history, ...]     # Order of child pages (... = the rest)
 
 # Page Visibility
-hidden: true                    # Draft: exclude from the published site (page + its subtree)
+hidden: true                    # Hidden: left out of the published site and of `uniweb dev` (page + its subtree)
 hideIn: ['*']                   # Reachable, but hidden from every nav menu
 hideIn: [header]                # Hidden from named nav areas only (header, footer, sidebar, …)
 
@@ -198,15 +198,16 @@ Omit `pages` to auto-discover children. They're sorted by their `order` property
 
 A page has two independent visibility controls. Keep them distinct:
 
-- **`hidden`** — *reachability*. `hidden: true` keeps a page out of the **published site
-  entirely** — it isn't built, routed, or reachable. Use it for drafts / work in progress.
-  It cascades: hiding a folder hides its whole subtree. The page still renders in
-  `uniweb dev` so you can preview it while you work.
+- **`hidden`** — *reachability*. `hidden: true` keeps a page out wherever the site is shown:
+  the **published site**, where it isn't built, routed, or reachable, the app's preview, and
+  `uniweb dev`. Use it for drafts / work in progress. It cascades: hiding a folder hides its
+  whole subtree. To see hidden pages while you work on them, start the dev server with
+  `uniweb dev --hidden`, which shows them marked as hidden.
 - **`hideIn`** — *nav placement*. The page stays routed and reachable; you only control
   which navigation menus list it.
 
 ```yaml
-hidden: true          # Draft — excluded from the published site (and its subtree)
+hidden: true          # Hidden — left out of the published site and of `uniweb dev` (and its subtree)
 hideIn: ['*']         # Reachable by URL, but shown in no nav menu
 hideIn: [header]      # Hidden from specific named nav areas (a list of area names)
 ```
@@ -229,12 +230,14 @@ all**: a 404 page is never listed in navigation to begin with. *(Until 2026-09-1
 ignored for this one page and a "draft" 404 shipped anyway.)*
 
 **A section takes `hidden: true` too**, in its own frontmatter, with the same meaning one level
-down: a draft section. `uniweb dev` renders it, and a published build leaves it out together with
-its child sections — the page itself stays. Sync carries the flag both ways. (It is not the
-`hidden` in a component's `meta.js`, which keeps a component out of the foundation.)
+down: a hidden section is left out together with its child sections — the page itself stays — on
+the published site, in the app's preview, where the eye toggle sets the same flag, and in
+`uniweb dev`. `uniweb dev --hidden` shows it, outlined and labeled as hidden. Sync carries the flag
+both ways. (It is not the `hidden` in a component's `meta.js`, which keeps a component out of the
+foundation.)
 
 Use cases:
-- **Draft / in-progress pages**: `hidden: true` (invisible on the live site; previewable in dev)
+- **Draft / in-progress pages**: `hidden: true` (left out everywhere; `uniweb dev --hidden` shows it)
 - **Landing / thank-you pages** (reached only via a direct link): `hideIn: ['*']`
 - **Legal pages**: `hideIn: [header]` (show only in footer)
 - **Header-only pages**: `hideIn: [footer]` (show only in header)
@@ -342,7 +345,7 @@ Three ways a page is "not for a visitor", and they are not interchangeable:
 | | Built? | Reachable by URL? | In nav? | Intended reader |
 |---|---|---|---|---|
 | `knowledge: true` | never rendered | ✗ | ✗ | an AI agent |
-| `hidden: true` | ✗ (not published) | ✗ | ✗ | nobody yet — it's a draft |
+| `hidden: true` | ✗ (not published) | ✗ | ✗ | nobody yet — it's a draft; `uniweb dev --hidden` shows it |
 | `hideIn: ['*']` | ✓ | ✓ | ✗ | a visitor you send the link to |
 
 ### A site that is nothing but knowledge

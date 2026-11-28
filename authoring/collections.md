@@ -521,7 +521,7 @@ draft: true
 This article won't appear on the site until it's no longer a draft.
 ```
 
-A draft is still a record — it stays in `records/`, and `pnpm dev` shows it, so you can preview it where it will appear. It's left out of what the site delivers: a build for hosting leaves it out of every query. Records without `draft:` are delivered.
+A draft is still a record — it stays in `records/` — but it's left out wherever the site is shown: a build for hosting leaves it out of every query, and so does `uniweb dev`. To preview it where it will appear, start the dev server with `uniweb dev --hidden`. Records without `draft:` are delivered.
 
 This is useful for:
 

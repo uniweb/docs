@@ -408,6 +408,7 @@ uniweb dev --port <n>       # on that port, or not at all
 uniweb dev --status         # print the running dev server's address
 uniweb dev --stop           # stop the running dev server
 uniweb dev --published      # this copy, against the services of the site as published
+uniweb dev --hidden         # also show what is hidden, marked as hidden
 ```
 
 A thin wrapper around the package manager's workspace-filtered `dev` script
@@ -430,6 +431,12 @@ second `uniweb dev` points at it instead of starting another, and `uniweb dev --
 stops it. These know the server `uniweb dev` started, not one started with `vite` in
 the site's folder. `--port <n>` asks for that port and fails when it is taken, rather
 than moving to another.
+
+**What is hidden stays hidden.** A hidden section or page (`hidden: true`) and a draft record
+(`draft: true`) are left out of what `uniweb dev` serves, as they are on the published site and
+in the app's preview, and the dev server says how many it left out. To work on them, start it
+with `uniweb dev --hidden`: it shows them, each hidden section outlined and labeled, and a
+banner on a hidden page, so none passes for part of the published page.
 
 **Against the site as published.** `uniweb dev --published` serves your foundation and
 pages, with live reload, against the services of the site as you published it to the

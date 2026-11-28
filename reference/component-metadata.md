@@ -809,7 +809,7 @@ params: {
 
 | in a section's frontmatter | what it is | a component reads it from |
 |---|---|---|
-| `type`, `id`, `hidden` | the section itself — its section type, its id, and a draft (`hidden: true`) | — |
+| `type`, `id`, `hidden` | the section itself — its section type, its id, and whether it is hidden (`hidden: true`) | — |
 | `query`, `fetch` | the section's data | `content.data`, under the keys `data:` declares |
 | `theme`, `background`, `grid`, `vars`, `sticky`, `underHeader` | the section's own settings, which framework applies — the color context and the background around your component, the section's theme and your component's CSS variables in the page stylesheet, the child layout, whether the section stays in view as the page scrolls, and whether the header lies over it when it opens a page | `block`, when it needs one for its own logic: `useColorContext(block)` for the context (a light or dark logo, say), `<SectionBackground block={block} />` to draw the background itself, `<ChildGrid from={block} />` for the grid, `block.sticky`, `block.underHeader` |
 | `props` | params written as one map | `params` — its keys are merged in |

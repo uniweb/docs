@@ -57,7 +57,7 @@ hideIn: ['*'] # Reachable by URL, but shown in no nav menu
 | ------------------ | ---------------------------------------------------------------------- |
 | `hideIn: ['*']`    | Hide from every nav menu; page stays routed + reachable by URL         |
 | `hideIn: [header]` | Hide from named nav areas only (`header`, `footer`, `sidebar`, …)      |
-| `hidden: true`     | **Different axis** — exclude the page (and its subtree) from the published site (draft) |
+| `hidden: true`     | **Different axis** — leave the page (and its subtree) out of the published site and of `uniweb dev` (draft) |
 
 `hideIn` lists the nav areas to suppress the page from; `'*'` means every area. (The legacy
 `hideInHeader` / `hideInFooter` booleans still work as shorthand for `hideIn: [header]` /

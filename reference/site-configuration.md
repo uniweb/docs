@@ -462,8 +462,10 @@ Rules:
   see them: no `dist/{locale}/` output, no locale-switcher entry, no sitemap
   or `hreflang` references. To visitors, a draft language is indistinguishable
   from an undeclared one.
-- **`uniweb dev` ignores the list** — drafts render normally so you can work
-  on them, the same way `hidden` pages stay previewable in dev.
+- **`uniweb dev` ignores the list** — draft languages render normally so you
+  can work on them. (A language not yet published is work in progress, not
+  hidden: a hidden page or section is left out of `uniweb dev` too, unless
+  it was started with `--hidden`.)
 - **The default language must be published.** A `publishLanguages` that
   excludes the effective default (or an empty list) fails the build with a
   clear error.
