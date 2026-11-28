@@ -434,6 +434,28 @@ background:
 
 Video backgrounds autoplay muted and loop. If you provide an `.mp4`, the runtime also tries `.webm` for better compression where supported.
 
+### Named Backgrounds
+
+A background used on many sections is defined once, in `theme.yml`, and picked by its name:
+
+```yaml
+# theme.yml
+backgrounds:
+  night:
+    gradient: { start: primary-900, end: neutral-950, angle: 160 }
+    surface: dark                  # the theme a section reads in, when it names none
+  team: { image: /images/team.jpg, overlay: 0.4, surface: dark }
+```
+
+```yaml
+---
+type: Hero
+background: night
+---
+```
+
+A definition takes what `background:` takes, in the theme's words, so a rebrand changes every section that uses it; `surface` saves writing `theme: dark` beside it. A section's own `theme:` wins over the surface. A name is lowercase letters, digits and dashes, and never a token or a palette shade, so it can't shadow a color. A foundation may offer backgrounds by name too, its own CSS art included ([foundation configuration](./foundation-config.md#named-backgrounds)); the site's definition of the same name wins. The visual editor can list both.
+
 ## Typography
 
 Configure font families and imports:

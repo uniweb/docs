@@ -282,6 +282,33 @@ This is useful when your foundation has a general-purpose component that should 
 
 ---
 
+## Named Backgrounds
+
+A foundation can offer backgrounds by name, as it offers section types: designed art an author picks for any section with `background: dots`, which follows the section's theme, the scheme and the palette because it is drawn with the section's tokens.
+
+```js
+// src/main.js
+export default {
+  backgrounds: {
+    dots: { label: 'Dot grid', className: 'bg-dots' },            // your own CSS art
+    glow: { label: 'Soft glow', gradient: { start: 'primary-200/40', end: 'transparent', angle: 180 } },
+    night: { label: 'Night', color: 'neutral-950', surface: 'dark' },
+  },
+}
+```
+
+```css
+/* styles.css — drawn behind the section, with its tokens */
+.bg-dots { background-image: radial-gradient(var(--border) 1px, transparent 1px); background-size: 16px 16px; }
+```
+
+- A definition takes what a section's `background:` takes (`color`, `gradient`, `image`, `video`, `overlay`), in the theme's words, and `surface`, the theme the section reads in when it names none, for a background that needs dark text or light.
+- `className` is a class your stylesheet draws on the background's layer, alone or over a color or a gradient. Only a foundation names a class: content and a site's theme hold no CSS.
+- `label`, `description` and `preview` are for the visual editor, which lists your backgrounds; they don't reach a published page.
+- A site's own `theme.yml` `backgrounds:` may define one of the same name, which wins, as a site sets your theme variables ([named backgrounds](./site-theming.md#named-backgrounds)).
+
+---
+
 ## Data Every Section Receives
 
 A section's `content.data` holds the keys its component declares in `meta.js` `data:`. Keys your foundation's [content handlers](../development/content-handlers.md) — or a hook every section uses — read are declared once, in `main.js` `data:`, and every section receives them:
