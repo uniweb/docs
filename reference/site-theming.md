@@ -290,10 +290,11 @@ The following table shows how each semantic token resolves in each context. Thes
 
 | Token | `context-light` | `context-medium` | `context-dark` |
 |-------|-----------------|-------------------|----------------|
-| `--section` | neutral-50 | neutral-100 | neutral-900 |
+| `--section` | neutral-50 | neutral-100 | neutral-950 |
 | `--card` | neutral-100 | neutral-200 | neutral-800 |
+| `--muted` | neutral-200 | neutral-300 | neutral-700 |
 | `--body` | neutral-950 | neutral-950 | neutral-50 |
-| `--subtle` | neutral-600 | neutral-700 | neutral-300 |
+| `--subtle` | neutral-600 | neutral-700 | neutral-400 |
 | `--heading` | neutral-900 | neutral-900 | white |
 | `--link` | primary-600 | primary-600 | primary-400 |
 | `--border` | neutral-200 | neutral-300 | neutral-700 |
