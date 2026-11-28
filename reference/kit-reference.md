@@ -1445,6 +1445,38 @@ function Faq({ content, block }) {
 The block renders with the section, in the page's body, on every lane. Derive it from what the
 section shows, never from words written for it alone, so it cannot drift from the page.
 
+#### A standard record, in one call
+
+A section showing a standard record states it with `recordStructuredData(block, type, record, options)`,
+which maps the record's fields to schema.org for you, with the page's `@id`s and absolute addresses:
+
+| Type | Becomes |
+|---|---|
+| `@std/location` | a `LocalBusiness` (or the `type` you give, such as `Dentist`): its address in parts, geo point and opening hours; an area you serve, a `Place` |
+| `@std/article` | an `Article` (or `BlogPosting`…): headline, author, dates, published by the site's publisher |
+| `@std/event` | an `Event`: dates, status, its place or online address, an offer |
+| `@std/person` | a `Person`: role, bio in words, profiles from the handles |
+| `@std/product` | a `Product`: pictures, price in the `currency` you give, whether it's in stock |
+| `@std/service` | a `Service`, provided by the site's publisher |
+| `@std/testimonial` | a `Review` of the site's publisher, with its rating out of five |
+| `@std/publication` | a `ScholarlyArticle`, `Book`, `Chapter`, `Thesis` or `Report`: authors with affiliation and ORCID, venue, DOI |
+
+```jsx
+import { StructuredData, recordStructuredData } from '@uniweb/kit'
+
+// a record's own page, under [slug]: the record is the page's subject
+<StructuredData data={recordStructuredData(block, '@std/event', content.data.event, { main: true })} />
+
+// a list states each record
+<StructuredData data={content.data.locations.map((place) =>
+  recordStructuredData(block, '@std/location', place, { type: 'Dentist' }))} />
+```
+
+The record is as the section receives it, brief or whole. `options` takes `main` (the record is its
+page's subject), `url` (its own page, when it isn't this one), `type` (a more specific schema.org
+type) and `currency` (an ISO code, for a price). What the record leaves empty is left out, and a type
+with no mapping gives `null`, which `StructuredData` draws as nothing.
+
 ### LabeledImage
 
 A picture with its words drawn over it as text, so it reads in the page's language. A diagram, a screenshot or a map often holds words, and a version of it for each language is a lot to keep. Drawn over it instead, the words are content: a section gives them in a block of the standard type `@std/overlay`, and `uniweb i18n` translates each label's words with the rest of the page. [A Picture in Every Language](../development/words-over-a-picture.md) works through a real case.
