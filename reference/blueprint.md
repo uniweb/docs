@@ -147,14 +147,23 @@ Each integration line in `blueprint.yml` takes:
 | key | means |
 |---|---|
 | `mapping` | required: the mapping, as the foundation names it (`@/vehicle-to-meta`), sent in its scope |
-| `channel` | `file`, `feed`, `email` or `http` |
-| `trigger` | `file` runs `manual`; `feed` runs `on_fetch`; `email` and `http` run `on_create`, `on_match`, `on_change` (once for each change a person makes) or `manual` |
+| `channel` | `file`, `feed`, `email`, `http` or `hook` |
+| `trigger` | `file` runs `manual`; `feed` runs `on_fetch`; `email` and `http` run `on_create`, `on_match`, `on_change` (once for each change a person makes) or `manual`; `hook` runs `on_event`, once for each event the other system posts to it |
 | `label` | its name; the id when absent. The id is lowercase letters, digits and dashes |
 | `filter` | which entries it acts on, `{ where: … }` in the language of [queries](./queries.md) |
-| `enabled` | `true` starts a `file` or `feed` integration switched on, or an `http` one that names a `vendor`. Leave it out for `email` and other `http` lines: the site's owner gives their address in the Solution Owner Console and switches them on there |
+| `enabled` | `true` starts a `file` or `feed` integration switched on, or an `http` one that names a `vendor`. Leave it out for `email` and other `http` lines: the site's owner gives their address in the Solution Owner Console and switches them on there. A `hook` takes no `enabled` at all: it starts switched off, and its owner switches it on there once its signing key is set |
 | `reply` | `http` only: a mapping, named as `mapping` is, through which the endpoint's answer is written back ([Mappings § An `http` reply](./mappings.md#an-http-reply): a `list` reply takes no `path`) |
 | `reply_about` | with a `reply` that writes a list of entries: the field of the reply's type (`section.field`, such as `identity.submission`) that the backend fills with the entry it sent. Nothing in it is a type, so it is sent as written |
 | `vendor` | `http` only: a function the platform runs in place of an address, `'@/courses#grade'`: a compute file the site's foundations carry, named as `mapping` is, then `#` and the function it exports. See [Compute Functions](../web-apps/compute-functions.md) |
+
+A `hook` integration is the other way in: it has an address of its own on the site's backend, where
+the other system posts its events, and each event is written through the line's mapping, which goes
+`direction: in`.
+
+```yaml
+integrations:
+  stock-arrivals: { label: Arrivals from inventory, mapping: '@/stock-arrivals', channel: hook, trigger: on_event }
+```
 
 An address, a URL or a key is never the file's: any other key on a line is refused.
 
