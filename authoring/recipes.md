@@ -717,6 +717,23 @@ Start building with modern tools today.
 
 ---
 
+### Alternating Bands
+
+To give a page rhythm, put every other section on a different theme rather than painting it. `medium` is a band one step off the page, in light and in dark mode, and its cards, borders and links come with it:
+
+```markdown
+---
+type: Features
+theme: medium
+---
+
+# Why teams choose us
+```
+
+For a band in your brand's tint, name a theme of your own in `theme.yml` and pick it the same way, `theme: brand` ([Themes of your own](./theming.md#themes-of-your-own)).
+
+---
+
 ### Section with Background Color
 
 Any section can use a solid color as its background:
@@ -725,7 +742,7 @@ Any section can use a solid color as its background:
 ---
 type: CTA
 theme: dark
-background: "#1e1e2e"
+background: primary-900
 ---
 
 # Ready to Get Started?
@@ -735,8 +752,9 @@ Join thousands of teams already using our platform.
 [Sign Up Free](/signup)
 ```
 
-- You can use hex colors (`#1e1e2e`), CSS color names (`navy`), or theme variables (`var(--primary-900)`).
+- Name a color in your theme's words: a palette shade (`primary-900`, `neutral-100`), or a theme color such as `section` or `card`, which follows dark mode. A hex color (`'#1e1e2e'`, quoted) works too, and stays the same in either appearance.
 - When using a dark background color, set `theme: dark` so the text colors adapt.
+- To alternate bands, prefer a theme (`theme: medium`, above): a background paints behind the section, while a theme also changes the colors of what sits on it.
 
 ---
 
@@ -746,7 +764,8 @@ Join thousands of teams already using our platform.
 ---
 type: Hero
 theme: dark
-background: linear-gradient(135deg, #667eea 0%, #764ba2 100%)
+background:
+  gradient: { start: primary-700, end: primary-950, angle: 135 }
 ---
 
 # Build Something Beautiful
@@ -756,7 +775,7 @@ Modern tools for modern teams.
 [Get Started](/signup)
 ```
 
-- Any CSS gradient works: `linear-gradient(...)`, `radial-gradient(...)`, `conic-gradient(...)`.
+- `start` and `end` take your theme's words, palette shades or theme colors such as `section`, so a rebrand changes the gradient too; `angle` is in degrees, 180 running top to bottom.
 - Combine with `theme: dark` for light text on dark gradients.
 
 ---

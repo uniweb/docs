@@ -268,6 +268,8 @@ Each context defines CSS variables that components use instead of hardcoded colo
 
 ### Customizing Contexts
 
+`light` and `dark` are the scheme's own two: a section pinning one keeps it in either scheme. `medium` follows the scheme: under a dark scheme it takes a version of its own, one step off the dark page (section neutral-900, card neutral-800, muted and border neutral-700), with the dark context's text and links.
+
 Override semantic tokens per context:
 
 ```yaml
@@ -283,6 +285,30 @@ contexts:
 ```
 
 Palette references like `primary-600` resolve to `var(--primary-600)` automatically. Plain CSS values (`white`, `#hex`, `rgb(...)`, `var(...)`) pass through as-is.
+
+`dark:` inside `medium` sets its version under a dark scheme:
+
+```yaml
+contexts:
+  medium:
+    section: neutral-100
+    dark: { section: neutral-800 }
+```
+
+### Surfaces of your own
+
+A name under `contexts:` other than `light`, `medium` and `dark` is a surface of the site's own, which a section picks by name (`theme: brand`). It is built on the site's `light` context, so it sets only what differs; `dark:` gives its version under a dark scheme, built on the site's `dark` context. Without `dark:` it keeps its light version in both schemes, as a section pinned to `light` does.
+
+```yaml
+contexts:
+  brand:
+    section: primary-50
+    card: white
+    border: primary-100
+    dark: { section: primary-950, card: primary-900, border: primary-800 }
+```
+
+A surface's name is lowercase letters, digits and dashes, starting with a letter; it becomes the section's class, `context-brand`. A component reads it with `useColorContext(block)`, which answers `'dark'` for a surface under the dark scheme that has a dark version (and for `medium` there), and `'light'` otherwise.
 
 ### Context Value Mappings
 
@@ -369,29 +395,29 @@ Any CSS `background` value works, including an image. Note that a literal colour
 
 ### Section Backgrounds
 
-Sections can also declare a background in frontmatter, independent of the theme context:
+A band of another color is a context, not a background: `theme: medium`, or a surface of the site's own ([Surfaces of your own](#surfaces-of-your-own)), changes the section's surface and the tokens of what sits on it, and follows the scheme. A background is media or art drawn behind the content, declared in frontmatter:
 
 ```yaml
 ---
 type: CTA
 theme: dark
-background:
-  color: var(--primary-600)
+background: primary-600
 ---
 ```
 
 This gives the section a branded background with all the dark context's text and link colors. The runtime renders the background behind the component — the component doesn't need to know about it.
 
+Its colors are written in the theme's words: a palette shade (`primary-600`, `neutral-900/40` with an opacity) or a semantic token (`section`, `card`, `muted`, `primary`…). A token follows the section's context and the scheme; a palette shade is the same in either scheme. A CSS value (`var(--…)`, a hex color, a CSS gradient) is drawn as written.
+
 Background accepts several formats:
 
 ```yaml
 # Solid color
-background:
-  color: var(--primary-600)
+background: primary-600            # or { color: primary-600 }
 
-# Gradient
+# Gradient: the ends in the theme's words, the angle in degrees
 background:
-  gradient: linear-gradient(135deg, var(--primary-600), var(--primary-800))
+  gradient: { start: primary-600, end: primary-800, angle: 135 }
 
 # Image (shorthand — a path or URL is treated as an image)
 background: /images/hero.jpg

@@ -640,9 +640,9 @@ background:
     opacity: 1                     # draw the colors as written
     gradient:
       angle: 90                    # direction in degrees: 90 runs left to right, 180 top to bottom
-      start: 'rgba(0,0,0,0.8)'     # the color where it starts
+      start: neutral-950/80        # the color where it starts: a palette shade at 80%
       startPosition: 0             # where that color is, in percent
-      end: 'rgba(0,0,0,0)'         # the color where it ends, here transparent
+      end: transparent             # the color where it ends
       endPosition: 60
 ---
 ```

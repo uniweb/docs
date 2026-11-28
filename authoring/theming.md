@@ -219,11 +219,11 @@ Three themes are available by default:
 
 | Theme | Background | Text | Typical use |
 |-------|------------|------|-------------|
-| `light` | White | Dark | Default for most sections |
-| `medium` | Light gray | Dark | Alternating sections for visual rhythm |
-| `dark` | Dark | White | Hero banners, footers, calls to action |
+| `light` | White | Dark | A light band, in either appearance |
+| `medium` | Light gray, and a step off the page in dark mode | Dark, and light in dark mode | Alternating sections for visual rhythm |
+| `dark` | Dark | White | Hero banners, footers, calls to action, in either appearance |
 
-You don't need to set `theme:` on every section. Sections default to `light`. Use `medium` and `dark` strategically to create visual contrast between sections on a page.
+You don't need to set `theme:` on every section: one without it follows the site, light or dark. Use `medium` to alternate bands, since it follows the visitor's choice too, and `dark` for contrast. Each theme brings its own card, border and link colors, so what sits on the band stays readable.
 
 ### Customizing themes
 
@@ -262,6 +262,30 @@ The tokens (`section`, `body`, `subtle`, `border`) are semantic — they describ
 | `border` | Border color |
 
 The values reference your color palettes. For example, `neutral-900` means shade 900 of your neutral color. You can also use `white`, `black`, or any palette shade you've defined.
+
+`medium` has a second version for dark mode, one step off the dark page. Change it with `dark:` inside `medium`:
+
+```yaml
+contexts:
+  medium:
+    section: neutral-100
+    dark: { section: neutral-800 }
+```
+
+### Themes of your own
+
+Name a theme of your own under `contexts:`, such as a band in your brand's tint, and give it `dark:` so it follows dark mode too. It starts from your `light` theme, and from your `dark` one for its dark version, so you set only what differs:
+
+```yaml
+contexts:
+  brand:
+    section: primary-50
+    card: white
+    border: primary-100
+    dark: { section: primary-950, card: primary-900, border: primary-800 }
+```
+
+A section picks it as it picks any theme: `theme: brand`. Without `dark:`, it keeps its light colors in dark mode too, as a section pinned to `light` does.
 
 ---
 
@@ -322,9 +346,9 @@ appearance:
 
 ### How dark mode works
 
-When dark mode is active, all the section themes (`light`, `medium`, `dark`) adjust their colors automatically. You don't need to create separate content for dark mode — the same sections look appropriate in both appearances.
+When dark mode is active, a section that leaves `theme:` unset turns dark, and a `medium` section, or one on a theme of your own with `dark:`, takes its dark version. You don't need to create separate content for dark mode — the same sections look appropriate in both appearances.
 
-A section that leaves `theme:` unset follows the visitor's choice. A section that pins `theme: dark` stays dark in either appearance — which is how a light site can carry one dramatic dark band without fighting the toggle.
+A section that pins `theme: dark` stays dark in either appearance — which is how a light site can carry one dramatic dark band without fighting the toggle — and one that pins `theme: light` stays light.
 
 Your foundation supplies the toggle button itself. Most show a sun/moon button in the header when `allowToggle` is enabled — see [rendering a toggle](../reference/site-theming.md#rendering-a-toggle) if you're building one.
 
@@ -332,7 +356,7 @@ Your foundation supplies the toggle button itself. Most show a sun/moon button i
 
 ## Page Background
 
-By default, the page background is white. Many designs use a tinted background — a light gray, a warm off-white, or a subtle color wash. Set it in `theme.yml`:
+By default, the page background is the sections' own color (`var(--section)`), so it follows dark mode. Many designs use a tinted background — a light gray, a warm off-white, or a subtle color wash. Set it in `theme.yml`:
 
 ```yaml
 background: var(--neutral-100)
@@ -485,11 +509,11 @@ background: var(--neutral-100)
 contexts:
   light:
     section: white
-    fg: neutral-900
+    body: neutral-900
     link: primary-600
   dark:
     section: primary-900
-    fg: white
+    body: white
     link: primary-300
 
 # Typography
