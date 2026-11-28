@@ -235,9 +235,11 @@ See [Site Theming](./site-theming.md) for the full Theme API.
 ### useColorContext
 
 The color context a section renders in — `'light'`, `'medium'` or `'dark'`. A section pinned
-with `theme:` renders in that context; one that follows the site renders in the site's current
-scheme. For a component's own logic that tokens can't cover — a light or dark logo, say — since
-`theme` is a setting of the section, not a param.
+to `light` or `dark` renders in it in either scheme; one that follows the site renders in the
+site's current scheme. `medium` follows the scheme, so it is `'dark'` under a dark one, and a
+surface the site names in `theme.yml` is `'dark'` under a dark scheme where it has a dark version,
+`'light'` otherwise. For a component's own logic that tokens can't cover — a light or dark logo,
+say — since `theme` is a setting of the section, not a param.
 
 ```jsx
 import { useColorContext } from '@uniweb/kit'
@@ -1410,6 +1412,38 @@ It says nothing of its own, so it works in any language. A screen reader hears t
 #### What it costs
 
 A foundation that doesn't import it carries nothing of it. One that does adds about 2 KB, gzipped, and every foundation that imports `Mermaid` has it.
+
+### StructuredData
+
+What a section shows, as schema.org JSON-LD: questions and their answers, an event, a product.
+Framework writes what the site and the page are into each prerendered page's head — the site,
+its publisher, the page and its breadcrumb trail ([site configuration](./site-configuration.md#seo--social-sharing)) —
+so a section states only what its own content means. `StructuredData` adds `@context`, drops
+empty values at every depth, and writes every `<` as `\u003c`, so a field holding `</script>`
+cannot end the script: text decoded from content (`stripTags`) gives the literal `<` back.
+`useStructuredDataIds(block)` gives the `@id`s of the page's nodes (`{ site, publisher, page }`,
+null where the site's address is unknown), for a node to point at.
+
+```jsx
+import { StructuredData, useStructuredDataIds, stripTags } from '@uniweb/kit'
+
+function Faq({ content, block }) {
+  const ids = useStructuredDataIds(block)
+  const faq = {
+    '@type': 'FAQPage',
+    '@id': ids.page,
+    mainEntity: content.items.map((item) => ({
+      '@type': 'Question',
+      name: stripTags(item.title),
+      acceptedAnswer: { '@type': 'Answer', text: stripTags(item.paragraphs.join(' ')) },
+    })),
+  }
+  return <>{/* … the questions, as the design draws them … */}<StructuredData data={faq} /></>
+}
+```
+
+The block renders with the section, in the page's body, on every lane. Derive it from what the
+section shows, never from words written for it alone, so it cannot drift from the page.
 
 ### LabeledImage
 

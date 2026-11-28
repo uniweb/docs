@@ -218,6 +218,10 @@ seo:
   ogTitle: Acme — Build with Components
   ogDescription: The component content platform.
   twitterHandle: '@acme'             # The site's account, as twitter:site
+  publisher:                         # Who the site is for, in its structured data
+    type: LocalBusiness              # a schema.org type; Organization when left out
+    logo: /logo.png
+    profiles: [https://www.instagram.com/acme]
   noindex: false                     # Set true to keep the whole site out of search
   robots:                            # robots.txt contents
     disallow: [/private]
@@ -233,10 +237,11 @@ seo:
 | `seo.ogDescription` | string | Default social description; a page's description or `seo.ogDescription` wins |
 | `seo.twitterHandle` | string | The site's X (Twitter) account, written as `twitter:site` |
 | `seo.noindex` | boolean | Keep the entire site out of search engines (cascades to every page) |
+| `seo.publisher` | object | Who the site is for, stated in every page's structured data: `type`, a schema.org type such as `Organization` (the default), `LocalBusiness`, `Dentist` or `Person`; `name`, the site's name when left out; `logo`; and `profiles`, the addresses of its accounts elsewhere |
 
 **Cascade:** site-level `seo` and `keywords` are *defaults*. Each page overrides any field it sets — the page wins, the site fills the gaps. The social image is the field most worth setting once at the site level. The site's `description` is its home page's: other pages carry their own or none, since one description on every page would describe none of them.
 
-Every page's `<head>` carries **its own** tags — description, canonical, Open Graph, Twitter Card, robots, and `hreflang` alternates on a site in several languages. They are in the prerendered HTML, so crawlers and social unfurlers see them without running JavaScript, and the browser keeps them as a visitor moves between pages. These tags are the framework's: a tag of the same name in `head.html` is replaced. For arbitrary tags beyond these, use [Custom Head Injection](#custom-head-injection).
+Every page's `<head>` carries **its own** tags — description, canonical, Open Graph, Twitter Card, robots, `hreflang` alternates on a site in several languages, and its **structured data**: schema.org JSON-LD stating the site, its publisher (`seo.publisher`), the page and its breadcrumb trail, made from the site's name, address and pages, so there is nothing to write by hand. What a section shows, such as questions and their answers or an event, its section type states ([`<StructuredData>`](./kit-reference.md#structureddata)). A site whose address is unknown states no structured data, as it states no canonical. They are in the prerendered HTML, so crawlers and social unfurlers see them without running JavaScript, and the browser keeps them as a visitor moves between pages. These tags are the framework's: a tag of the same name in `head.html` is replaced. For arbitrary tags beyond these, use [Custom Head Injection](#custom-head-injection).
 
 ### Where the site lives
 
