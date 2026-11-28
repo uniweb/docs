@@ -384,10 +384,11 @@ Delete it. Colored backgrounds are content, not code. Move to frontmatter:
 ---
 type: Features
 theme: light
-background:
-  color: var(--secondary-50)
+background: secondary-50    # a palette shade, in the theme's words
 ---
 ```
+
+When the color is a band the design repeats, name it as a context in `theme.yml` instead (`contexts: { brand: { section: secondary-50, dark: { section: secondary-950 } } }`) and write `theme: brand`: a context also changes the cards, borders and links on it, and follows dark mode.
 
 **Dark mode conditionals:**
 

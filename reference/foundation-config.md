@@ -292,7 +292,7 @@ export default {
   backgrounds: {
     dots: { label: 'Dot grid', className: 'bg-dots' },            // your own CSS art
     glow: { label: 'Soft glow', gradient: { start: 'primary-200/40', end: 'transparent', angle: 180 } },
-    night: { label: 'Night', color: 'neutral-950', surface: 'dark' },
+    night: { label: 'Night', color: 'neutral-950', theme: 'dark' },
   },
 }
 ```
@@ -302,7 +302,7 @@ export default {
 .bg-dots { background-image: radial-gradient(var(--border) 1px, transparent 1px); background-size: 16px 16px; }
 ```
 
-- A definition takes what a section's `background:` takes (`color`, `gradient`, `image`, `video`, `overlay`), in the theme's words, and `surface`, the theme the section reads in when it names none, for a background that needs dark text or light.
+- A definition takes what a section's `background:` takes (`color`, `gradient`, `image`, `video`, `overlay`), in the theme's words, and `theme`, the theme the section reads in when it names none, for a background that needs dark text or light.
 - `className` is a class your stylesheet draws on the background's layer, alone or over a color or a gradient. Only a foundation names a class: content and a site's theme hold no CSS.
 - `label`, `description` and `preview` are for the visual editor, which lists your backgrounds; they don't reach a published page.
 - A site's own `theme.yml` `backgrounds:` may define one of the same name, which wins, as a site sets your theme variables ([named backgrounds](./site-theming.md#named-backgrounds)).

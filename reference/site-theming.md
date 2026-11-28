@@ -295,9 +295,9 @@ contexts:
     dark: { section: neutral-800 }
 ```
 
-### Surfaces of your own
+### Contexts of your own
 
-A name under `contexts:` other than `light`, `medium` and `dark` is a surface of the site's own, which a section picks by name (`theme: brand`). It is built on the site's `light` context, so it sets only what differs; `dark:` gives its version under a dark scheme, built on the site's `dark` context. Without `dark:` it keeps its light version in both schemes, as a section pinned to `light` does.
+A name under `contexts:` other than `light`, `medium` and `dark` is a context of the site's own, which a section picks by name (`theme: brand`). It is built on the site's `light` context, so it sets only what differs; `dark:` gives its version under a dark scheme, built on the site's `dark` context. Without `dark:` it keeps its light version in both schemes, as a section pinned to `light` does.
 
 ```yaml
 contexts:
@@ -308,7 +308,7 @@ contexts:
     dark: { section: primary-950, card: primary-900, border: primary-800 }
 ```
 
-A surface's name is lowercase letters, digits and dashes, starting with a letter; it becomes the section's class, `context-brand`. A component reads it with `useColorContext(block)`, which answers `'dark'` for a surface under the dark scheme that has a dark version (and for `medium` there), and `'light'` otherwise.
+A context's name is lowercase letters, digits and dashes, starting with a letter; it becomes the section's class, `context-brand`. A component reads it with `useColorContext(block)`, which answers `'dark'` under the dark scheme for a context that has a dark version (and for `medium` there), and `'light'` otherwise.
 
 ### Context Value Mappings
 
@@ -370,7 +370,7 @@ theme:
 |-----|--------------------|------------------------------|
 | `mode` | — (a section's own) | Pins its color context |
 | `colors` | `colors` | A palette, with shades generated as for the site (`--primary-500`, …) |
-| `contexts` | `contexts` | Token overrides per context. A pinned section uses its own context's; one that follows the site uses `light` under a light scheme and `dark` under a dark one |
+| `contexts` | `contexts` | Token overrides per context. A section pinned to `light` or `dark` uses its own context's; one that follows the site uses `light` under a light scheme and `dark` under a dark one; one pinned to a context that follows the scheme (`medium`, a site's own with `dark:`) uses its context's map under a light scheme and the `dark:` inside it under a dark one |
 | `vars` | `vars` | The foundation's variables; a `{ light, dark }` value follows the context |
 | any other key | — | A token in any context — the short form for a section with one context |
 
@@ -395,7 +395,7 @@ Any CSS `background` value works, including an image. Note that a literal colour
 
 ### Section Backgrounds
 
-A band of another color is a context, not a background: `theme: medium`, or a surface of the site's own ([Surfaces of your own](#surfaces-of-your-own)), changes the section's surface and the tokens of what sits on it, and follows the scheme. A background is media or art drawn behind the content, declared in frontmatter:
+A band of another color is a context, not a background: `theme: medium`, or a context of the site's own ([Contexts of your own](#contexts-of-your-own)), changes the section's color and the tokens of what sits on it, and follows the scheme. A background is media or art drawn behind the content, declared in frontmatter:
 
 ```yaml
 ---
@@ -443,8 +443,8 @@ A background used on many sections is defined once, in `theme.yml`, and picked b
 backgrounds:
   night:
     gradient: { start: primary-900, end: neutral-950, angle: 160 }
-    surface: dark                  # the theme a section reads in, when it names none
-  team: { image: /images/team.jpg, overlay: 0.4, surface: dark }
+    theme: dark                    # the theme a section reads in, when it names none
+  team: { image: /images/team.jpg, overlay: 0.4, theme: dark }
 ```
 
 ```yaml
@@ -454,7 +454,7 @@ background: night
 ---
 ```
 
-A definition takes what `background:` takes, in the theme's words, so a rebrand changes every section that uses it; `surface` saves writing `theme: dark` beside it. A section's own `theme:` wins over the surface. A name is lowercase letters, digits and dashes, and never a token or a palette shade, so it can't shadow a color. A foundation may offer backgrounds by name too, its own CSS art included ([foundation configuration](./foundation-config.md#named-backgrounds)); the site's definition of the same name wins. The visual editor can list both.
+A definition takes what `background:` takes, in the theme's words, so a rebrand changes every section that uses it; its `theme` saves writing `theme: dark` beside it. A section's own `theme:` wins over the surface. A name is lowercase letters, digits and dashes, and never a token or a palette shade, so it can't shadow a color. A foundation may offer backgrounds by name too, its own CSS art included ([foundation configuration](./foundation-config.md#named-backgrounds)); the site's definition of the same name wins. The visual editor can list both.
 
 ## Typography
 

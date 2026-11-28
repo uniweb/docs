@@ -88,21 +88,20 @@ Want a branded section with your primary color?
 ---
 type: CTA
 theme: dark
-background:
-  color: var(--primary-600)
+background: primary-600     # a palette shade, in the theme's words
 ---
 ```
 
-Want a subtle tinted section to break up a long page?
+Want a subtle band to break up a long page? That's a context, not a background: `medium` sits one step off the page in light mode and in dark mode, and its cards, borders and links come with it.
 
 ```yaml
 ---
 type: Features
-theme: light
-background:
-  color: var(--secondary-50)
+theme: medium
 ---
 ```
+
+A band in your brand's tint is a context you name in `theme.yml`, with its dark version (`contexts: { brand: { section: primary-50, dark: { section: primary-950 } } }`), and a section picks it with `theme: brand`.
 
 In each case, the component adapts. You choose the environment; the theming system handles legibility.
 

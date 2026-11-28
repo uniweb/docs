@@ -16,7 +16,7 @@ Uniweb theming has two independent axes: **section context** and **site scheme**
 
 A section's context answers: **what's behind the content here?**
 
-Three contexts exist: `light`, `medium`, `dark`. They represent legibility environments. A dark photo behind content needs light text. A white card needs dark text. The context sets every semantic token for that section:
+Three contexts are built in, `light`, `medium` and `dark`, and a site can name more in `theme.yml` (`contexts: { brand: … }`). They represent legibility environments. A dark photo behind content needs light text. A white card needs dark text. The context sets every semantic token for that section:
 
 ```html
 <section class="context-light" id="section-hero">
@@ -29,6 +29,8 @@ Three contexts exist: `light`, `medium`, `dark`. They represent legibility envir
 ```
 
 The runtime reads `theme:` from frontmatter, renders the background, and applies the matching context class. Components use semantic tokens (`text-heading`, `bg-card`) and adapt without conditional logic.
+
+`light` and `dark` are the scheme's own two: a section that pins one keeps it in either scheme. Every other context follows the scheme, with a version for each: `medium` sits one step off the page in both, and a site's own takes the `dark:` version `theme.yml` gives it, or keeps its light version in both when it gives none.
 
 ### Site scheme: the global preference
 
@@ -52,6 +54,8 @@ When the scheme is dark, sections that don't declare an explicit context get dar
 |------------------------------|-------------|-------------|
 | Section with `theme: light`  | Light tokens (typical) | Light tokens — bright section on dark site |
 | Section with `theme: dark`   | Dark tokens — dramatic section on light site | Dark tokens (typical) |
+| Section with `theme: medium` | Medium tokens — a band one step off the page | Medium's dark version — a band one step off the dark page |
+| Section with a site's own (`theme: brand`) | Its tokens | Its `dark:` version, or its light one when it has none |
 | Section with no `theme:`     | Light tokens (default) | Dark tokens (follows scheme) |
 
 A dark-scheme site can have a bright CTA. A light-scheme site can have a dramatic dark hero. Context and scheme are independent.
@@ -112,7 +116,8 @@ Each context has a CSS class that sets semantic token values on the element:
 ```css
 .context-light { --heading: var(--neutral-900); --body: var(--neutral-950); --section: var(--neutral-50); ... }
 .context-medium { --heading: var(--neutral-900); --body: var(--neutral-950); --section: var(--neutral-100); ... }
-.context-dark { --heading: white; --body: var(--neutral-50); --section: var(--neutral-900); ... }
+.context-dark { --heading: white; --body: var(--neutral-50); --section: var(--neutral-950); ... }
+.context-brand { ... }   /* a context the site names in theme.yml */
 ```
 
 ### Scheme class on :root
@@ -120,10 +125,11 @@ Each context has a CSS class that sets semantic token values on the element:
 When the site scheme is dark, a class is applied to the document root:
 
 ```css
-.scheme-dark { --heading: white; --body: var(--neutral-50); --section: var(--neutral-900); ... }
+.scheme-dark { --heading: white; --body: var(--neutral-50); --section: var(--neutral-950); ... }
+.scheme-dark .context-medium { --section: var(--neutral-900); --card: var(--neutral-800); ... }
 ```
 
-This shifts the `:root` defaults. Elements that don't have a context class inherit these shifted values.
+This shifts the `:root` defaults. Elements that don't have a context class inherit these shifted values. A context that follows the scheme gets its dark version from a rule of its own, `.scheme-dark .context-<name>`, which outweighs its class.
 
 ### Auto section (no context class)
 
@@ -139,7 +145,7 @@ An Auto section has no context class on its `<section>` element. It inherits tok
 
 ### Pinned section (context class)
 
-A pinned section has a `context-{theme}` class that sets tokens directly on the `<section>`. This overrides `:root` inheritance — the section stays fixed:
+A pinned section has a `context-{theme}` class that sets tokens directly on the `<section>`. This overrides `:root` inheritance — a section pinned to `light` or `dark` stays fixed, and one pinned to a context that follows the scheme takes its dark version under `.scheme-dark`:
 
 ```html
 <!-- Pinned to dark — stays dark regardless of scheme -->
@@ -198,7 +204,8 @@ theme:
 | Section | Rule(s) in the page stylesheet |
 |---|---|
 | No `theme:` values | none |
-| Pinned (`light` / `medium` / `dark`) | one rule: the palette, the variables, the tokens beside `mode`, then its own context's tokens and variables — the context's win |
+| Pinned to `light` or `dark` | one rule: the palette, the variables, the tokens beside `mode`, then its own context's tokens and variables — the context's win |
+| Pinned to a context that follows the scheme (`medium`, a site's own with `dark:`; `block.themeFollowsScheme`) | the palette, the variables and the tokens beside `mode` in one rule; its context's map under a light scheme, and the `dark:` inside it under `.scheme-dark` (and the system's dark query), as an Auto section's `light` and `dark` are — so a light band an author colored never sits on the dark version's light text |
 | Auto | the palette, the variables and the tokens beside `mode` in one rule; `contexts.light` under a light scheme, `contexts.dark` under `.scheme-dark` (and the system's dark query, above) |
 
 A context the section's mode does not use stays in the file and applies again if the mode changes back — nothing is cleaned up.

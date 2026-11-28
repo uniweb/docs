@@ -237,7 +237,7 @@ See [Site Theming](./site-theming.md) for the full Theme API.
 The color context a section renders in — `'light'`, `'medium'` or `'dark'`. A section pinned
 to `light` or `dark` renders in it in either scheme; one that follows the site renders in the
 site's current scheme. `medium` follows the scheme, so it is `'dark'` under a dark one, and a
-surface the site names in `theme.yml` is `'dark'` under a dark scheme where it has a dark version,
+context the site names in `theme.yml` is `'dark'` under a dark scheme where it has a dark version,
 `'light'` otherwise. For a component's own logic that tokens can't cover — a light or dark logo,
 say — since `theme` is a setting of the section, not a param.
 
