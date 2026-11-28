@@ -222,8 +222,9 @@ An `http` integration may read the other system's answer back through an **inbou
   the one sent (a reference pinned to that type), and the engine fills it, so the mapping doesn't
   write it.
 
-A `set` can't read a reply. A reply mapping that breaks these isn't caught by `register`: the
-integration lists the problem and stays switched off until it's fixed.
+A `set` can't read a reply, and a push and a build refuse a reply mapping that goes out or is a
+`set`. The rest of these rules isn't caught by `register` or a push: the integration lists the
+problem and stays switched off until it's fixed.
 
 ## What `register` checks, and what it doesn't
 
@@ -234,10 +235,13 @@ Two kinds of problems surface only later:
 
 - **Per entry, when a run reads the data:** a value missing from a `lookup`, a date that doesn't
   match its pattern, several values where one is held. That entry fails, and the run says why.
-- **The integration's rules:** whether a mapping fits its channel (a `feed` needs an outbound
-  `list`, an `email` or `http` message an outbound `document`), and whether a reply mapping fits
-  [its reply](#an-http-reply). These belong to the [integration](./blueprint.md#integrations), which lists its
-  problems and can't be switched on until they're fixed.
+- **A reply's other rules, when your engine starts:** whether a reply mapping keeps the rest of
+  [its reply's rules](#an-http-reply). The [integration](./blueprint.md#integrations) lists the problem
+  and can't be switched on until it's fixed.
+
+Whether a mapping fits its integration's channel is checked sooner: a push and a build refuse a
+line whose mapping doesn't fit, or whose reply isn't an inbound `document` or `list`
+([Integrations](./blueprint.md#integrations)).
 
 ## Two complete mappings
 

@@ -146,13 +146,13 @@ Each integration line in `blueprint.yml` takes:
 
 | key | means |
 |---|---|
-| `mapping` | required: the mapping, as the foundation names it (`@/vehicle-to-meta`), sent in its scope. Its `direction` and `shape` fit the channel: a `feed` takes an outbound `list` mapping, an `email` or `http` line an outbound `document`, and a `hook` an inbound `list`. A push and a build refuse a line whose mapping doesn't fit, naming it, as does `uniweb doctor`: a site's backend would install it switched off, and it could never be switched on |
+| `mapping` | required: the mapping, as the foundation names it (`@/vehicle-to-meta`), sent in its scope. Its `direction` and `shape` fit the channel: a `feed` takes an outbound `list` mapping, an `email` or `http` line an outbound `document`, a `hook` an inbound `list`, and a `file` line any mapping, importing through an inbound one and exporting through an outbound one. A push and a build refuse a line whose mapping doesn't fit, naming it, and `uniweb doctor` reports it |
 | `channel` | `file`, `feed`, `email`, `http` or `hook` |
 | `trigger` | `file` runs `manual`; `feed` runs `on_fetch`; `email` and `http` run `on_create`, `on_match`, `on_change` (once for each change a person makes) or `manual`; `hook` runs `on_event`, once for each event the other system posts to it |
 | `label` | its name; the id when absent. The id is lowercase letters, digits and dashes |
 | `filter` | which entries it acts on, `{ where: … }` in the language of [queries](./queries.md) |
 | `enabled` | `true` starts a `file` or `feed` integration switched on, or an `http` one that names a `vendor`. Leave it out for `email` and other `http` lines: the site's owner gives their address in the Solution Owner Console and switches them on there. A `hook` takes no `enabled` at all: it starts switched off, and its owner switches it on there once its signing key is set |
-| `reply` | `http` only: a mapping, named as `mapping` is, through which the endpoint's answer is written back ([Mappings § An `http` reply](./mappings.md#an-http-reply): a `list` reply takes no `path`) |
+| `reply` | `http` only: an inbound `document` or `list` mapping, named as `mapping` is, through which the endpoint's answer is written back ([Mappings § An `http` reply](./mappings.md#an-http-reply): a `list` reply takes no `path`). A push and a build refuse one that goes out or is a `set` |
 | `reply_about` | with a `reply` that writes a list of entries: the field of the reply's type (`section.field`, such as `identity.submission`) that the backend fills with the entry it sent. Nothing in it is a type, so it is sent as written |
 | `vendor` | `http` only: a function the platform runs in place of an address, `'@/courses#grade'`: a compute file the site's foundations carry, named as `mapping` is, then `#` and the function it exports. See [Compute Functions](../web-apps/compute-functions.md) |
 
