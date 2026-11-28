@@ -146,7 +146,7 @@ Each integration line in `blueprint.yml` takes:
 
 | key | means |
 |---|---|
-| `mapping` | required: the mapping, as the foundation names it (`@/vehicle-to-meta`), sent in its scope |
+| `mapping` | required: the mapping, as the foundation names it (`@/vehicle-to-meta`), sent in its scope. Its `direction` and `shape` fit the channel: a `feed` takes an outbound `list` mapping, an `email` or `http` line an outbound `document`, and a `hook` an inbound `list`. A line whose mapping doesn't fit is installed switched off and can't be switched on, and its owner can only remove it, so check the mapping before you push |
 | `channel` | `file`, `feed`, `email`, `http` or `hook` |
 | `trigger` | `file` runs `manual`; `feed` runs `on_fetch`; `email` and `http` run `on_create`, `on_match`, `on_change` (once for each change a person makes) or `manual`; `hook` runs `on_event`, once for each event the other system posts to it |
 | `label` | its name; the id when absent. The id is lowercase letters, digits and dashes |
@@ -157,8 +157,10 @@ Each integration line in `blueprint.yml` takes:
 | `vendor` | `http` only: a function the platform runs in place of an address, `'@/courses#grade'`: a compute file the site's foundations carry, named as `mapping` is, then `#` and the function it exports. See [Compute Functions](../web-apps/compute-functions.md) |
 
 A `hook` integration is the other way in: it has an address of its own on the site's backend, where
-the other system posts its events, and each event is written through the line's mapping, which goes
-`direction: in`.
+the other system posts its events, and each event is written through the line's mapping, an inbound
+`list` mapping. It starts switched off: in the Solution Owner Console its owner gives the key the
+other system signs its events with, in Standard Webhooks' form (`whsec_` and base64), or has the
+backend make one, shown once, and then switches it on.
 
 ```yaml
 integrations:
@@ -166,6 +168,11 @@ integrations:
 ```
 
 An address, a URL or a key is never the file's: any other key on a line is refused.
+
+A blueprint line ships an integration preinstalled. Once the backend has started, its
+administrators add and remove integrations themselves in the Solution Owner Console. When it runs,
+an integration acts as an account of its own, holding what its mappings need, so no `access` line
+names it.
 
 ## When it applies
 
