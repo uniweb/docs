@@ -971,12 +971,13 @@ A section draws an icon with kit's `<Icon>`. Where the icon comes from decides h
 **An icon your own code draws** is imported, so it is in the page from the first render, with nothing to fetch:
 
 ```jsx
-import arrowRight from '@uniweb/icons/families/lu/arrow-right.js'
+import { LuArrowRight, LuMapPin } from '@uniweb/icons/lu'
 
-<Icon svg={arrowRight} size="16" />
+<LuArrowRight size={16} />
+<LuMapPin className="text-link" />    // size defaults to 1em
 ```
 
-`@uniweb/icons` holds Lucide (`lu`), Heroicons v1 and v2 (`hi`, `hi2`) and Feather (`fi`): the drawings the corpus serves, one module per icon, named as the corpus spells them (`building2.js`). Add it to the foundation's dependencies. For another family, import its SVG as a string from that family's own package and pass it as `svg`, or draw that package's own component.
+`@uniweb/icons` holds Lucide (`@uniweb/icons/lu`), Heroicons v1 and v2 (`/hi`, `/hi2`) and Feather (`/fi`), each icon a component under its react-icons name, so moving from `react-icons/lu` is a change of path. They are the drawings an author's named icons show (`lu-arrow-right`), drawn by kit's `Icon`, which takes `size`, `color` and `className`; a build keeps only the icons you import. Each family has its own path because a prefix can name two of them: `HiArrowDown` is in Heroicons v1 and v2, as two different drawings. Add `@uniweb/icons` to the foundation's dependencies. For the drawing itself, as a string (an icon map, a data attribute), import one module per icon: `import arrowRight from '@uniweb/icons/families/lu/arrow-right.js'`, then `<Icon svg={arrowRight} />`. For another family, use that family's own package.
 
 A name your code writes itself (`<Icon icon="lu-arrow-right" />`) works too, but it is fetched like an author's: until the browser has it, a prerendered page can show an empty box in its place.
 

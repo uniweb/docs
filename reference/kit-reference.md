@@ -1605,10 +1605,10 @@ Renders icons from multiple sources: library icons, URLs, direct SVG, or built-i
 
 ```jsx
 import { Icon } from '@uniweb/kit'
-import house from '@uniweb/icons/families/lu/house.js'
+import { LuHouse } from '@uniweb/icons/lu'
 
 // An icon your code draws: imported, so it is in the page from the first render
-<Icon svg={house} />
+<LuHouse size={20} />            // drawn by this component; size defaults to 1em
 
 // A name, as an author writes one: its drawing is fetched from the icon corpus
 <Icon icon="lu-house" />         // dash format
