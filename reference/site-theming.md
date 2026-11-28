@@ -52,7 +52,7 @@ Every key is optional — an empty `theme.yml` (or none) yields an all-defaults 
 | `inline` | `{ accent?, callout?, muted?, … }` | Inline text-style definitions; merged over framework defaults property by property. |
 | `vars` | `{ <name>: value \| { light, dark } }` | **Foundation** variable overrides (e.g. `header-height`) — a separate concept from color palettes. |
 | `code` | `{ background, foreground, keyword, … }` | Syntax-highlighting colors. |
-| `background` | CSS value string | Site-level page background. |
+| `background` | a color in the theme's words, a CSS value, or `{ light, dark }` | The page behind the sections; `section` when unset. |
 
 ### Derived at build time (never authored, never stored)
 
@@ -380,16 +380,26 @@ A component's own CSS variables — the ones its `meta.js` declares in `vars:` �
 
 ### Page Background
 
-The page behind your sections. It defaults to `var(--section)` — the same token the sections use — so the canvas matches what sits on it and follows the visitor's light/dark choice without you doing anything.
+The page behind your sections. It defaults to `section`, the token the sections use, so the canvas matches what sits on it and follows the visitor's light/dark choice without you doing anything.
 
-You only need to set it when you want the page to differ from its sections:
+Set it when you want the page to differ from its sections. It takes what a section's background color takes:
 
 ```yaml
-# theme.yml
-background: linear-gradient(180deg, var(--section), var(--muted))
+# theme.yml — one of:
+background: muted          # a token: follows light and dark, as it does in a section
+background: primary-50     # a palette shade, or neutral-900/40 with an opacity
+background: linear-gradient(180deg, var(--section), var(--muted))   # any CSS value, an image's url() included
 ```
 
-Any CSS `background` value works, including an image. Note that a literal colour will not change with the scheme — use a token, or a `light-dark()` value, if the page should follow it.
+A token follows the scheme. A palette shade or a CSS color is the same in light and dark, so on a site with a dark scheme give the page one for each, as `vars` take one:
+
+```yaml
+background:
+  light: primary-50
+  dark: primary-950
+```
+
+The dark one is used only on a site with a dark scheme (*Appearance*, below).
 
 **Why this exists as its own setting.** Sections paint themselves, so a page whose sections run the full width has no visible canvas at all. A layout with columns does: a documentation shell paints its rails and its article, and the space between them is the page.
 
