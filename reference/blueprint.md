@@ -146,7 +146,7 @@ Each integration line in `blueprint.yml` takes:
 
 | key | means |
 |---|---|
-| `mapping` | required: the mapping, as the foundation names it (`@/vehicle-to-meta`), sent in its scope. Its `direction` and `shape` fit the channel: a `feed` takes an outbound `list` mapping, an `email` or `http` line an outbound `document`, and a `hook` an inbound `list`. A line whose mapping doesn't fit is installed switched off and can't be switched on, and its owner can only remove it, so check the mapping before you push |
+| `mapping` | required: the mapping, as the foundation names it (`@/vehicle-to-meta`), sent in its scope. Its `direction` and `shape` fit the channel: a `feed` takes an outbound `list` mapping, an `email` or `http` line an outbound `document`, and a `hook` an inbound `list`. A push and a build refuse a line whose mapping doesn't fit, naming it, as does `uniweb doctor`: a site's backend would install it switched off, and it could never be switched on |
 | `channel` | `file`, `feed`, `email`, `http` or `hook` |
 | `trigger` | `file` runs `manual`; `feed` runs `on_fetch`; `email` and `http` run `on_create`, `on_match`, `on_change` (once for each change a person makes) or `manual`; `hook` runs `on_event`, once for each event the other system posts to it |
 | `label` | its name; the id when absent. The id is lowercase letters, digits and dashes |
