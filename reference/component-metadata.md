@@ -259,6 +259,66 @@ Whatever you pick describes the **kind of section** — not the kind of site it
 suits. A genre like `marketing` or `docs` belongs to a template, not to a
 section type.
 
+#### Standard settings
+
+The families most foundations have also name the settings that choose a
+section's arrangement, so an author picks a hero's arrangement with the same
+words in every foundation. A type follows one by declaring a param of that name
+in its `meta.js`, with the values it offers: fewer of them, or values of its own
+beside them.
+
+- `layout` is the arrangement, with values of each family's own, below.
+- `side: right | left` is where the picture sits, beside the words.
+- `columns: 2 | 3 | 4` is how many across.
+- `align: left | center` is how the words are aligned.
+- `picture: portrait | landscape | square | round` is a picture's shape.
+
+Among `layout`'s values, `beside` is the picture beside the words, `stacked`
+one above the other, centred, and `over` the words over the picture, in every
+family that has them.
+
+<!-- family-settings:begin — generated, do not edit by hand -->
+
+| Family | `layout` | With |
+|--------|----------|------|
+| `hero` | `over` · `beside` · `stacked` · `grid` · `text` | `side`, `align` |
+| `rich-text` | `narrow` · `wide` · `contents` | — |
+| `faq` | `accordion` · `columns` · `list` | — |
+| `card-grid` | `cards` · `tiles` · `icons` · `list` | `columns` |
+| `team` | `portraits` · `cards` · `list` | `columns`, `picture` |
+| `features` | `grid` · `list` · `alternating` · `cards` | `columns`, `side` |
+| `testimonials` | `grid` · `lead` · `slider` · `beside` | — |
+| `spotlight` | `beside` · `stacked` · `over` | `side`, `picture` |
+| `cta` | `band` · `beside` · `card` · `centered` · `over` | — |
+| `contact` | `alone` · `beside` · `over` · `stacked` | `side` |
+| `header` | `right` · `center` · `left` · `split` · `below` | — |
+| `footer` | `columns` · `band` · `row` | — |
+
+<!-- family-settings:end -->
+
+```js
+// sections/Hero/meta.js
+export default {
+  params: {
+    layout: {
+      type: 'select',
+      options: [
+        { value: 'over', label: 'Words over the picture' },
+        { value: 'beside', label: 'Picture beside the words' },
+        { value: 'text', label: 'Words alone' },
+      ],
+      default: 'over',
+    },
+  },
+}
+```
+
+Each value's label, in an author's words, is in the family's `settings` in
+`@uniweb/schemas/families`, beside its `definition`, a phrase that tells it
+apart from the families near it. Editors and agents read them, and nothing on a
+published page does: a section holds its value as it holds any param's
+(`layout: beside`).
+
 ---
 
 ### Content

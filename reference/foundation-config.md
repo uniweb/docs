@@ -265,6 +265,54 @@ The build generates theme CSS with the site's values. These override the foundat
 /* --shadow keeps its foundation default since the site didn't override it */
 ```
 
+### Standard look variables
+
+A site's look moves the same few ways in almost every foundation: how round its
+corners are, how strong its shadows, how much room its sections leave, how large
+its headings and how open its lines. Uniweb names those variables, so an author
+who changes foundation finds the same settings, an agent knows them without
+reading the foundation, and an editor shows them the same way everywhere. A
+foundation follows one by declaring a variable of that name, and may declare
+none.
+
+<!-- looks:begin — generated, do not edit by hand -->
+
+| Variable | What it changes | Steps |
+|----------|-----------------|-------|
+| `shape` | How round the corners of cards, pictures and buttons are | `0` Square · `0.5` Sharp · `1` Soft (default) · `2` Round |
+| `depth` | How strong the shadows are | `0` None · `0.6` Light · `1` Medium (default) · `1.5` Strong |
+| `space` | How much room sections leave around their content | `0.75` Compact · `1` Comfortable (default) · `1.33` Spacious |
+| `type-headings` | How large the headings are | `0.8` Modest · `1` Standard (default) · `1.25` Dramatic |
+| `type-lines` | How much room there is between lines of text | `0.9` Tight · `1` Normal (default) · `1.12` Relaxed |
+
+<!-- looks:end -->
+
+Each step is a number the foundation multiplies its own sizes by. At the
+default, `1`, the foundation keeps its own design, and a step moves it in
+proportion:
+
+```js
+// src/main.js
+export const vars = {
+  shape: {
+    type: 'select',
+    options: ['0', '0.5', '1', '2'],
+    default: '1',
+    description: 'How round the corners of cards, pictures and buttons are',
+  },
+}
+```
+
+```css
+.card {
+  border-radius: calc(1.25rem * var(--shape, 1));
+}
+```
+
+A site then writes `shape: 2` in `theme.yml` under `vars:`. The list, with each
+step's label, is `LOOKS` in `@uniweb/schemas/looks`, and the labels' translations
+are in `@uniweb/schemas/locales/`.
+
 ---
 
 ## Default Section Type
