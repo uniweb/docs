@@ -912,6 +912,8 @@ options: [
 ]
 ```
 
+A param's choices are always `options`. `enum` is how a [data field](#inline-field-map-field-types-keyed-object-form) lists its values, and the foundation build stops on a param that declares it, naming the `options` to write instead.
+
 ---
 
 ### Vars
