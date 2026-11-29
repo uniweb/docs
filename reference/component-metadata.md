@@ -245,8 +245,8 @@ your sections resolved to and what it would suggest for the rest.
 | Group | Families |
 |-------|----------|
 | **Opening** — say what this page is | `hero` · `profile` · `statement` · `announcement` · `countdown` · `marquee` · `canvas` |
-| **Explaining** — your own words and pictures | `article` · `rich-text` · `story` · `editorial` · `figure` · `gallery` · `video` · `code-block` · `callout` · `steps` · `process` · `roadmap` · `faq` |
-| **Listing** — show many of something | `card-grid` · `team` · `products` · `jobs` · `schedule` · `menu` · `social-feed` · `changelog` · `downloads` · `bibliography` · `teaser` · `recommendations` |
+| **Explaining** — your own words and pictures | `article` · `detail` · `rich-text` · `story` · `editorial` · `figure` · `gallery` · `video` · `code-block` · `callout` · `steps` · `process` · `roadmap` · `faq` |
+| **Listing** — show many of something | `card-grid` · `team` · `products` · `services` · `jobs` · `schedule` · `menu` · `social-feed` · `changelog` · `downloads` · `bibliography` · `teaser` · `recommendations` |
 | **Convincing** — evidence and proof | `features` · `testimonials` · `evidence` · `logo-cloud` · `integrations` · `spotlight` · `hotspots` · `pricing` · `stats` · `metrics` · `data-table` · `comparison` |
 | **Acting** — get the visitor to do something | `cta` · `contact` · `newsletter` · `booking` · `wizard` · `quiz` · `calculator` · `estimate` · `search` · `auth` · `paywall` · `app` |
 | **Navigating** — help them get around | `header` · `footer` · `pathways` · `toc` |
