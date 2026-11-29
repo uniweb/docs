@@ -281,11 +281,11 @@ it. A size it fixes stays fixed, which is right where its design needs it.
 
 | Variable | What it changes | Steps |
 |----------|-----------------|-------|
-| `shape` | How round the corners of cards, pictures and buttons are | `0` Square · `0.5` Sharp · `1` Soft (default) · `2` Round |
-| `depth` | How strong the shadows are | `0` None · `0.6` Light · `1` Medium (default) · `1.5` Strong |
-| `space` | How much room sections leave around their content | `0.75` Compact · `1` Comfortable (default) · `1.33` Spacious |
-| `type-headings` | How large the headings are | `0.8` Modest · `1` Standard (default) · `1.25` Dramatic |
-| `type-lines` | How much room there is between lines of text | `0.9` Tight · `1` Normal (default) · `1.12` Relaxed |
+| `shape` | How round the corners of cards, pictures and buttons are, from square to round | `0` Square · `0.5` Sharp · `1` Soft (default) · `2` Round |
+| `depth` | How strong the shadows are, from none to strong | `0` None · `0.6` Light · `1` Medium (default) · `1.5` Strong |
+| `space` | How much room sections leave around their content, from compact to spacious | `0.75` Compact · `1` Comfortable (default) · `1.33` Spacious |
+| `type-headings` | How large the headings are, from modest to dramatic | `0.8` Modest · `1` Standard (default) · `1.25` Dramatic |
+| `type-lines` | How much room there is between lines of text, from tight to relaxed | `0.9` Tight · `1` Normal (default) · `1.12` Relaxed |
 
 <!-- looks:end -->
 
@@ -300,7 +300,7 @@ export const vars = {
     type: 'select',
     options: ['0', '0.5', '1', '2'],
     default: '1',
-    description: 'How round the corners of cards, pictures and buttons are',
+    description: 'How round the corners of cards, pictures and buttons are, from square to round',
   },
 }
 ```
