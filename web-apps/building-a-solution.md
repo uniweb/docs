@@ -8,7 +8,7 @@ A **solution** is a site that is also a web app. Visitors read its public pages.
 
 You don't write the server. Accounts, sign-in, roles, each member's entries and who may read them, a store, an inbox, and integrations with other systems are already there in the engine. Your foundation declares what the app needs and draws every screen people use.
 
-> **Audience:** developers, and the agents working for them, building a site where people sign in. [The SDK](./the-sdk.md) covers `@uniweb/api` itself; this page puts the parts of a solution together.
+> **Audience:** developers, and the agents working for them, building a site where people sign in. [The SDK](./the-sdk.md) covers `@uniweb/sdk` itself; this page puts the parts of a solution together.
 
 ---
 
@@ -17,7 +17,7 @@ You don't write the server. Accounts, sign-in, roles, each member's entries and 
 | part | who uses it | what it is |
 |---|---|---|
 | **Public pages** | visitors, signed in or not | section types an author composes, as on any site; records the site shows; forms a visitor fills with no account |
-| **The members' area** | each kind of member: a learner, a client, an attendee | pages of section types no author composes, reading and writing the member's own entries through [`@uniweb/api`](https://www.npmjs.com/package/@uniweb/api) |
+| **The members' area** | each kind of member: a learner, a client, an attendee | pages of section types no author composes, reading and writing the member's own entries through [`@uniweb/sdk`](https://www.npmjs.com/package/@uniweb/sdk) |
 | **Your admin area** | the people who run the solution: its instructors, its sales team, its staff | your section types too, branded, in the solution's own words |
 | **The Solution Owner Console** | the site's owner | the engine's own administration, the same for every solution |
 
@@ -49,12 +49,12 @@ Each kind of entry is a Model, written as a data schema: a course, a lesson, a s
 
 ### 4. Build the members' area and your admin area
 
-Both are section types that read and write through `@uniweb/api`:
+Both are section types that read and write through `@uniweb/sdk`:
 
 - **The session:** `useSession`, sign-in and sign-up (`useSignIn`, `useSignUp`), the links the engine mails (`useMailedLink`).
-- **Entries:** `useRecords` lists them, `useEntity` reads one, and `useEntityWriter` writes it.
-- **Sharing:** `useAccess` gives a person `read`, `edit` or `admin` on an entry, such as an instructor enrolling a student. `useInvitations` answers an invitation, and `useUnits` says where a new entry lands.
-- **Acting for the solution:** an administrator acts through their role only after confirming it is them (`useElevation`). Draw your admin area's controls from what each record says the viewer may do, since the engine decides.
+- **Entries:** `useEntities` lists them, `useEntity` reads one, and `useEntityWriter` writes it.
+- **Sharing:** `useAccess` grants a person `read`, `edit` or `admin` on an entry, such as an instructor enrolling a student, and `useUnits` says where a new entry lands.
+- **Acting for the solution:** an administrator acts through their role only after confirming it is them (`useElevation`). Draw your admin area's controls from what each entry says the viewer may do, since the engine decides.
 
 Ask whether the site has an engine before drawing any of it: `isBackendEnabled()` from `@uniweb/kit`. The same foundation then also serves a site without one, and what needs the engine draws nothing there.
 
@@ -62,14 +62,13 @@ Ask whether the site has an engine before drawing any of it: `isBackendEnabled()
 
 What a site sells is an entry of its engine, such as a course or a membership, which your admin area creates through the SDK or the owner adds. A file in `records/` can't be sold: it's the site's content, kept with its pages, and the engine never holds it. The owner sets what the site sells in the Solution Owner Console, and connects their own Stripe account there. Your section types draw the store and its checkout:
 
-- `useStore` reads the store's offerings, and whether the viewer owns each. Its `checkout` sends the buyer to the payment page, or takes a free offering at once.
-- `offeringState` says what a Buy button draws from that one read.
-- `useCoupon` previews a code the buyer types, with what it takes off or why it can't apply, and `checkout` takes the code it accepted. The owner makes the codes in the Solution Owner Console; the field and its words are your section type's.
-- `checkout(offering, { inPage: true })` keeps the buyer on your page: the payment form opens in a modal you draw (kit's `Overlay`), and you're told when it's paid.
-- `useEntitlements` lists what a member holds, for a "My courses" page, and `useHolders` lists who holds a record, for an instructor's roster.
+- `useStore` reads the store's offerings, and whether the viewer holds each. Its `buy` sends the buyer to the payment page, or takes a free offering at once.
+- Its `stateOf` says what a Buy button draws from that one read (`offeringState` outside React).
+- `useCoupon` previews a code the buyer types, with what it takes off or why it can't apply, and `buy` takes the code it accepted. The owner makes the codes in the Solution Owner Console; the field and its words are your section type's.
+- `useEntitlements` lists what a member holds, for a "My courses" page, and `useHolders` lists who holds an entry, for an instructor's roster.
 - A member cancels a subscription on the site, or takes the cancel back, through `useEntitlements`; `ends_at` says when their access ends.
 
-A purchase gives the buyer read access to what an offering sells, and, through it, to what its `sold_with` references point to. The [`@uniweb/api` README](https://www.npmjs.com/package/@uniweb/api) has the details, under *Selling*.
+A purchase gives the buyer read access to what an offering sells, and, through it, to what its `sold_with` references point to. The [`@uniweb/sdk` README](https://www.npmjs.com/package/@uniweb/sdk) has the details, under *Selling*.
 
 ### 6. Tell people what concerns them
 
@@ -81,7 +80,7 @@ An integration moves entries of a type to or from another system, through one of
 
 ### 8. Work on your machine
 
-`$devBackend` in `site.yml` answers the `backend` service under `uniweb dev` with a local mock ([Testing a Web App Locally § The mock](./testing-locally.md#the-mock)). Hand it your blueprint, and it applies it: every type closed until the blueprint opens it, each entry its owner's, `append_only` held. Seed it with accounts for each role, the entries they start with, a store and an inbox, and walk each role's pages. The mock is for working with no engine at hand. Before the solution goes live, check that each role can do what it must against the real engine: the Docker Developer Edition runs it on your machine, and `uniweb dev --published` runs your working copy against a published site ([Testing a Web App Locally](./testing-locally.md)).
+Build against the real engine from the start. The Docker Developer Edition runs it on your machine: `uniweb create` sets one up for a site that asks for `backend` and has a blueprint, and `uniweb dev` sends it your blueprint and types and serves your site against it, so every type is closed until the blueprint opens it, each entry is its owner's, and `append_only` holds, as in production. Walk each role's pages with an account in that role, and check that each can do what it must. `uniweb dev --published` runs your working copy against a published site ([Testing a Web App Locally](./testing-locally.md)).
 
 ### 9. Publish, and hand over
 
@@ -99,7 +98,7 @@ Start a solution the way you start any site, from the `starter` template, and ad
 uniweb create my-solution
 ```
 
-To read a working one first, the `conference` template is an event site that is also an app: a programme the organiser keeps, which every member reads, and the attendance each attendee keeps for themselves. It comes with `services.backend`, `$devBackend`, a seeded mock and a blueprint already wired.
+To read a working one first, the `conference` template is an event site that is also an app: a programme the organiser keeps, which every member reads, and the attendance each attendee keeps for themselves. It comes with `services.backend` and a blueprint already wired.
 
 ```bash
 uniweb create my-event --template conference
@@ -111,10 +110,10 @@ uniweb create my-event --template conference
 
 - [The Application Engine](./the-application-engine.md): what the engine gives a site, and where your logic runs
 - [The Entity Model](./the-entity-model.md): how to model a domain with Models and entities
-- [The SDK](./the-sdk.md): `@uniweb/api`, and the habits a component needs
-- [Testing a Web App Locally](./testing-locally.md): the mock, the Docker Developer Edition, and the site as published
+- [The SDK](./the-sdk.md): `@uniweb/sdk`, and the habits a component needs
+- [Testing a Web App Locally](./testing-locally.md): the Docker Developer Edition, and the site as published
 - [Blueprint](../reference/blueprint.md): how a site's engine starts
 - [Compute Functions](./compute-functions.md): small logic the platform runs for your foundation
 - [Data Schemas](../development/data-schemas.md): the types, and the rules the engine holds
-- [`@uniweb/api`](https://www.npmjs.com/package/@uniweb/api): the client, in full
+- [`@uniweb/sdk`](https://www.npmjs.com/package/@uniweb/sdk): the SDK, in full
 - `uniweb guide backend`: the same, written for the agent building it

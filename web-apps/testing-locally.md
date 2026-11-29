@@ -1,104 +1,17 @@
 ---
-description: "Build and test a web app on your machine against the SDK's mock, the Docker Developer Edition or the published site, with no change to your code."
+description: "Build and test a web app on your machine against the Docker Developer Edition or the published site, with no change to your code."
 ---
 
 # Testing a Web App Locally
 
-You can build and test a web app entirely on your machine. Three things can answer for its Application Engine, from the quickest to set up to the site as it runs in production:
+You can build and test a web app entirely on your machine. Two things can answer for its Application Engine:
 
 | | what answers | use it |
 | --- | --- | --- |
-| **[The mock](#the-mock)** | `@uniweb/api`'s mock, in `uniweb dev`, from a seed you write | from the first screen you build |
-| **[The Docker Developer Edition](#the-docker-developer-edition)** | the full Application Engine and PostgreSQL, on your machine | to see exactly what production does, before anything is live |
+| **[The Docker Developer Edition](#the-docker-developer-edition)** | the full Application Engine and PostgreSQL, on your machine | from the first screen you build, to see exactly what production does before anything is live |
 | **[The site as published](#the-site-as-published)** | a published site's own engine, on Uniweb or on the Developer Edition | to run your working copy against real data |
 
-Your foundation doesn't change between them. It talks to whichever one answers through [`@uniweb/api`](./the-sdk.md), and never names an address.
-
----
-
-## The mock
-
-You don't need an engine running to build against one. Name a local handler:
-
-```yaml
-services:
-  backend: true              # in production, your host's
-$devBackend: ./mock/api.js   # in `uniweb dev`, this answers it
-```
-
-```js
-// mock/api.js
-import { createMockBackend } from '@uniweb/api/mock'
-
-export default createMockBackend({
-  seed: {
-    accounts: [
-      { username: 'ada', password: 'ada', operator: true },  // runs the site
-      { username: 'guest', password: 'guest' },              // a member
-    ],
-    // A Model's sections, so writes are checked the way production checks them —
-    // `append_only` included. Who may edit an entry is enforced either way.
-    schemas: {
-      '@/track': {   // your foundation's own type, named as `uniweb dev` sends it
-        sections: {
-          identity: { kind: 'single', brief: true, fields: { name: { type: 'string', required: true } } },
-          sessions: { kind: 'multi', fields: { title: { type: 'string', required: true } } },
-        },
-      },
-    },
-    entities: [
-      {
-        uuid: '01926d5e-0000-7000-8000-000000000001',  // a UUID, as on the wire
-        model: '@/track',
-        items: [
-          { section: 'identity', data: { name: 'Main hall' } },
-          { section: 'sessions', data: { title: 'Opening keynote' } },
-        ],
-      },
-    ],
-  },
-}).fetch
-```
-
-Install `@uniweb/api` in the site too, since the mock runs there. `uniweb dev` answers your site's `backend` service with it, at an address the dev server supplies. Your site never names one, so nothing in your foundation knows which engine it is talking to. Because it is same-origin, sign-in cookies behave as they will in production.
-
-Anything can sit behind `$devBackend`: a hand-written stub, recorded fixtures, your own service running as a function. The mock above is the one that speaks the SDK's own dialect.
-
-> **`$devBackend` is never published.** Keys beginning with `$` are local to your working copy and
-> are stripped from the built site, so a visitor cannot reach your local handler and a build
-> cannot ship it by accident.
-
-### It enforces, so your demo cannot lie
-
-The mock applies what production applies: who may edit an entry, which sections your schemas declare insert-only, and that the account running the site reads everyone's entries but changes them only after confirming its password. It also applies who may add entries of each type. Every type starts closed, as on the engine, until the site's [`blueprint.yml`](../reference/blueprint.md) opens it. Hand the mock that file, or a member's first create is refused ([Blueprint § In `uniweb dev`](../reference/blueprint.md#in-uniweb-dev)). A permission you are relying on fails **here**, at your desk, rather than in front of a user. That is the part a hand-rolled fixture object usually gets wrong: it shows a button working that production would refuse.
-
-The mail the engine would send, such as a sign-up's confirmation or a password reset, is printed in the dev server's terminal, with its link on your site, so following it tries your own page.
-
-State is in memory. Restart to reset, or give a demo a "start over" that asks the mock itself: `getClient().request('POST', '/_mock/reset')`, a route of the mock's own, which no engine answers.
-
-### Opening already signed in
-
-A demo whose subject is the signed-in view has to *open* in it. Otherwise the first thing a visitor meets is a sign-in form for an account they have to be told about.
-
-```js
-export default createMockBackend({ seed, signedInAs: 'ada' }).fetch
-```
-
-The session it opens is a real one: reads are authorized, and a normal sign-out ends it. It throws if the username is not seeded, rather than opening anonymous, because a typo otherwise produces *"why am I not signed in?"* with no visible cause.
-
-It is for development only, by construction: the whole mock module is.
-
-### Where the fixture belongs
-
-If you are building a template or a demo, the fictional tenant (the accounts, the sample roster, the progress a learner has made) belongs in the **seed behind `$devBackend`**, not in `site.yml` and not compiled into your foundation. Three reasons, and the first is the one that matters:
-
-1. **Your foundation stops knowing it is a demo.** It reads through `@uniweb/api` exactly as it will in production. A component that reads a config block knows; one that calls `useRecords()` does not.
-2. **Nothing demo-shaped ships**, because `$devBackend` is stripped from the build.
-3. **Deleting it gives you the empty product**, not a broken one, since a site with no engine draws nothing that needs one.
-
-### What the mock leaves out
-
-The mock is for working with no engine at hand. Where it and the engine differ, the engine is right, and some of what the engine does the mock doesn't imitate at all: public queries are not modeled, for one. Before the app goes live, run it against the real engine, on the Developer Edition or as published.
+Your foundation doesn't change between them. It talks to whichever one answers through [`@uniweb/sdk`](./the-sdk.md), and never names an address.
 
 ---
 
@@ -127,7 +40,7 @@ The CLI works with one backend at a time, and after `create` that is your engine
 
 ### `uniweb dev` against an engine on your machine
 
-`$devBackend` also takes an engine's address in place of a module. `uniweb dev` then forwards every request for your site's `backend` service to that engine:
+`$devBackend` takes an engine's address. `uniweb dev` then forwards every request for your site's `backend` service to that engine:
 
 ```yaml
 services:
@@ -135,7 +48,7 @@ services:
 $devBackend: http://localhost:8080/api   # in `uniweb dev`, the engine at this address answers it
 ```
 
-Write the whole address the engine's instructions give for its API. The page still asks its own dev server, which forwards each request, so the page talks to one origin and sign-in cookies behave as they do in production. Your foundation names its own types in full (`@acme/track`), as a build does, because the engine holds them under those names. Register them with it first (`uniweb register`, signed in to it). Records come from your record files, as they do with the mock, until you name the engine's records too (below).
+Write the whole address the engine's instructions give for its API. The page still asks its own dev server, which forwards each request, so the page talks to one origin and sign-in cookies behave as they do in production. Your foundation names its own types in full (`@acme/track`), as a build does, because the engine holds them under those names. Register them with it first (`uniweb register`, signed in to it). Records come from your record files until you name the engine's records too (below).
 
 If nothing answers at the address, the dev server says so with a `502` that names it.
 
@@ -177,11 +90,6 @@ Under `--published` your foundation names its own types in full (`@acme/track`),
 ## See also
 
 - [The Application Engine](./the-application-engine.md): what the engine gives a site
-- [The SDK](./the-sdk.md): `@uniweb/api`, and the habits a component needs
-- [Blueprint](../reference/blueprint.md): how a site's engine starts, and the mock's copy of it
+- [The SDK](./the-sdk.md): `@uniweb/sdk`, and the habits a component needs
+- [Blueprint](../reference/blueprint.md): how a site's engine starts
 - [`uniweb dev`](../reference/cli-commands.md): every option, `--published` included
-- The **`conference` template** is a worked example. It scaffolds with `services.backend`, `$devBackend:` and a seeded `mock/` directory already wired, so you can read a working seed rather than assemble one:
-
-  ```bash
-  uniweb create my-event --template conference
-  ```

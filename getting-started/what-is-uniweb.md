@@ -63,7 +63,7 @@ The foundation's `Hero` decides how that looks. Change the words and the design 
 
 ### The screens of a web app
 
-The members' pages of a web app hold sections too, but their section types are screens of the app, written in React: a member's courses, a lesson player, an editor for the staff. Nobody composes those pages in Uniweb App. What a screen shows comes from the Application Engine, through the SDK, `@uniweb/api`, and its section file holds only the screen's own words:
+The members' pages of a web app hold sections too, but their section types are screens of the app, written in React: a member's courses, a lesson player, an editor for the staff. Nobody composes those pages in Uniweb App. What a screen shows comes from the Application Engine, through the SDK, `@uniweb/sdk`, and its section file holds only the screen's own words:
 
 ```markdown
 ---

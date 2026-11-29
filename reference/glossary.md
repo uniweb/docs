@@ -96,7 +96,7 @@ One item of the site's repeating content — a blog post, a team member, a produ
 The query whose records a parametric page's URLs name — the page's own, else its parent page's, else the site's for a top-level page. A parametric page has a URL for each record of its route query's set and no other. See [Parametric Pages](./dynamic-routes.md#which-query-the-url-names).
 
 **SDK**
-`@uniweb/api`, the SDK a foundation uses to reach its site's Application Engine: sign-in, entries, sharing, forms, uploads, the store and the inbox, as React hooks. A foundation writes no routes, tokens or fetch code. See [The SDK](../web-apps/the-sdk.md).
+`@uniweb/sdk`, the Solution Development Kit: the SDK a foundation uses to reach its site's Application Engine: sign-in, entries, sharing, forms, uploads, the store and the inbox, as React hooks. A foundation writes no routes, tokens or fetch code. See [The SDK](../web-apps/the-sdk.md).
 
 **Section type**
 A React component in `src/sections/` that content authors can reference by name in frontmatter (`type: Hero`). Files and folders at the root of `src/sections/` are addressable by default. See [Creating Components](../development/creating-components.md).

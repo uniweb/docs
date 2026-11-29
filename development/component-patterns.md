@@ -739,7 +739,7 @@ With the param on, the act is a `conversion`. Off, it's an `engagement`: somethi
 - **Name the act, not the section**: `command_copied`, `video_watched`, `quote_requested`. Use the same name in every section that offers the same act, so the two add up. Keep it short, since a collector may cut a long one, and keep anything that varies out of it.
 - **Report the act that shows intent**: a copy that worked, a video watched past halfway, a quote worked out. Not a hover, and not a press of play.
 - **Don't add a param for a link.** A link counts by its address in the site's [`conversions` list](../reference/site-configuration.md#conversions-and-engagements), wherever it appears, and a param on top of that would count one click twice.
-- **Don't report what is reported already**: a tap on a phone number or an email address, a form sent through `useFormSubmit`, a sign-up through `@uniweb/api`.
+- **Don't report what is reported already**: a tap on a phone number or an email address, a form sent through `useFormSubmit`, a sign-up through `@uniweb/sdk`.
 - **Turn it on by default only for what the section is for.** Copying is the point of a command box. Playing a video in a Hero usually isn't, so that one starts off.
 
 ---

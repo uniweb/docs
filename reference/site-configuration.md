@@ -56,7 +56,7 @@ services:
     exclude: { routes: [/legal] }
   submit: https://forms.example.com/f/abc   # a provider you bring
   backend: true                      # ask your host for the site's own Application Engine
-$devBackend: ./mock/api.js           # what answers `backend` in `uniweb dev`: a module or an engine's address (never published)
+$devBackend: http://localhost:8080/api   # what answers `backend` in `uniweb dev`: an engine's address (never published)
 
 # Build Options
 build:
@@ -712,8 +712,8 @@ services:
 ```
 
 Its address comes from your host. Components never see it: they ask
-[`@uniweb/api`](https://www.npmjs.com/package/@uniweb/api) — `isBackendEnabled()` is `false` on a
-site without the service — so a foundation works unchanged on a site with it and on a site
+[`@uniweb/sdk`](https://www.npmjs.com/package/@uniweb/sdk), and kit's `isBackendEnabled()` is `false`
+on a site without the service, so a foundation works unchanged on a site with it and on a site
 without it. An engine you run yourself is an address — `backend: https://your-backend.example/_api`
 under `services:` — and asks your host to leave its own off.
 
@@ -727,48 +727,21 @@ Without one, every type starts closed, and only the account that runs the site a
 
 ### Developing against it: `$devBackend`
 
-Building an app against a live service is slow, and it puts a shared database behind
-your experiments. Name a local handler instead:
+In `uniweb dev`, `$devBackend` names the engine that answers the site's `backend` service, by its
+whole address, `http:` or `https:`:
 
 ```yaml
 services:
-  backend: true              # in production, your host's
-$devBackend: ./mock/api.js   # in `uniweb dev`, this answers it
+  backend: true                          # in production, your host's
+$devBackend: http://localhost:8080/api   # in `uniweb dev`, the engine at this address answers it
 ```
 
-`./mock/api.js` default-exports a function that takes a `Request` and returns a
-`Response`:
-
-```js
-export default (request) => Response.json({ entities: [], matched: 0 })
-```
-
-In `uniweb dev` the dev server answers the site's `backend` service with it, at an address of its
-own — your site never names one, so nothing in your foundation knows which backend it is talking
-to. Because it is **same-origin**, sign-in cookies behave exactly as they will in production.
-
-Anything can sit behind it: a hand-written stub, recorded fixtures, or your real
-service running as a function. If you are building against Uniweb's own `backend` service,
-`@uniweb/api` ships one that speaks it:
-
-```js
-// mock/api.js
-import { createMockBackend } from '@uniweb/api/mock'
-export default createMockBackend({ seed }).fetch
-```
-
-It begins as a backend started for your site does, with every type closed. Hand it the site's
-`blueprint.yml` to open what your members create: see [Blueprint](./blueprint.md#in-uniweb-dev).
-
-`$devBackend` may instead be an engine's whole address, `http:` or `https:`:
-
-```yaml
-$devBackend: http://localhost:8080/api   # forward the `backend` service to this engine
-```
-
+`uniweb create` writes it for a project whose engine it sets up: the Docker Developer Edition, on
+your machine ([Testing a Web App Locally](../web-apps/testing-locally.md#the-docker-developer-edition)).
 The dev server forwards each request it gets for the service to that address and keeps the
-engine's sign-in cookie on its own origin, so the page stays same-origin with what answers it. Your
-foundation then names its own types in full, as a build does.
+engine's sign-in cookie on its own origin, so the page stays **same-origin** with what answers it
+and sign-in cookies behave as they will in production. Your foundation then names its own types in
+full, as a build does.
 
 To show the engine's public records too, name both services in a map, each address whole:
 
@@ -784,7 +757,7 @@ entries together. See
 
 > **`$devBackend` is never published.** Keys beginning with `$` are local to your working
 > copy and are stripped from the built site, so a visitor cannot reach your local
-> handler and a build cannot ship it by accident. Delete the line and the site still
+> engine and a build cannot ship it by accident. Delete the line and the site still
 > works — it simply has no `backend` service in development, and the features that need one
 > disappear rather than break.
 
@@ -1032,8 +1005,8 @@ Some are reported with no code in your foundation:
 | --- | --- | --- |
 | `conversion` | `phone`, `email` | a visitor taps a `tel:` or `mailto:` link |
 | `conversion` | `form`, or `form_<formId>` | a form sent through `useFormSubmit` is accepted by a provider of your own. Your host's submit address counts its own, so nothing is sent for those |
-| `conversion` | `sign_up` | a sign-up through `@uniweb/api` is accepted. It says someone asked, since the answer is the same for an address already taken |
-| `engagement` | `sign_in` | a sign-in through `@uniweb/api` succeeds, including on the way back from a provider |
+| `conversion` | `sign_up` | a sign-up through `@uniweb/sdk` is accepted. It says someone asked, since the answer is the same for an address already taken |
+| `engagement` | `sign_in` | a sign-in through `@uniweb/sdk` succeeds |
 
 The first row needs only the runtime. The others are code your foundation bundles,
 so they start when the foundation is rebuilt, and nothing in it has to change.

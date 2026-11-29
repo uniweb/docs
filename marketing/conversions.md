@@ -26,8 +26,8 @@ Some acts are reported with no setup:
 | --- | --- | --- |
 | `conversion` | `phone`, `email` | a visitor taps a `tel:` or `mailto:` link |
 | `conversion` | `form`, or `form_<formId>` | a form sent through `useFormSubmit` is accepted by a provider of your own |
-| `conversion` | `sign_up` | a sign-up through `@uniweb/api` is accepted |
-| `engagement` | `sign_in` | a sign-in through `@uniweb/api` succeeds |
+| `conversion` | `sign_up` | a sign-up through `@uniweb/sdk` is accepted |
+| `engagement` | `sign_in` | a sign-in through `@uniweb/sdk` succeeds |
 
 The first row needs only the runtime. The others come from code your foundation bundles, so they
 start when the foundation is rebuilt.

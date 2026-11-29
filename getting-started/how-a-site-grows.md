@@ -72,7 +72,7 @@ When the site needs members, it turns on its own [Application Engine](../web-app
 The engine is the machinery. What makes the web app yours is built in the foundation, the site's code, by your agent or a developer:
 
 - **The kinds of thing it holds**, as data schemas: a course, a lesson, a submission ([The Entity Model](../web-apps/the-entity-model.md)).
-- **The members' screens**, as section types that read and write each member's own entries through the SDK, [`@uniweb/api`](../web-apps/the-sdk.md): a learner's courses, a lesson player. They sit on pages like any section, but nobody composes them in Uniweb App; only their words, such as a heading, stay content that can be edited and translated.
+- **The members' screens**, as section types that read and write each member's own entries through the SDK, [`@uniweb/sdk`](../web-apps/the-sdk.md): a learner's courses, a lesson player. They sit on pages like any section, but nobody composes them in Uniweb App; only their words, such as a heading, stay content that can be edited and translated.
 - **An admin area for its staff**, in the solution's own terms: a course editor for its instructors, a grading queue. The web app's own data, such as its courses and lessons, is created and changed there, as entries of the engine. What the site sells is an entry too, never a record.
 
 The site's owner sets what every web app has, such as roles, coupons and the Stripe account, in the **Solution Owner Console**. The foundation holds no backend code, and still works on a site without an engine. Put together, that is a **solution**: a site that is also a web app ([Building a Solution](../web-apps/building-a-solution.md)).

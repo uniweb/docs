@@ -69,22 +69,22 @@ A visitor who isn't signed in sees only what the site's blueprint opens to the p
 
 ---
 
-## The SDK: `@uniweb/api`
+## The SDK: `@uniweb/sdk`
 
-Components never call the engine directly. They use `@uniweb/api`, the SDK, which you install in the foundation like any package:
+Components never call the engine directly. They use `@uniweb/sdk`, the Solution Development Kit, which you install in the foundation like any package:
 
 ```bash
-npm install @uniweb/api
+npm install @uniweb/sdk
 ```
 
 Sign-in and the session, entries and who may read them, forms made from a type, uploads, the store and the inbox are React hooks:
 
 ```jsx
-import { useSession, useRecords } from '@uniweb/api'
+import { useSession, useEntities } from '@uniweb/sdk'
 
 export default function MyCourses() {
   const { viewer } = useSession()
-  const { status, records } = useRecords({ schema: '@/course', scope: 'mine' })
+  const { status, entities } = useEntities({ schema: '@/course', scope: 'mine' })
   // …
 }
 ```
@@ -109,11 +109,10 @@ Whichever of these writes an entry, the engine applies the same rules to the wri
 
 You can build and test the whole app on your machine before anyone pays for anything:
 
-1. **The mock** in `@uniweb/api` answers for the engine under `uniweb dev`, from a seed you write, and enforces the permissions the engine enforces.
-2. **The Docker Developer Edition** runs the full Application Engine and PostgreSQL on your machine. It is free for development and doesn't expire. You publish to it as you would to Uniweb, and your site runs locally with an engine of its own.
-3. **`uniweb dev --published`** runs your working copy against a published site's own engine, on Uniweb or on the Developer Edition.
+1. **The Docker Developer Edition** runs the full Application Engine and PostgreSQL on your machine. It is free for development and doesn't expire. `uniweb create` sets it up for a solution, and `uniweb dev` runs your site against it, with an engine of its own.
+2. **`uniweb dev --published`** runs your working copy against a published site's own engine, on Uniweb or on the Developer Edition.
 
-[Testing a Web App Locally](./testing-locally.md) walks through each one.
+[Testing a Web App Locally](./testing-locally.md) walks through both.
 
 ---
 
@@ -131,8 +130,8 @@ The engine is a paid service, managed and billed in Uniweb App. Its plans differ
 
 - [The Entity Model](./the-entity-model.md): how to model a domain with Models and entities
 - [Building a Solution](./building-a-solution.md): the parts of a site that is also an app, step by step
-- [The SDK](./the-sdk.md): `@uniweb/api`, and the habits a component needs
-- [Testing a Web App Locally](./testing-locally.md): the mock, the Docker Developer Edition, and the site as published
+- [The SDK](./the-sdk.md): `@uniweb/sdk`, and the habits a component needs
+- [Testing a Web App Locally](./testing-locally.md): the Docker Developer Edition, and the site as published
 - [Compute Functions](./compute-functions.md): small logic the platform runs for your foundation
 - [Blueprint](../reference/blueprint.md): how a site's engine starts
 - `uniweb guide backend`: the same, written for the agent building it

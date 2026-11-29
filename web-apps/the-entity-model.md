@@ -317,7 +317,7 @@ document, a medical record — out of file fields, or treat its address as the c
 
 **Every writer passes the same gate.** An author edits in Uniweb App, through forms made from the Model;
 a developer pushes records from files (`uniweb push`, and `uniweb pull` to bring them back); the
-application writes for its members, through [`@uniweb/api`](./the-sdk.md);
+application writes for its members, through [`@uniweb/sdk`](./the-sdk.md);
 a visitor submits a form. Each write is checked against the same Model, because the rules live in the
 Model, not in a form.
 

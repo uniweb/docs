@@ -201,26 +201,13 @@ back to `blueprint.yml`, never into `site.yml`, and a pull of what you pushed ch
 
 ## In `uniweb dev`
 
-The mock `@uniweb/api` ships starts the same way: every type closed until the blueprint
-opens it, with its sign-up mode and its teams. Hand it the site's blueprint:
-
-```js
-// site/mock/api.js
-import { fileURLToPath } from 'node:url'
-import { createMockBackend } from '@uniweb/api/mock'
-import { readBlueprint } from '@uniweb/build/blueprint'
-import { seed } from './seed.js'
-
-const blueprint = readBlueprint(fileURLToPath(new URL('..', import.meta.url)))
-export default createMockBackend({ seed, blueprint }).fetch
-```
-
-A seeded account names the teams it is in, since the file never does:
-`{ username: 'sally', password: 'sally', teams: ['sales'] }`. A team with `joins` also holds
-every seeded account holding a record of its types (`entitlements: [{ username, entity }]`), and
-a seeded offering may take `buyable_by: ['paid-members']` and `who_may_buy`. Public queries are not modelled there: run the
-site on the Docker Developer Edition, or against the site as published, to see them
-([Testing a Web App Locally](../web-apps/testing-locally.md)).
+The engine on your machine, the Docker Developer Edition, starts from the blueprint as a live
+engine does: every type closed until the blueprint opens it, with its sign-up mode and its teams.
+`uniweb dev` sends it `blueprint.yml` the first time it serves the site, and the engine takes it
+once. After that, change a setting in the engine's Admin App, or start the engine over with
+`uniweb engine reset`. Who is in each team is set there too, since the file never names people.
+To see the entries the blueprint opens to visitors, name the engine's records beside its API in
+`$devBackend` ([Testing a Web App Locally](../web-apps/testing-locally.md)).
 
 The `conference` template is a worked example. The organiser adds the programme's tracks, every
 member reads them, and each attendee keeps their own attendance:
@@ -233,5 +220,5 @@ uniweb create my-event --template conference
 
 - [Site Configuration](./site-configuration.md#accounts) — the `backend` service, and `$devBackend`
 - [Building a Solution](../web-apps/building-a-solution.md) — a site whose members sign in, step by step
-- [Testing a Web App Locally](../web-apps/testing-locally.md) — the mock, the Docker Developer Edition, and the site as published
+- [Testing a Web App Locally](../web-apps/testing-locally.md) — the Docker Developer Edition, and the site as published
 - [Data Schemas](../development/data-schemas.md) — the types a blueprint and a mapping name
