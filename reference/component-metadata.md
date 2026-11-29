@@ -688,6 +688,7 @@ The shared `@uniweb/schemas` package provides a common vocabulary any foundation
 |------|-------------|
 | `@std/person` | Team members, authors, people |
 | `@std/article` | Blog posts, news items |
+| `@std/issue` | One issue of a magazine, a journal or a newsletter: its number, title, cover and a few words; its articles are those tagged with it |
 | `@std/event` | Calendar events |
 | `@std/project` | Portfolio/case studies |
 | `@std/publication` | Academic papers, research |
