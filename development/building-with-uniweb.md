@@ -99,7 +99,7 @@ Uniweb calls this pattern **Component Content Architecture** (CCA) — component
 
 Adding a component means dropping a file in `sections/`. Adding a page means creating a folder in `pages/`. No configuration files to update, no imports to add.
 
-The build scans `src/sections/` for section types. If you need additional search paths, configure them via the `sections` option in `defineFoundationConfig()` — those extra paths require `meta.js` for addressability.
+The build finds section types in `src/sections/` alone: each file and folder at its root is one, and a folder deeper inside is one when it has a `meta.js`. So a large foundation groups its section types in folders there, such as `src/sections/marketing/Hero/` (see [How discovery works](component-patterns.md#how-discovery-works)).
 
 ---
 
