@@ -261,12 +261,13 @@ section type.
 
 #### Standard settings
 
-Twelve families that many foundations share also name the settings that
-choose a section's arrangement, so an author can pick a hero's arrangement with
-the same words in each foundation that uses them. Following them is a choice. A
-type that does declares a param of that name in its `meta.js`, with the values
-it offers: fewer of them, or values of its own beside them. A type that keeps
-words of its own is just as valid, and nothing checks either.
+Twelve families also name the settings that choose a section's arrangement,
+so an author can pick a hero's arrangement with the same words in each
+foundation that offers them. Following them is a choice. A type follows one by
+declaring a param of that name in its `meta.js` with the standard's values for
+the arrangements it offers; values of its own beside them stay its own, and a
+name alone follows nothing. A type that keeps words of its own is just as valid,
+and nothing checks either.
 
 - `layout` is the arrangement, with values of each family's own, below.
 - `side: right | left` is where the picture sits, beside the words.

@@ -267,14 +267,16 @@ The build generates theme CSS with the site's values. These override the foundat
 
 ### Standard look variables
 
-A site's look moves the same few ways in almost every foundation: how round its
+Many foundations let a site move its look the same few ways: how round its
 corners are, how strong its shadows, how much room its sections leave, how large
 its headings and how open its lines. Uniweb names those variables, so that
 across the foundations that declare them an author finds the same settings, an
 agent knows them without reading each foundation, and an editor can show them
-the same way. Declaring them is a choice: a foundation may declare a variable of
-that name, variables of its own instead, or none, and nothing checks it. A size
-it fixes stays fixed, which is right where its design needs it.
+the same way. Declaring them is a choice. A foundation follows one by declaring
+a variable of that name as a number its own sizes are multiplied by, 1 being its
+own design; a variable of that name declared otherwise, such as a length, is its
+own. It may declare variables of its own instead, or none, and nothing checks
+it. A size it fixes stays fixed, which is right where its design needs it.
 
 <!-- looks:begin — generated, do not edit by hand -->
 
