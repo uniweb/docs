@@ -316,6 +316,35 @@ A site then writes `shape: 2` in `theme.yml` under `vars:`. The list, with each
 step's label, is `LOOKS` in `@uniweb/schemas/looks`, and the labels' translations
 are in `@uniweb/schemas/locales/`.
 
+#### With Tailwind: kit's looks.css
+
+A foundation built with Tailwind can make Tailwind's own sizes follow `shape`,
+`depth` and `type-lines` with one import, after Tailwind:
+
+```css
+/* src/styles.css */
+@import "tailwindcss";
+@import "@uniweb/kit/looks.css";
+```
+
+Then `rounded-*`, `shadow-*`, `inset-shadow-*` and `drop-shadow-*` (their
+colours and opacities kept), `leading-*`, the line heights of the body text
+sizes (`text-xs` to `text-lg`), a page's plain text and kit's prose follow the
+variables you declare. At 1, or unset, every value is Tailwind's own.
+
+- **A size you set in your own `@theme` stays yours,** whichever comes first. To
+  make one follow, multiply it yourself: `--radius-lg: calc(10px * var(--shape, 1))`.
+- **Heading sizes and spacing are yours to apply,** since only your design knows
+  which text is a heading and which spacing is a section's.
+- **Declaring the variables is still what lets a site set them.** The import only
+  makes Tailwind's sizes follow them.
+- **A base line height you set on `html` inside `@layer base` goes after the
+  import,** or the import's rule replaces it. One set on `body`, or outside a layer,
+  stays yours either way.
+- **Kit's prose follows `type-lines` through `--prose-lines`,** which the import
+  binds. A foundation that declares `type-lines` without the import, and wants
+  kit's prose to follow, binds `--prose-lines: var(--type-lines, 1)` itself.
+
 ---
 
 ## Default Section Type
