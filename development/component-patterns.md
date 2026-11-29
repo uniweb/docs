@@ -70,7 +70,7 @@ When `meta.js` is absent, the title is inferred from the component name by split
 
 Files without `meta.js` at nested levels are private implementation — invisible to the build.
 
-`components/` is where your React components live, organized however you like. `hooks/` is for custom React hooks. Everything outside `sections/` is standard React. (The build also falls back to scanning `src/components/` for `meta.js`, so older foundations that put section types there continue to work.)
+`components/` is where your React components live, organized however you like. `hooks/` is for custom React hooks. Everything outside `sections/` is standard React: a `meta.js` there makes nothing a section type.
 
 ### Entry file conventions
 
