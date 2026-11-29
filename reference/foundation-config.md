@@ -269,11 +269,12 @@ The build generates theme CSS with the site's values. These override the foundat
 
 A site's look moves the same few ways in almost every foundation: how round its
 corners are, how strong its shadows, how much room its sections leave, how large
-its headings and how open its lines. Uniweb names those variables, so an author
-who changes foundation finds the same settings, an agent knows them without
-reading the foundation, and an editor shows them the same way everywhere. A
-foundation follows one by declaring a variable of that name, and may declare
-none.
+its headings and how open its lines. Uniweb names those variables, so that
+across the foundations that declare them an author finds the same settings, an
+agent knows them without reading each foundation, and an editor can show them
+the same way. Declaring them is a choice: a foundation may declare a variable of
+that name, variables of its own instead, or none, and nothing checks it. A size
+it fixes stays fixed, which is right where its design needs it.
 
 <!-- looks:begin — generated, do not edit by hand -->
 
