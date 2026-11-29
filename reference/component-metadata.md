@@ -1295,6 +1295,14 @@ child schemas, fields, and option entries), you may pass either a plain
 string or an `{en, fr, ...}` object. The editor renders the user's
 active locale.
 
+Where a param follows a [standard setting](#standard-settings), or a variable
+a [standard look](./foundation-config.md#standard-look-variables), the
+standard's words come translated: the editor shows a standard value you leave
+unlabeled, and words you copy from the standard's English word for word, in the
+author's language. So does a `title` that is its family's English name. Words
+of your own are shown as you wrote them. The standard's words are in
+`@uniweb/schemas/locales/`.
+
 #### Inline field-map field types (keyed-object form)
 
 An inline field map uses the **same shape as a named data schema** (the `@/`-ref form): nested objects nest via `fields:`, lists via `items:`, and a closed value set is `enum:`. A one-off map and a shared `@/`-ref schema are interchangeable — anything you write inline you can move into a `foundation/schemas/*.yml` file and reference by name, except `default:`. A `default:` is what an editor's form starts the field with, so it belongs only inline; a named schema declares none (the build refuses one), and the runtime applies neither — a component receives the data as written. It must be a valid data schema — an `object` field declares its `fields`, and an opaque value is `json` (`richtext` for ProseMirror content) — or the foundation build stops, naming the key, as `uniweb register` would.

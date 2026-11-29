@@ -313,7 +313,10 @@ export const vars = {
 
 A site then writes `shape: 2` in `theme.yml` under `vars:`. The list, with each
 step's label, is `LOOKS` in `@uniweb/schemas/looks`, and the labels' translations
-are in `@uniweb/schemas/locales/`.
+are in `@uniweb/schemas/locales/`. The editor shows a variable declared this way
+in the author's language: its label, description and steps where you write
+none, and where you write the standard's English word for word, as the
+description above does. Words of your own are shown as you wrote them.
 
 #### With Tailwind: kit's looks.css
 
