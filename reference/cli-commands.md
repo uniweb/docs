@@ -105,8 +105,9 @@ uniweb create .                  # Scaffold into the current directory
 
 **A solution template gets its own engine.** When the template's site asks for a `backend`
 service and has a `blueprint.yml`, `create` runs [`uniweb engine setup`](#uniweb-engine) as
-its last step. The engine runs on your machine in Docker, the CLI signs in to it, and the
-site's `$devBackend` names it. If a step can't finish (no Docker, no sign-in), the project
+its last step. The engine runs on your machine, in Apple's `container` or in Docker, the CLI
+signs in to it, and the site's `$devBackend` names it. If a step can't finish (neither runs,
+no sign-in), the project
 has no engine until it does, and the output says how to finish: `uniweb engine setup`.
 
 ### In-place mode (`uniweb create .`)
@@ -992,7 +993,7 @@ uniweb compute run @acme/grading#score --input in.json --json
 
 ## uniweb engine
 
-The engine on your machine: a solution's Application Engine, run in Docker, one per project.
+The engine on your machine: a solution's Application Engine, run in a container, one per project.
 Its files live in `~/.uniweb/engines/<name>/`, outside the project, since they include its
 keys. A project finds its engine by the address its `site.yml::$devBackend` names.
 
@@ -1004,9 +1005,11 @@ uniweb engine reset --yes       # wipe it and start over: the next `uniweb dev` 
 uniweb engine guide             # print the engine's own guide, for you or your AI agent
 ```
 
-`setup` checks that Docker runs, then takes your handle from the backend you are signed in to
-(Uniweb, by default). It gets the engine's files from that backend, where you accept the engine's
-licence in your browser, loads the engine's images into Docker, and starts the engine. The engine's organization takes your handle, so
+`setup` picks what runs the engine: Apple's `container` where it runs (macOS 26 and later),
+otherwise Docker, or the one `--runtime` names. The engine keeps that runtime. Then it takes your
+handle from the backend you are signed in to (Uniweb, by default). It gets the engine's files from
+that backend, where you accept the engine's licence in your browser, loads the engine's images,
+and starts the engine. The engine's organization takes your handle, so
 your foundation's types register as `@<your handle>/…` on the engine and on Uniweb alike. The CLI
 then signs in to the engine, which replaces your session with Uniweb, and `site.yml` names the
 engine's addresses. `uniweb create` runs it for a solution template. To go live afterwards, sign
@@ -1015,6 +1018,7 @@ in to Uniweb again (`uniweb login`), then `uniweb publish`.
 | Option | Description |
 |--------|-------------|
 | `--engine <dir>` | `setup`: take the engine's files from `<dir>` instead of downloading them |
+| `--runtime docker\|container` | `setup`: run the engine with Docker, or with Apple's `container`, instead of the one picked |
 | `--yes` | `reset`: go ahead and wipe it |
 | `<name>` | `status`, `start`, `stop`, `reset`: an engine by its name, instead of this project's |
 
