@@ -92,11 +92,13 @@ theirs to see. A list answers `ready` and empty when the engine answered and the
 Showing *"nothing yet"* for the first tells a visitor their content is missing when it was never
 asked for.
 
-**Finish the links the engine mails where they land.** A sign-up's confirmation and a password
-reset each arrive as a link to the site's home page, a token in the address. A component the home
-page renders — a header or a layout is on every page — calls `useMailedLink()`, which says which
-step the link came for and finishes it. An invitation sent to an address with no account comes
-the same way, and is taken up once the person signs in.
+**Finish the links the engine mails where they land.** A sign-up's confirmation, a sign-in link
+and a password reset each arrive as a link to the site's home page, a token in the address. A
+component the home page renders — a header or a layout is on every page — calls `useMailedLink()`,
+which says which step the link came for. A confirmation finishes at once; a sign-in waits for the
+person's click, and a reset for the new password, since whatever opens a link first, a mail
+scanner included, would spend it. An invitation sent to an address with no account comes the same
+way, and is taken up once the person signs in.
 
 **Let people sign in the way the owner offers.** `useSignInOptions()` says which ways the site
 offers: a password, a code the engine mails, a provider such as Google or Microsoft. For a
