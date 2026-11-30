@@ -268,14 +268,15 @@ The build generates theme CSS with the site's values. These override the foundat
 ### Standard look variables
 
 Many foundations let a site move its look the same few ways: how round its
-corners are, how strong its shadows, how much room its sections leave, how large
-its headings and how open its lines. Uniweb names those variables, so that
-across the foundations that declare them an author finds the same settings, and
-an editor can show them the same way. Declaring them is a choice. A foundation follows one by declaring
-a variable of that name as a number its own sizes are multiplied by, 1 being its
-own design; a variable of that name declared otherwise, such as a length, is its
-own. It may declare variables of its own instead, or none, and nothing checks
-it. A size it fixes stays fixed, which is right where its design needs it.
+corners are, how strong its shadows, how much room its sections leave, how large,
+how heavy and how tightly set its headings are, and how open its lines. Uniweb
+names those variables, so that across the foundations that declare them an author
+finds the same settings, and an editor can show them the same way. Declaring them
+is a choice. A foundation follows one by declaring a variable of that name as a
+number whose default is the standard's, where its own design stays as it is; a
+variable of that name declared otherwise, such as a length, is its own. It may
+declare variables of its own instead, or none, and nothing checks it. A size it
+fixes stays fixed, which is right where its design needs it.
 
 <!-- looks:begin — generated, do not edit by hand -->
 
@@ -286,10 +287,13 @@ it. A size it fixes stays fixed, which is right where its design needs it.
 | `space` | How much room sections leave around their content, from compact to spacious | `0.75` Compact · `1` Comfortable (default) · `1.33` Spacious |
 | `type-headings` | How large the headings are, from modest to dramatic | `0.8` Modest · `1` Standard (default) · `1.25` Dramatic |
 | `type-lines` | How much room there is between lines of text, from tight to relaxed | `0.9` Tight · `1` Normal (default) · `1.12` Relaxed |
+| `type-weight` | How heavy the headings are, from lighter to heaviest. A step shows only if the headings' font has that weight | `-100` Lighter · `0` Standard (default) · `100` Bolder · `200` Heaviest |
+| `type-letters` | How close together the letters of the large headings are, from tight to open | `-0.025` Tight · `0` Normal (default) · `0.025` Open |
 
 <!-- looks:end -->
 
-Each step is a number the foundation multiplies its own sizes by. At the
+Each step is a number the foundation applies to its own design, in the
+arithmetic that fits what the variable moves. A size is multiplied: at the
 default, `1`, the foundation keeps its own design, and a step moves it in
 proportion:
 
@@ -310,6 +314,30 @@ export const vars = {
   border-radius: calc(1.25rem * var(--shape, 1));
 }
 ```
+
+A heading's weight and letter-spacing are added to instead: at the default,
+`0`, the foundation keeps its own. A heading set at no letter-spacing would stay
+at none whatever it was multiplied by, and a typeface's weights come in steps of
+100, so `type-weight` moves each heading's weight by such a step, and
+`type-letters` adds that many em:
+
+```js
+// src/main.js
+export const vars = {
+  'type-weight': { type: 'select', options: ['-100', '0', '100', '200'], default: '0' },
+  'type-letters': { type: 'select', options: ['-0.025', '0', '0.025'], default: '0' },
+}
+```
+
+```css
+.headline {
+  font-weight: calc(700 + var(--type-weight, 0));
+  letter-spacing: calc(-0.01em + var(--type-letters, 0) * 1em);
+}
+```
+
+A weight shows where the headings' font has it: a font loaded with only some of
+its weights draws the nearest one it has, and a variable font has them all.
 
 A site then writes `shape: 2` in `theme.yml` under `vars:`. The list, with each
 step's label, is `LOOKS` in `@uniweb/schemas/looks`, and the labels' translations
@@ -332,12 +360,15 @@ A foundation built with Tailwind can make Tailwind's own sizes follow `shape`,
 Then `rounded-*`, `shadow-*`, `inset-shadow-*` and `drop-shadow-*` (their
 colours and opacities kept), `leading-*`, the line heights of the body text
 sizes (`text-xs` to `text-lg`), a page's plain text and kit's prose follow the
-variables you declare. At 1, or unset, every value is Tailwind's own.
+variables you declare, and so do the weights of kit's prose headings. At the
+default, or unset, every value is Tailwind's and kit's own.
 
 - **A size you set in your own `@theme` stays yours,** whichever comes first. To
   make one follow, multiply it yourself: `--radius-lg: calc(10px * var(--shape, 1))`.
-- **Heading sizes and spacing are yours to apply,** since only your design knows
-  which text is a heading and which spacing is a section's.
+- **Heading sizes, weights and letter-spacing, and spacing, are yours to apply,**
+  since only your design knows which text is a heading and which spacing is a
+  section's. Tailwind's weights and tracking are every text's, so the import
+  leaves them as they are.
 - **Declaring the variables is still what lets a site set them.** The import only
   makes Tailwind's sizes follow them.
 - **A base line height you set on `html` inside `@layer base` goes after the
@@ -346,6 +377,11 @@ variables you declare. At 1, or unset, every value is Tailwind's own.
 - **Kit's prose follows `type-lines` through `--prose-lines`,** which the import
   binds. A foundation that declares `type-lines` without the import, and wants
   kit's prose to follow, binds `--prose-lines: var(--type-lines, 1)` itself.
+- **Kit's prose headings follow `type-weight` through `--prose-heading-weight`,**
+  bound the same way (`--prose-heading-weight: var(--type-weight, 0)`), their bold
+  words with them. Their letter-spacing is yours: kit's prose sets none, so add
+  `type-letters` to your own, as in
+  `.prose :where(h1, h2, h3) { letter-spacing: calc(var(--type-letters, 0) * 1em) }`.
 
 ---
 
