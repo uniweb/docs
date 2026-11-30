@@ -82,7 +82,7 @@ An integration moves entries of a type to or from another system, through one of
 
 ### 8. Work on your machine
 
-Build against the real engine from the start. The Docker Developer Edition runs it on your machine: `uniweb create` sets one up for a site that asks for `backend` and has a blueprint, and `uniweb dev` sends it your blueprint and types and serves your site against it, so every type is closed until the blueprint opens it, each entry is its owner's, and `append_only` holds, as in production. Walk each role's pages with an account in that role, and check that each can do what it must. `uniweb dev --published` runs your working copy against a published site ([Testing a Web App Locally](./testing-locally.md)).
+Build against the real engine from the start. The engine's Developer Edition runs it on your machine: `uniweb create` sets one up for a site that asks for `backend` and has a blueprint, and `uniweb dev` sends it your blueprint and types and serves your site against it, so every type is closed until the blueprint opens it, each entry is its owner's, and `append_only` holds, as in production. Walk each role's pages with an account in that role, and check that each can do what it must. `uniweb dev --published` runs your working copy against a published site ([Testing a Web App Locally](./testing-locally.md)).
 
 ### 9. Publish, and hand over
 
@@ -113,7 +113,7 @@ uniweb create my-event --template conference
 - [The Application Engine](./the-application-engine.md): what the engine gives a site, and where your logic runs
 - [The Entity Model](./the-entity-model.md): how to model a domain with Models and entities
 - [The SDK](./the-sdk.md): `@uniweb/sdk`, and the habits a component needs
-- [Testing a Web App Locally](./testing-locally.md): the Docker Developer Edition, and the site as published
+- [Testing a Web App Locally](./testing-locally.md): the engine's Developer Edition, and the site as published
 - [Blueprint](../reference/blueprint.md): how a site's engine starts
 - [Compute Functions](./compute-functions.md): small logic the platform runs for your foundation
 - [Data Schemas](../development/data-schemas.md): the types, and the rules the engine holds

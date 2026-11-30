@@ -1,5 +1,5 @@
 ---
-description: "Build and test a web app on your machine against the Docker Developer Edition or the published site, with no change to your code."
+description: "Build and test a web app on your machine against the engine's Developer Edition or the published site, with no change to your code."
 ---
 
 # Testing a Web App Locally
@@ -8,16 +8,16 @@ You can build and test a web app entirely on your machine. Two things can answer
 
 | | what answers | use it |
 | --- | --- | --- |
-| **[The Docker Developer Edition](#the-docker-developer-edition)** | the full Application Engine and PostgreSQL, on your machine | from the first screen you build, to see exactly what production does before anything is live |
+| **[The Developer Edition](#the-developer-edition)** | the full Application Engine and PostgreSQL, on your machine | from the first screen you build, to see exactly what production does before anything is live |
 | **[The site as published](#the-site-as-published)** | a published site's own engine, on Uniweb or on the Developer Edition | to run your working copy against real data |
 
 Your foundation doesn't change between them. It talks to whichever one answers through [`@uniweb/sdk`](./the-sdk.md), and never names an address.
 
 ---
 
-## The Docker Developer Edition
+## The Developer Edition
 
-The Docker Developer Edition is the full Application Engine and its PostgreSQL database, run in a container on your machine: with Apple's `container` on macOS 26 and later, or with Docker. It is free for development and doesn't expire. Each project gets an engine of its own, so what you test is what production does: sign-up and its mail, permissions, public queries, compute functions, and payments in Stripe's test mode.
+The Developer Edition is the Application Engine's edition for your machine: the full engine and its PostgreSQL database, licensed for development only and run in a container, with Apple's `container` on macOS 26 and later or with Docker. It is free and doesn't expire. Each project gets an engine of its own, so what you test is what production does: sign-up and its mail, permissions, public queries, compute functions, and payments in Stripe's test mode.
 
 There are two steps, and the CLI runs them both:
 

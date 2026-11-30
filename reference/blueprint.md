@@ -212,7 +212,7 @@ back to `blueprint.yml`, never into `site.yml`, and a pull of what you pushed ch
 
 ## In `uniweb dev`
 
-The engine on your machine, the Docker Developer Edition, starts from the blueprint as a live
+The engine on your machine, its Developer Edition, starts from the blueprint as a live
 engine does: every type closed until the blueprint opens it, with its sign-up mode and its teams.
 `uniweb dev` sends it `blueprint.yml` the first time it serves the site, and the engine takes it
 once. After that, change a setting in the engine's Admin App, or start the engine over with
@@ -231,5 +231,5 @@ uniweb create my-event --template conference
 
 - [Site Configuration](./site-configuration.md#accounts) — the `backend` service, and `$devBackend`
 - [Building a Solution](../web-apps/building-a-solution.md) — a site whose members sign in, step by step
-- [Testing a Web App Locally](../web-apps/testing-locally.md) — the Docker Developer Edition, and the site as published
+- [Testing a Web App Locally](../web-apps/testing-locally.md) — the engine's Developer Edition, and the site as published
 - [Data Schemas](../development/data-schemas.md) — the types a blueprint and a mapping name

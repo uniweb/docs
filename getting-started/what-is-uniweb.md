@@ -95,7 +95,7 @@ An agent and a developer can work on the same project, and the people editing in
 
 The framework is open source, and the project is ordinary files: React code, the site's words in Markdown and its settings in YAML, with its history in Git. A website can be built for any static host, with `uniweb deploy` or `uniweb export`.
 
-Live content, forms, visitor statistics and Promote are services of Uniweb hosting and Uniweb App; on a static host, a site uses what that host or another service offers instead. A web app's members' data is kept in its Application Engine, and its components reach the engine through the SDK, so moving a web app to another platform means replacing its backend. To run the engine on your own servers, ask about [self-hosting](https://uniweb.io/self-hosted).
+Live content, forms, visitor statistics and Promote are services of Uniweb hosting and Uniweb App; on a static host, a site uses what that host or another service offers instead. A web app's members' data is kept in its Application Engine, and its components reach the engine through the SDK, so moving a web app to another platform means replacing its backend.
 
 ---
 

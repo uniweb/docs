@@ -109,7 +109,7 @@ Whichever of these writes an entry, the engine applies the same rules to the wri
 
 You can build and test the whole app on your machine before anyone pays for anything:
 
-1. **The Docker Developer Edition** runs the full Application Engine and PostgreSQL on your machine. It is free for development and doesn't expire. `uniweb create` sets it up for a solution, and `uniweb dev` runs your site against it, with an engine of its own.
+1. **The engine's Developer Edition** runs the full Application Engine and PostgreSQL on your machine, in a container. It is free for development and doesn't expire. `uniweb create` sets it up for a solution, and `uniweb dev` runs your site against it, with an engine of its own.
 2. **`uniweb dev --published`** runs your working copy against a published site's own engine, on Uniweb or on the Developer Edition.
 
 [Testing a Web App Locally](./testing-locally.md) walks through both.
@@ -122,7 +122,7 @@ You can build and test the whole app on your machine before anyone pays for anyt
 
 The site's owner then sets up what is theirs in the **Solution Owner Console**, the generic admin every solution gets: roles and teams, their Stripe account, coupons, and the addresses and keys of integrations. None of it belongs in your files. The admin screens your solution's own staff use, in your solution's words, are part of your foundation ([Building a Solution](./building-a-solution.md)).
 
-The engine is a paid service, managed and billed in Uniweb App. Its plans differ in the resources they give your solution, not in what the engine can do ([pricing](https://uniweb.io/pricing)). To run the engine in production on your own infrastructure, ask about [self-hosting](https://uniweb.io/self-hosted).
+The engine is a paid service, managed and billed in Uniweb App. Its plans differ in the resources they give your solution, not in what the engine can do ([pricing](https://uniweb.io/pricing)).
 
 ---
 
@@ -131,7 +131,7 @@ The engine is a paid service, managed and billed in Uniweb App. Its plans differ
 - [The Entity Model](./the-entity-model.md): how to model a domain with Models and entities
 - [Building a Solution](./building-a-solution.md): the parts of a site that is also an app, step by step
 - [The SDK](./the-sdk.md): `@uniweb/sdk`, and the habits a component needs
-- [Testing a Web App Locally](./testing-locally.md): the Docker Developer Edition, and the site as published
+- [Testing a Web App Locally](./testing-locally.md): the engine's Developer Edition, and the site as published
 - [Compute Functions](./compute-functions.md): small logic the platform runs for your foundation
 - [Blueprint](../reference/blueprint.md): how a site's engine starts
 - `uniweb guide backend`: the same, written for the agent building it

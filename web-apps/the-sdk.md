@@ -58,7 +58,7 @@ under `services:` — and asks your host to leave its own off.
 
 ## Building before anything is live
 
-You build against a real engine from the first screen. The Docker Developer Edition runs the full
+You build against a real engine from the first screen. The engine's Developer Edition runs the full
 engine on your machine: `uniweb create --template <a solution template>` sets one up for the
 project, and `uniweb dev` serves your site against it. `uniweb dev --published` runs your working
 copy against a published site's own engine. [Testing a Web App Locally](./testing-locally.md)
@@ -201,7 +201,7 @@ the components that need a session are simply not rendered on the site that has 
 
 - [The Application Engine](./the-application-engine.md) — what the engine gives a site, and where your logic runs
 - [Building a Solution](./building-a-solution.md) — the parts of a site that is also an app, step by step
-- [Testing a Web App Locally](./testing-locally.md) — the Docker Developer Edition, and the site as published
+- [Testing a Web App Locally](./testing-locally.md) — the engine's Developer Edition, and the site as published
 - **[`@uniweb/sdk`](https://www.npmjs.com/package/@uniweb/sdk)** — the SDK's own reference, in full
 - [Data Sources](../development/data-sources.md) — content, which is a different problem
 - [Site Configuration](../reference/site-configuration.md#accounts) — `services.backend`, and `$devBackend:` for an engine on your machine

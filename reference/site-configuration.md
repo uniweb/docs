@@ -738,8 +738,8 @@ services:
 $devBackend: http://localhost:8080/api   # in `uniweb dev`, the engine at this address answers it
 ```
 
-`uniweb create` writes it for a project whose engine it sets up: the Docker Developer Edition, on
-your machine ([Testing a Web App Locally](../web-apps/testing-locally.md#the-docker-developer-edition)).
+`uniweb create` writes it for a project whose engine it sets up: the engine's Developer Edition, on
+your machine ([Testing a Web App Locally](../web-apps/testing-locally.md#the-developer-edition)).
 The dev server forwards each request it gets for the service to that address and keeps the
 engine's sign-in cookie on its own origin, so the page stays **same-origin** with what answers it
 and sign-in cookies behave as they will in production. `uniweb dev` then sends your foundation's own

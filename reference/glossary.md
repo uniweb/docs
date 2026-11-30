@@ -32,8 +32,8 @@ A theming environment applied per-section. The runtime wraps each section in a c
 **Data schema**
 The file a Model is written in — the fields a `person` or an `article` has. A component names a schema for each `content.data` key it declares (`data: { team: '@std/person' }`), and a query names the schema whose records it reads. `uniweb validate` checks records against it, a fetch fills a declared key of its type, and the editor builds its form from it. It never changes a record: a field a record lacks reaches the component absent. Refs name a namespace: `@/name` (the foundation's own), `@std/name` (the shared standards), `@org/name` (an organization's). See [Data Schemas](../development/data-schemas.md).
 
-**Docker Developer Edition**
-The full Application Engine and PostgreSQL, packaged to run in a container on your machine, with Docker or, on macOS 26 and later, Apple's `container`. It is free for development and doesn't expire, and the CLI publishes to it as it does to Uniweb. See [Testing a Web App Locally](../web-apps/testing-locally.md#the-docker-developer-edition).
+**Developer Edition**
+The Application Engine's edition for your machine: the full engine and PostgreSQL, licensed for development only and run in a container, with Docker or, on macOS 26 and later, Apple's `container`. It is free and doesn't expire, and the CLI publishes to it as it does to Uniweb. See [Testing a Web App Locally](../web-apps/testing-locally.md#the-developer-edition).
 
 **Entity**
 One thing of a Model, as the Application Engine holds it, with its identity, its owner, who it is shared with and its history: one course, one enrollment. In a site's files the word is [record](#record): a file in `records/`. See [The Entity Model](../web-apps/the-entity-model.md).
