@@ -1884,7 +1884,7 @@ uniweb site visit [<site-uuid>]                  # open the site, signed in as i
 
 The workspace is the one you chose at login, or `--org @handle` / `--personal` for this command. Without a uuid, every command but `list` acts on the site this project is synced to on that backend. `uniweb site list` shows each site's uuid — the one [`uniweb clone`](#uniweb-clone) takes, too.
 
-**`secret` sets a value a service of the site needs and no file may hold,** such as an ad platform's token (`uniweb site secret x token`, [Ad platforms](./site-configuration.md#ad-platforms-x-and-meta)).
+**`secret` sets a value a service of the site needs and no file may hold,** such as an ad platform's token (`uniweb site secret x token`, [Ad platforms](./site-configuration.md#ad-platforms-x-and-meta)). A key the page's own code uses in the browser, such as a map provider's, is not a secret: it goes in the site's [`placeholders`](./site-configuration.md#placeholders).
 
 - **It asks for the value** at a prompt that doesn't show what you type, and answers with only its last characters.
 - **No argument or file ever carries the value.** With no terminal to ask in, the command refuses. A value typed as an argument is refused without being shown, since it is already in your shell's history.

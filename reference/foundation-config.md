@@ -501,6 +501,31 @@ const currency = website.config?.placeholders?.currency || 'USD'
 
 A site may also hold placeholders its foundation doesn't declare, which its content uses as `{name}`; an editor shows those as plain values.
 
+### A key made for the browser
+
+A browser API, such as a map provider's, takes its key in the page. A key made for that is public by design: what protects it is the limits you set where it's issued, such as the addresses allowed to use it, the APIs it may call and a daily cap. So it's a site value like any other, and each site sets its own, in `site.yml` or in Uniweb App:
+
+```js
+// src/main.js
+export default {
+  placeholders: {
+    mapsKey: { type: 'string', label: 'Google Maps key', description: "A browser key, limited to this site's addresses" },
+  },
+}
+```
+
+```jsx
+const { website } = useWebsite()
+const mapsKey = website.config?.placeholders?.mapsKey   // none: show the address alone, never a broken map
+```
+
+- Load the provider's script in the browser, in an effect: the page is prerendered, and the map draws once the script arrives.
+- Allow every address the page is shown at, the app's preview and `localhost` included, or use a separate key for development.
+
+A **secret** is the other kind of key: one that spends money or reads data for whoever holds it, such as a model provider's API key. It never goes in `site.yml` and never reaches a page. You set it with [`uniweb site secret`](./cli-commands.md#uniweb-site) or in the app, for the host's service that uses it.
+
+Neither comes from `.env`. A site on Uniweb hosting is never built, and its foundation's `import.meta.env` was fixed when that version was built, the same for every site that uses it.
+
 ---
 
 ## Custom Layout

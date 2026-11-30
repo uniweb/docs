@@ -154,15 +154,15 @@ Write a transport when:
 
 Nothing in `site.yml` is private. The framework either embeds its config into built HTML (static builds) or has it injected into `__DATA__` at serve time — either way, the browser sees it. A site that puts a real API key in `site.yml` is publishing that key, and a transport that reads one from `ctx.website.config.fetcher` is reading a public value.
 
-The pattern is **same-origin proxying**:
+**A key made for the browser** (Mapbox public, Algolia search-only, Stripe publishable, a Google Maps browser key) is public by design: what protects it is the limits set where it's issued, and it needs no proxy. It may sit in `site.yml`: a transport's in its binding config, as above, and a component's in [`placeholders`](../reference/foundation-config.md#a-key-made-for-the-browser).
+
+**A secret** never goes in a file. On Uniweb hosting you set one with [`uniweb site secret`](../reference/cli-commands.md#uniweb-site), for the host's service that uses it, and no page reads it. On a static host, an API that needs one is called through **same-origin proxying**:
 
 - The site fetches `/api/articles` — a URL on its own origin.
 - Something between the browser and the upstream API (an edge worker, a small server) attaches the real credential server-side and forwards upstream.
 - The site's external query only ever contains `url: /api/articles`. The secret never leaves the server.
 
 For self-hosted deployments, put whatever you already use (a Cloudflare Worker, a reverse proxy, a small Node service) in front of the site and let the site fetch same-origin.
-
-**Publishable tokens** (Mapbox public, Algolia search-only, Stripe publishable) are a different category: they are designed to be sent from browsers and need no proxy.
 
 ---
 

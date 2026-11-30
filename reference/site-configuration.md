@@ -574,7 +574,9 @@ no options, only where `site.yml` already names it.
 
 **Everything but a credential is public.** An entry's options reach the built site — except
 `backend`'s settings, which only your host reads. A credential (`apiKey`, `token`, `secret`, …) is never
-sent or published: set it in the app, where secrets are kept.
+sent or published: set it in the app or with [`uniweb site secret`](./cli-commands.md#uniweb-site), where
+secrets are kept. A key made for the browser, such as a map provider's, is not that kind of credential:
+it is a site value, in [`placeholders`](#placeholders).
 
 The services are documented one by one below. For how a component asks for one, and what a host's
 answer means, see [Site Services](./site-services.md).
@@ -1461,6 +1463,8 @@ Questions? Write to {vendor.email} and we'll get back to you.
 ```
 
 Use them for anything repeated across pages that you would otherwise have to change in a dozen files — a company name, a support address, a product name, a current season.
+
+Your foundation's code can read them too, as values a site sets once: a shop's currency, or a key made for the browser, such as a map provider's ([Foundation Configuration → A key made for the browser](./foundation-config.md#a-key-made-for-the-browser)). Never a secret: everything in `site.yml` reaches the browser.
 
 ### How they resolve
 

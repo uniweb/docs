@@ -426,21 +426,13 @@ app.listen(3000)
 
 ## Environment Variables
 
-For build-time configuration, use Vite's env variables:
+A site on Uniweb hosting is never built, so nothing reads a `.env` file for it, and its foundation's `import.meta.env` was fixed when that foundation version was built, the same for every site that uses it.
 
-```bash
-# .env.production
-VITE_API_URL=https://api.example.com
-VITE_ANALYTICS_ID=G-XXXXXXXXXX
-```
+So give each site its own values in the site itself:
 
-Access in code:
-
-```js
-const apiUrl = import.meta.env.VITE_API_URL
-```
-
-**Note:** Only variables prefixed with `VITE_` are exposed to the client.
+- a value the page reads, such as a map provider's browser key, in [`placeholders`](./site-configuration.md#placeholders);
+- a secret with [`uniweb site secret`](./cli-commands.md#uniweb-site), which no file holds and no page reads;
+- an analytics ID in [`services`](./site-configuration.md#google-analytics-and-tag-manager).
 
 ---
 
