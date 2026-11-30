@@ -221,7 +221,7 @@ A section that should stay in view as the page scrolls says so with `sticky: tru
 
 `page.isSticky(area)` is true when any section in the area is sticky. In `uniweb dev`, a sticky box that cannot move — an area your element confines — is named in the console. A layout whose page doesn't scroll (only its `<main>` does, `scroll: 'main'`) keeps its chrome in view anyway.
 
-When a page opens with a section that lies under the header (`underHeader`, a section setting), the runtime gives the header's area wrapper no height, so the header lies over the body and the section starts at the top. An element of yours around `{header}` follows with nothing to change, as long as it adds no height of its own (no padding or min-height) and does not clip what overflows it.
+When a page opens with a section that lies under the header (`underHeader`, a section setting), the runtime gives the header's area wrapper no height, so the header lies over the body and the section starts at the top. An element of yours around `{header}` follows with nothing to change, as long as it adds no height of its own (no padding or min-height) and does not clip what overflows it. A layout whose body sits beside the header rather than under it says so once ([A body beside the header](#a-body-beside-the-header)).
 
 ---
 
@@ -463,6 +463,22 @@ export default {
 | CSS selector (e.g. `'main'`) | Runtime manages scroll on that element |
 
 This follows the same pattern as `background: 'self'` in section types — the layout tells the runtime "I handle this myself."
+
+#### A body beside the header
+
+A section such as a hero can ask to lie under the header when it opens a page (`underHeader`), so its picture reaches the top of the window. In a layout that sets the body beside the header rather than under it, as one with a sidebar or a sheet of paper beside the page, that would lay the bar over the sidebar. Such a layout says once that no section lies under its header:
+
+```js
+// src/layouts/SidebarLayout/meta.js
+export default {
+  areas: ['header', 'left', 'footer'],
+
+  // The body sits beside the header, never under it, whatever a section asks
+  underHeader: false,
+}
+```
+
+On its pages the header keeps its place in the flow, and `block.getNextBlockInfo()?.underHeader` is false, so a header that paints itself see-through over such a section stays solid. Only `false` means anything: a section asks to lie under the header, and a layout can only say none does.
 
 A foundation-level default can be set in `main.js` for all layouts that don't declare their own:
 
