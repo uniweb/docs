@@ -134,7 +134,7 @@ A picture made elsewhere, like this one, has colors no foundation knows. So the 
 - Given on the overlay, a color applies to every label. Given on a label, it applies to that one, as for *YOU*, whose ground is lighter than most.
 - `dark` holds the same two for the picture's dark version.
 
-The dark colors apply where the page is dark, by the theme's own rule: the site's dark scheme, or a visitor's dark system when the site follows it, unless a section pins its own theme. They apply from the first paint, through rules in kit's `theme-tokens.css`, which every foundation imports. Show your picture's dark version on the same rule, under `.scheme-dark` and in a section pinned `.context-dark`, as uniweb.io's stylesheet does for its two classes. Where the overlay gives no dark value, the light one applies.
+The dark colors apply where the place is dark, by the theme's own rule: where the page is dark, in the site's dark scheme or a visitor's dark system when the site follows it, unless the section is on a surface of its own. `light` and `dark` keep theirs in either scheme, and `medium` takes the page's. They apply from the first paint, through rules in kit's `theme-tokens.css`, which every foundation imports. Show your picture's dark version on the same rule: under `.scheme-dark`, which the page carries whenever it is dark, and in a `.context-dark` section, but not in a `.context-light` one. Where the overlay gives no dark value, the light one applies.
 
 ---
 
