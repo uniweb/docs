@@ -57,7 +57,7 @@ The blueprint says who may *add* entries of a type, and who reads or edits *ever
 | `teams` | `<id>: { label, joins? }` | the teams the backend begins with, each one empty. The id is how `access` names the team: lowercase letters, digits and dashes, never `members`. `label` is the team's name, the id when absent, and no two teams share one. `joins` is who the engine keeps in the team ([below](#a-team-the-engine-keeps-by-condition)) |
 | `access` | `<type>: { add?, all? }` | `add`: `open` lets every signed-in account add entries of the type; a list of teams lets those teams add them; `[]` lets nobody but the account that runs the site. `all`: `<team or members>: read` or `edit`, over every entry of the type, not only one's own. A type not listed, or an `add` not given, stays closed |
 | `publicQueries` | `<type>: { whole, where?, sort?, limit? }` | visitors who aren't signed in may read the type's entries. `whole` is required: `true` for whole entries, `false` for their briefs. `where`, `sort` and `limit` narrow them, in the language of [queries](./queries.md) |
-| `integrations` | `<id>: { mapping, channel, trigger, label?, filter?, enabled?, reply?, reply_about?, vendor? }` | what the backend starts connected to; see [Integrations](#integrations) |
+| `integrations` | `<id>: { mapping, channel, trigger, label?, filter?, settings?, enabled?, reply?, reply_about?, requires_role?, vendor? }` | what the backend starts connected to; see [Integrations](#integrations) |
 
 A type is named as your foundation names it: `@/vehicle` for its own, and the full name for any
 other (`@std/person`). A push sends each one in full, in your foundation's scope. While your
@@ -151,20 +151,31 @@ Each integration line in `blueprint.yml` takes:
 | `trigger` | `file` runs `manual`; `feed` runs `on_fetch`; `email` and `http` run `on_create`, `on_match`, `on_change` (once for each change a person makes) or `manual`; `hook` runs `on_event`, once for each event the other system posts to it |
 | `label` | its name; the id when absent. The id is lowercase letters, digits and dashes |
 | `filter` | which entries it acts on, `{ where: … }` in the language of [queries](./queries.md) |
+| `settings` | `hook` only: how the other system signs its events, which every backend of your solution shares. `signature` is `standard_webhooks`, the default, or `hmac_sha256`: the base64 HMAC-SHA256 of each event's body, in the header `signature_header` names, with the event's id in the header `id_header` names. A build and `uniweb doctor` check that it is a map on a `hook` line; a push refuses a setting the backend doesn't read, naming it |
 | `enabled` | `true` starts a `file` or `feed` integration switched on, or an `http` one that names a `vendor`. Leave it out for `email` and other `http` lines: the site's owner gives their address in the Solution Owner Console and switches them on there. A `hook` takes no `enabled` at all: it starts switched off, and its owner switches it on there once its signing key is set |
 | `reply` | `http` only: an inbound `document` or `list` mapping, named as `mapping` is, through which the endpoint's answer is written back ([Mappings § An `http` reply](./mappings.md#an-http-reply): a `list` reply takes no `path`). A push and a build refuse one that goes out or is a `set` |
 | `reply_about` | with a `reply` that writes a list of entries: the field of the reply's type (`section.field`, such as `identity.submission`) that the backend fills with the entry it sent. Nothing in it is a type, so it is sent as written |
+| `requires_role` | only on an integration a person runs, a `file` line or an `email` or `http` line that runs `manual`: the role a member needs to run it, `system_admin`, `unit_admin`, `content_editor`, `content_reader` or `user`. Absent, every member may run it |
 | `vendor` | `http` only: a function the platform runs in place of an address, `'@/courses#grade'`: a compute file the site's foundations carry, named as `mapping` is, then `#` and the function it exports. See [Compute Functions](../web-apps/compute-functions.md) |
 
 A `hook` integration is the other way in: it has an address of its own on the site's backend, where
 the other system posts its events, and each event is written through the line's mapping, an inbound
 `list` mapping. It starts switched off: in the Solution Owner Console its owner gives the key the
-other system signs its events with, in Standard Webhooks' form (`whsec_` and base64), or has the
-backend make one, shown once, and then switches it on.
+other system signs its events with, and then switches it on. By default the other system signs as
+Standard Webhooks do, with a key in their form (`whsec_` and base64), which the owner can also have
+the backend make, shown once. A system that signs another way is named on the line by its
+`settings`, since it signs the same way for every backend of your solution, and its key is then the
+one that system gives:
 
 ```yaml
 integrations:
   stock-arrivals: { label: Arrivals from inventory, mapping: '@/stock-arrivals', channel: hook, trigger: on_event }
+  shop-products:
+    label: Products from Shopify
+    mapping: '@/shopify-product'
+    channel: hook
+    trigger: on_event
+    settings: { signature: hmac_sha256, signature_header: X-Shopify-Hmac-Sha256, id_header: X-Shopify-Webhook-Id }
 ```
 
 An address, a URL or a key is never the file's: any other key on a line is refused.
