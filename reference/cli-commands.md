@@ -1006,7 +1006,7 @@ uniweb engine guide             # print the engine's own guide, for you or your 
 ```
 
 `setup` picks what runs the engine: Apple's `container` where it runs (macOS 26 and later),
-otherwise Docker, or the one `--runtime` names. The engine keeps that runtime. Then it takes your
+otherwise Docker, or the one `--container` names. The engine keeps what it was set up on. Then it takes your
 handle from the backend you are signed in to (Uniweb, by default). It gets the engine's files from
 that backend, where you accept the engine's licence in your browser, loads the engine's images,
 and starts the engine. The engine's organization takes your handle, so
@@ -1018,7 +1018,7 @@ in to Uniweb again (`uniweb login`), then `uniweb publish`.
 | Option | Description |
 |--------|-------------|
 | `--engine <dir>` | `setup`: take the engine's files from `<dir>` instead of downloading them |
-| `--runtime docker\|container` | `setup`: run the engine with Docker, or with Apple's `container`, instead of the one picked |
+| `--container docker\|apple` | `setup`: run the engine with Docker, or with Apple's `container`, instead of the one picked |
 | `--yes` | `reset`: go ahead and wipe it |
 | `<name>` | `status`, `start`, `stop`, `reset`: an engine by its name, instead of this project's |
 

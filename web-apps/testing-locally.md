@@ -28,7 +28,7 @@ uniweb dev                                              # registers your types, 
 ```
 
 `create` sees that the template's site asks for a `backend` service and has a `blueprint.yml`, and gives the project its engine:
-1. It picks what runs the engine: Apple's `container` where it runs, otherwise Docker (`--runtime docker` or `--runtime container` on `uniweb engine setup` chooses). Then it signs you in to Uniweb in your browser if you aren't. The engine is made under your handle, and you accept its licence there.
+1. It picks what runs the engine: Apple's `container` where it runs, otherwise Docker (`--container docker` or `--container apple` on `uniweb engine setup` chooses). Then it signs you in to Uniweb in your browser if you aren't. The engine is made under your handle, and you accept its licence there.
 2. It starts the engine and signs the CLI in to it.
 3. It names the engine in your site's `$devBackend` (see below).
 
