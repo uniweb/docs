@@ -65,6 +65,7 @@ What a site sells is an entry of its engine, such as a course or a membership, w
 - `useStore` reads the store's offerings, and whether the viewer holds each. Its `buy` sends the buyer to the payment page, or takes a free offering at once.
 - Its `stateOf` says what a Buy button draws from that one read (`offeringState` outside React).
 - `useCoupon` previews a code the buyer types, with what it takes off or why it can't apply, and `buy` takes the code it accepted. The owner makes the codes in the Solution Owner Console; the field and its words are your section type's.
+- `buy(offering, { inPage: true })` keeps the buyer on your page: the payment form opens in a frame you draw (kit's `Overlay`), and the store says when the offering is theirs.
 - `useEntitlements` lists what a member holds, for a "My courses" page, and `useHolders` lists who holds an entry, for an instructor's roster.
 - A member cancels a subscription on the site, or takes the cancel back, through `useEntitlements`; `ends_at` says when their access ends.
 
