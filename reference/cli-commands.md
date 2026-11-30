@@ -100,14 +100,14 @@ uniweb create .                  # Scaffold into the current directory
 | `--blank` | Create an empty workspace (grow with `uniweb add`) |
 | `--name <name>` | Project name (overrides slugified basename when used with `.`) |
 | `--no-git` | Skip git repository initialization |
-| `--no-engine` | A solution template: keep its mock backend, with no engine |
+| `--no-engine` | A solution template: no engine yet; `uniweb engine setup` gives it one later |
 | `--engine <dir>` | A solution template: take the engine's files from `<dir>` (a `compose.yaml`) instead of downloading them |
 
 **A solution template gets its own engine.** When the template's site asks for a `backend`
 service and has a `blueprint.yml`, `create` runs [`uniweb engine setup`](#uniweb-engine) as
 its last step. The engine runs on your machine in Docker, the CLI signs in to it, and the
 site's `$devBackend` names it. If a step can't finish (no Docker, no sign-in), the project
-keeps its mock backend and the output says how to finish: `uniweb engine setup`.
+has no engine until it does, and the output says how to finish: `uniweb engine setup`.
 
 ### In-place mode (`uniweb create .`)
 

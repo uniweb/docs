@@ -48,7 +48,7 @@ services:
 $devBackend: http://localhost:8080/api   # in `uniweb dev`, the engine at this address answers it
 ```
 
-Write the whole address the engine's instructions give for its API. The page still asks its own dev server, which forwards each request, so the page talks to one origin and sign-in cookies behave as they do in production. Your foundation names its own types in full (`@acme/track`), as a build does, because the engine holds them under those names. Register them with it first (`uniweb register`, signed in to it). Records come from your record files until you name the engine's records too (below).
+Write the whole address the engine's instructions give for its API. The page still asks its own dev server, which forwards each request, so the page talks to one origin and sign-in cookies behave as they do in production. `uniweb dev` then sends your foundation's own types in full, `@/track` as `@acme/track`, as a build does, because the engine holds them under those names. Register them with it first (`uniweb register`, signed in to it). Records come from your record files until you name the engine's records too (below).
 
 If nothing answers at the address, the dev server says so with a `502` that names it.
 
@@ -79,7 +79,7 @@ uniweb dev --published     # your working copy, against the site as published
 
 Your foundation and pages are the working copy's, with live reload. The site's services are the published site's: a member signs in to its real engine and may do what it allows, and a page shows the records its visitors see. The dev server reads the addresses from the published page and forwards each request, so the page talks to one origin, and sign-in cookies behave as they do on the published site. `$devBackend` is not used.
 
-Under `--published` your foundation names its own types in full (`@acme/track`), as a build does, so the engine answers for the types it holds. A type you add reaches it when you publish again. Record files reach the page when you `uniweb push` them.
+Under `--published`, `uniweb dev` sends your foundation's own types in full, `@/track` as `@acme/track`, as a build does, so the engine answers for the types it holds. A type you add reaches it when you publish again. Record files reach the page when you `uniweb push` them.
 
 **Public queries show here.** Entries a `blueprint.yml` opens to visitors who are not signed in (`publicQueries:`) reach a page through the site's records service, with `records: true` under `services:`. `uniweb dev` alone answers every query from your record files, so `--published` is where you see those entries before a visitor does.
 

@@ -740,8 +740,8 @@ $devBackend: http://localhost:8080/api   # in `uniweb dev`, the engine at this a
 your machine ([Testing a Web App Locally](../web-apps/testing-locally.md#the-docker-developer-edition)).
 The dev server forwards each request it gets for the service to that address and keeps the
 engine's sign-in cookie on its own origin, so the page stays **same-origin** with what answers it
-and sign-in cookies behave as they will in production. Your foundation then names its own types in
-full, as a build does.
+and sign-in cookies behave as they will in production. `uniweb dev` then sends your foundation's own
+types in full, `@/track` as `@acme/track`, as a build does.
 
 To show the engine's public records too, name both services in a map, each address whole:
 
