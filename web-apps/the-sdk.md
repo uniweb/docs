@@ -95,7 +95,13 @@ asked for.
 **Finish the links the engine mails where they land.** A sign-up's confirmation and a password
 reset each arrive as a link to the site's home page, a token in the address. A component the home
 page renders — a header or a layout is on every page — calls `useMailedLink()`, which says which
-step the link came for and finishes it.
+step the link came for and finishes it. An invitation sent to an address with no account comes
+the same way, and is taken up once the person signs in.
+
+**Let people sign in the way the owner offers.** `useSignInOptions()` says which ways the site
+offers: a password, a code the engine mails, a provider such as Google or Microsoft. For a
+provider, `useSignIn().withProvider(id)` leaves for its sign-in and comes back to the page, which
+then says how it went.
 
 **Let an administrator act only after confirming it is them.** On a site, an administrator
 reads what their role reaches and changes nothing through it until they confirm who they are, by
@@ -127,6 +133,11 @@ root of the organization the site's engine is founded with, unless the create na
 its units — a department, a course. `useUnits()` lists the ones the viewer is placed in, and
 `createEntity({ …, unit })` lands an entry in one.
 
+**Let a unit's administrators run it.** Whoever administers a unit — a course's instructor —
+staffs it, says who reads or edits a type's entries in it, and archives it when its use ends:
+`useUnitStaff({ unit })` and `useUnitEntryGrants({ unit, schema })`, once they confirm it is them.
+The people they invite answer in `useInvitations()`, drawn where a signed-in member lands.
+
 **Make each new entry once.** A second click on *Add*, or a retry after an answer that never
 came, makes a second entry, unless the create names the entry's own `uuid`. Make it with
 `uuidv7()` when the person starts adding the entry, and pass it to every create of it: a repeat
@@ -145,8 +156,8 @@ taken or the camera that took it.
 **Sell what the site sells.** What it sells is an entry of the engine, one your code
 creates through the SDK or the owner adds, never a file in `records/`, which the engine never
 holds. The owner sets the store's offerings in the Solution Owner Console; `useStore()` reads them,
-with whether the viewer holds each, and its `buy` sends the buyer to pay — or takes a free offering
-at once. A purchase lets the buyer read what they bought. `useEntitlements()` lists what a member
+with whether the viewer holds each, and its `buy` sends the buyer to pay, opens the payment form in
+the page with `inPage: true`, or takes a free offering at once. A purchase lets the buyer read what they bought. `useEntitlements()` lists what a member
 holds, and lets a member cancel a subscription, or take the cancel back, on the site.
 
 **Show the prices to everyone.** A visitor who isn't signed in sees the store's prices
@@ -154,6 +165,11 @@ through a site query on the store's catalog, `@uniweb/catalog`, which the site's
 `blueprint.yml` opens to visitors (`publicQueries`). A section that declares it receives each
 catalog with its offerings and prices, and the first page a visit lands on already shows them.
 It needs the site's engine and its live records.
+
+**Run the owner's integrations from a page.** An integration the owner set to run by hand —
+a vendor's file to import, entries to export, an entry to send to another system now — is a
+button you draw from `useIntegrations()`, which lists only those the member may run. Each run acts
+as the member.
 
 **Tell a member what concerns them.** `useNotifications()` reads their inbox: the unread
 count for a badge, and the rows — such as an entry shared with them — when they open it.

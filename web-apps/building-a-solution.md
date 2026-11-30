@@ -51,9 +51,10 @@ Each kind of entry is a Model, written as a data schema: a course, a lesson, a s
 
 Both are section types that read and write through `@uniweb/sdk`:
 
-- **The session:** `useSession`, sign-in and sign-up (`useSignIn`, `useSignUp`), the links the engine mails (`useMailedLink`).
+- **The session:** `useSession`, sign-in and sign-up (`useSignIn`, `useSignUp`), through a provider the owner offers too (`useSignIn`'s `withProvider`), and the links the engine mails (`useMailedLink`).
 - **Entries:** `useEntities` lists them, `useEntity` reads one, and `useEntityWriter` writes it.
 - **Sharing:** `useAccess` grants a person `read`, `edit` or `admin` on an entry, such as an instructor enrolling a student, and `useUnits` says where a new entry lands.
+- **Units:** a unit's administrator staffs it, says who reads or edits a type's entries in it, and archives it when its use ends, a course at the end of its term (`useUnitStaff`, `useUnitEntryGrants`). The people they invite answer in `useInvitations`.
 - **Acting for the solution:** an administrator acts through their role only after confirming it is them (`useElevation`). Draw your admin area's controls from what each entry says the viewer may do, since the engine decides.
 
 Ask whether the site has an engine before drawing any of it: `isBackendEnabled()` from `@uniweb/kit`. The same foundation then also serves a site without one, and what needs the engine draws nothing there.
@@ -77,7 +78,7 @@ The engine writes to each member's inbox: an entry someone shared with them, an 
 
 ### 7. Connect other systems
 
-An integration moves entries of a type to or from another system, through one of your foundation's mappings: a catalog feed out, a lead in ([Blueprint § Integrations](../reference/blueprint.md#integrations)). Small logic, such as grading a quiz against an answer key a learner must never see, can be a [compute function](./compute-functions.md) your foundation ships, which the platform runs.
+An integration moves entries of a type to or from another system, through one of your foundation's mappings: a catalog feed out, a lead in ([Blueprint § Integrations](../reference/blueprint.md#integrations)). One the owner set to run by hand is a button on your pages: `useIntegrations` lists those the member may run, `useImport` brings a vendor's file in after a preview, `exportFile` takes entries out to a file, and `useSendEntry` sends one entry now. Small logic, such as grading a quiz against an answer key a learner must never see, can be a [compute function](./compute-functions.md) your foundation ships, which the platform runs.
 
 ### 8. Work on your machine
 
