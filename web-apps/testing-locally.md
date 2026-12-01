@@ -28,11 +28,13 @@ uniweb dev                                              # registers your data sc
 ```
 
 `create` sees that the template's site asks for a `backend` service and has a `blueprint.yml`, and gives the project its engine:
-1. It picks what runs the engine: Apple's `container` where it runs, otherwise Docker (`--container docker` or `--container apple` on `uniweb engine setup` chooses). Then it signs you in to Uniweb in your browser if you aren't. The engine is made under your handle, and you accept its licence there.
+1. It picks what runs the engine: Apple's `container` where it runs, otherwise Docker (`--container docker` or `--container apple` on `uniweb engine setup` chooses). Then it signs you in to Uniweb in your browser if you aren't. The engine is made under your handle, and you accept its licence there. It also gets the engine's check-in from your account: the engine checks in with Uniweb each time it starts and about once a day, and keeps working offline in between for as long as its lease runs.
 2. It starts the engine. The CLI stays signed in to Uniweb, where you publish. On macOS, your machine reaches an engine in Apple's `container` only once Apple's container is allowed in System Settings → Privacy & Security → Local Network; if the engine never answers, allow it there, then run `container system stop` and `container system start`.
 3. It names the engine in your site's `$devBackend` (see below).
 
 The engine prints where its Admin App is and how to sign in as its owner. To add the engine to a project you already have, run `uniweb engine setup` in it.
+
+While the engine can't serve, say a licence it needs isn't accepted yet or it has been offline past its lease, it serves nothing, and its data is untouched. `uniweb dev`, `uniweb engine start` and `uniweb engine status` say why and what to do. When a newer engine release is offered, they say so too, and nothing changes until you update.
 
 `uniweb dev` then starts the engine if it is stopped. It registers your data schemas on the engine, with the engine's own key, when they change (`uniweb engine register` does that on its own), sends your `blueprint.yml` the first time, and serves your site against it. The engine takes the blueprint once, as a live engine does. After that, change a setting in the engine's Admin App, or start the engine over. `uniweb engine status`, `start`, `stop` and `reset` manage it ([CLI reference](../reference/cli-commands.md#uniweb-engine)).
 
