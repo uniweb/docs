@@ -1005,17 +1005,24 @@ uniweb engine status            # whether it runs, and its addresses
 uniweb engine start | stop      # start it and wait until it answers; stop it, keeping its data
 uniweb engine reset --yes       # wipe it and start over: the next `uniweb dev` registers and sends the blueprint again
 uniweb engine guide             # print the engine's own guide, for you or your AI agent
+uniweb engine licence           # show the engine's licence, and whether your account accepted it
+uniweb engine licence --accept 1   # accept version 1 of it for your account
 ```
 
 `setup` picks what runs the engine: Apple's `container` where it runs (macOS 26 and later),
 otherwise Docker, or the one `--container` names. The engine keeps what it was set up on. Then it takes your
-handle from the backend you are signed in to (Uniweb, by default). It gets the engine's files from
-that backend, where you accept the engine's licence in your browser, loads the engine's images,
-and starts the engine. The engine's organization takes your handle, so
+handle from the backend you are signed in to (Uniweb, by default). If your account hasn't accepted
+the engine's licence, it shows it to you and asks. Then it gets the engine's files from that
+backend, loads the engine's images, and starts the engine. The engine's organization takes your handle, so
 your foundation's types register as `@<your handle>/…` on the engine and on Uniweb alike. Then
 `site.yml` names the engine's addresses. `uniweb create` runs it for a solution template. The CLI
 never signs in to the engine, and `uniweb login` refuses it: you stay signed in to Uniweb, where
 `uniweb publish` takes the site live.
+
+**The licence is yours to accept.** At a terminal, `setup` shows it and asks. Run by an AI agent,
+the CLI accepts nothing for you: the agent shows you the licence (`uniweb engine licence`) and, with
+your yes, runs `uniweb engine licence --accept <version>`. The version names the text you read, so a
+licence that changed since is refused until you read the new one.
 
 `register` does what `uniweb dev` does as it starts: it registers the project's data schemas on the
 engine with the engine's own key, then sends `blueprint.yml` once. It is a registration, never a
@@ -1026,6 +1033,7 @@ publish, and `uniweb dev` makes it again whenever the schemas change.
 | `--engine <dir>` | `setup`: take the engine's files from `<dir>` instead of downloading them |
 | `--container docker\|apple` | `setup`: run the engine with Docker, or with Apple's `container`, instead of the one picked |
 | `--yes` | `reset`: go ahead and wipe it |
+| `--accept <version>` | `licence`: accept that version of the engine's licence for your account |
 | `<name>` | `status`, `start`, `stop`, `reset`: an engine by its name, instead of this project's |
 
 **Reset before going live.** Your site goes live with a new engine that starts from
