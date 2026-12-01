@@ -41,7 +41,7 @@ The two sides are made differently. The public pages, with their static and dyna
 The tools for building, editing, hosting and promoting a site are one platform, so they work together without being connected by hand:
 
 - Every publish updates the site in Uniweb App, so it is ready to preview and edit at any time, whether or not anyone uses the app yet.
-- Edits made in Uniweb App come back to the project as a Git merge, and your agent checks for them before it works.
+- Edits made in Uniweb App reach the project when you or your agent bring them in with `uniweb pull`, which in a Git repository commits and merges them as `git pull` does. The app has no access to your repository, and your agent checks for those edits before it works.
 - Visitor statistics need no tag to install, and Promote counts what each post and campaign brought with those same statistics.
 - Uniweb hosting can tell X and Meta which of their ad clicks led to a sign-up, from its servers, with nothing added to your pages.
 - Your agent works on all of it with one command-line tool: the site, its publishing and its promotion.

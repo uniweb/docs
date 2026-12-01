@@ -30,7 +30,7 @@ Add people whenever the site needs them:
 - **Developers** work in the files, with Git, as in any project.
 - **Your agent** is one more collaborator. Before it works, it checks what changed in Uniweb App (`uniweb status`) and brings those edits into the project.
 
-Edits made in Uniweb App come back to the project as a Git merge, and a push that would overwrite them stops first, so nobody's work is overwritten without asking.
+Edits made in Uniweb App reach the project when you bring them in with `uniweb pull` (or `uniweb refresh` or `uniweb sync`): the app has no access to your repository. In a Git repository, `pull` commits them and merges them into your branch, as `git pull` does. A push that would overwrite them stops first, so nobody's work is overwritten without asking.
 
 ## A second language
 
