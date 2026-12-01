@@ -24,7 +24,7 @@ uniweb docs                    # Generate component documentation
 uniweb doctor                  # Diagnose project configuration
 uniweb validate                # Check content against the data schemas your foundation declares
 uniweb compute run <file>#<fn>  # Run a compute function on this machine, under the rules it runs by
-uniweb engine setup           # A solution's own engine on this machine (start, stop, status, reset)
+uniweb engine setup           # A solution's own engine on this machine (register, start, stop, status, reset)
 uniweb update                  # Reconcile workspace state with the running CLI
 uniweb i18n <command>          # Manage translations
 uniweb label [file]            # Place a picture's words over it, in a browser on this machine
@@ -105,8 +105,8 @@ uniweb create .                  # Scaffold into the current directory
 
 **A solution template gets its own engine.** When the template's site asks for a `backend`
 service and has a `blueprint.yml`, `create` runs [`uniweb engine setup`](#uniweb-engine) as
-its last step. The engine runs on your machine, in Apple's `container` or in Docker, the CLI
-signs in to it, and the site's `$devBackend` names it. If a step can't finish (neither runs,
+its last step. The engine runs on your machine, in Apple's `container` or in Docker, and the
+site's `$devBackend` names it. The CLI stays signed in to Uniweb. If a step can't finish (neither runs,
 no sign-in), the project
 has no engine until it does, and the output says how to finish: `uniweb engine setup`.
 
@@ -450,11 +450,12 @@ and the output says so.
 
 **A project with its own engine** (`$devBackend` naming the engine `uniweb engine setup`
 started): `uniweb dev` starts the engine if it is stopped, and answers the engine's calls to your
-compute functions on the port the engine was given for them. It registers the project's types on the engine when they
-changed since the last time, and again whenever `src/schemas` changes while it runs. After the
+compute functions on the port the engine was given for them. It registers the project's data schemas on the engine, with
+the engine's own key, when they changed since the last time, and again whenever `src/schemas` changes while it runs
+(`uniweb engine register` does the same on its own). After the
 first registration it sends the site's `blueprint.yml`, which the engine takes once: change a
-setting afterwards in the engine's Admin App, or start over. It does all this only while the CLI is
-signed in to that engine, so a half-edited type never reaches Uniweb. The engine upgrades a
+setting afterwards in the engine's Admin App, or start over. The CLI never signs in to the engine,
+so nothing registered there reaches Uniweb. The engine upgrades a
 changed type in place, keeping its entries. A change those entries can't take is refused, and
 `uniweb dev` says to start the engine over: `uniweb engine reset --yes`.
 
@@ -999,7 +1000,8 @@ keys. A project finds its engine by the address its `site.yml::$devBackend` name
 
 ```bash
 uniweb engine setup             # give this project its engine, and point the project at it
-uniweb engine status            # whether it runs, its addresses, and whether the CLI works with it
+uniweb engine register          # register the project's data schemas on it, then send blueprint.yml
+uniweb engine status            # whether it runs, and its addresses
 uniweb engine start | stop      # start it and wait until it answers; stop it, keeping its data
 uniweb engine reset --yes       # wipe it and start over: the next `uniweb dev` registers and sends the blueprint again
 uniweb engine guide             # print the engine's own guide, for you or your AI agent
@@ -1010,10 +1012,14 @@ otherwise Docker, or the one `--container` names. The engine keeps what it was s
 handle from the backend you are signed in to (Uniweb, by default). It gets the engine's files from
 that backend, where you accept the engine's licence in your browser, loads the engine's images,
 and starts the engine. The engine's organization takes your handle, so
-your foundation's types register as `@<your handle>/…` on the engine and on Uniweb alike. The CLI
-then signs in to the engine, which replaces your session with Uniweb, and `site.yml` names the
-engine's addresses. `uniweb create` runs it for a solution template. To go live afterwards, sign
-in to Uniweb again (`uniweb login`), then `uniweb publish`.
+your foundation's types register as `@<your handle>/…` on the engine and on Uniweb alike. Then
+`site.yml` names the engine's addresses. `uniweb create` runs it for a solution template. The CLI
+never signs in to the engine, and `uniweb login` refuses it: you stay signed in to Uniweb, where
+`uniweb publish` takes the site live.
+
+`register` does what `uniweb dev` does as it starts: it registers the project's data schemas on the
+engine with the engine's own key, then sends `blueprint.yml` once. It is a registration, never a
+publish, and `uniweb dev` makes it again whenever the schemas change.
 
 | Option | Description |
 |--------|-------------|
@@ -1297,8 +1303,9 @@ Without a method flag, `login` asks which one to use. Without a terminal it need
 # Log in to the default backend, https://uniweb.app
 uniweb login
 
-# Log in to a local development server — push, pull and publish now go there
-uniweb login --server http://localhost:8080
+# Log in to another Uniweb backend — push, pull and publish now go there
+# (never the engine on your machine, which the CLI doesn't sign in to)
+uniweb login --server https://backend.example.com
 
 # Work in an organization's workspace (switches without logging in again)
 uniweb login --org @acme
@@ -1468,8 +1475,8 @@ uniweb register --schema-only
 # Preview the .uwx (and the code-file plan); submit nothing
 uniweb register --dry-run
 
-# Register on a local backend: log in there first
-uniweb login --server http://localhost:8080
+# Register on another backend: log in there first
+uniweb login --server https://backend.example.com
 uniweb register
 ```
 

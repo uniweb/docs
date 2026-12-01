@@ -110,7 +110,7 @@ Whichever of these writes an entry, the engine applies the same rules to the wri
 You can build and test the whole app on your machine before anyone pays for anything:
 
 1. **The engine's Developer Edition** runs the full Application Engine and PostgreSQL on your machine, in a container. It is free for development and doesn't expire. `uniweb create` sets it up for a solution, and `uniweb dev` runs your site against it, with an engine of its own.
-2. **`uniweb dev --published`** runs your working copy against a published site's own engine, on Uniweb or on the Developer Edition.
+2. **`uniweb dev --published`** runs your working copy against a published site's own engine, on Uniweb.
 
 [Testing a Web App Locally](./testing-locally.md) walks through both.
 

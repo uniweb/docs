@@ -9,7 +9,7 @@ You can build and test a web app entirely on your machine. Two things can answer
 | | what answers | use it |
 | --- | --- | --- |
 | **[The Developer Edition](#the-developer-edition)** | the full Application Engine and PostgreSQL, on your machine | from the first screen you build, to see exactly what production does before anything is live |
-| **[The site as published](#the-site-as-published)** | a published site's own engine, on Uniweb or on the Developer Edition | to run your working copy against real data |
+| **[The site as published](#the-site-as-published)** | a published site's own engine, on Uniweb | to run your working copy against real data |
 
 Your foundation doesn't change between them. It talks to whichever one answers through [`@uniweb/sdk`](./the-sdk.md), and never names an address.
 
@@ -24,19 +24,19 @@ There are two steps, and the CLI runs them both:
 ```bash
 uniweb create my-app --template <a solution template>   # the project, and its engine, started
 cd my-app && npm install
-uniweb dev                                              # registers your types, and runs the site against the engine
+uniweb dev                                              # registers your data schemas on the engine, and runs the site against it
 ```
 
 `create` sees that the template's site asks for a `backend` service and has a `blueprint.yml`, and gives the project its engine:
 1. It picks what runs the engine: Apple's `container` where it runs, otherwise Docker (`--container docker` or `--container apple` on `uniweb engine setup` chooses). Then it signs you in to Uniweb in your browser if you aren't. The engine is made under your handle, and you accept its licence there.
-2. It starts the engine and signs the CLI in to it.
+2. It starts the engine. The CLI stays signed in to Uniweb, where you publish.
 3. It names the engine in your site's `$devBackend` (see below).
 
 The engine prints where its Admin App is and how to sign in as its owner. To add the engine to a project you already have, run `uniweb engine setup` in it.
 
-`uniweb dev` then starts the engine if it is stopped. It registers your types with the engine when they change, sends your `blueprint.yml` the first time, and serves your site against it. The engine takes the blueprint once, as a live engine does. After that, change a setting in the engine's Admin App, or start the engine over. `uniweb engine status`, `start`, `stop` and `reset` manage it ([CLI reference](../reference/cli-commands.md#uniweb-engine)).
+`uniweb dev` then starts the engine if it is stopped. It registers your data schemas on the engine, with the engine's own key, when they change (`uniweb engine register` does that on its own), sends your `blueprint.yml` the first time, and serves your site against it. The engine takes the blueprint once, as a live engine does. After that, change a setting in the engine's Admin App, or start the engine over. `uniweb engine status`, `start`, `stop` and `reset` manage it ([CLI reference](../reference/cli-commands.md#uniweb-engine)).
 
-The CLI works with one backend at a time, and after `create` that is your engine. To go live, sign in to Uniweb again with `uniweb login`, then `uniweb publish`. Before you do, run `uniweb engine reset --yes` and check that the site still works. Your live site starts from `blueprint.yml` and your types, not from your local engine's test data.
+You never sign in to the engine. The CLI stays signed in to Uniweb, and registering your data schemas on the engine is a registration, not a publish. When the site is ready, `uniweb publish` takes it live on Uniweb, as any site. Before you do, run `uniweb engine reset --yes` and check that the site still works. Your live site starts from `blueprint.yml` and your types, not from your local engine's test data.
 
 ### `uniweb dev` against an engine on your machine
 
