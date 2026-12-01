@@ -29,7 +29,7 @@ uniweb dev                                              # registers your data sc
 
 `create` sees that the template's site asks for a `backend` service and has a `blueprint.yml`, and gives the project its engine:
 1. It picks what runs the engine: Apple's `container` where it runs, otherwise Docker (`--container docker` or `--container apple` on `uniweb engine setup` chooses). Then it signs you in to Uniweb in your browser if you aren't. The engine is made under your handle, and you accept its licence there.
-2. It starts the engine. The CLI stays signed in to Uniweb, where you publish.
+2. It starts the engine. The CLI stays signed in to Uniweb, where you publish. On macOS, your machine reaches an engine in Apple's `container` only once Apple's container is allowed in System Settings → Privacy & Security → Local Network; if the engine never answers, allow it there, then run `container system stop` and `container system start`.
 3. It names the engine in your site's `$devBackend` (see below).
 
 The engine prints where its Admin App is and how to sign in as its owner. To add the engine to a project you already have, run `uniweb engine setup` in it.
