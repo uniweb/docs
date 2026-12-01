@@ -36,6 +36,8 @@ The engine prints where its Admin App is and how to sign in as its owner. To add
 
 `uniweb dev` then starts the engine if it is stopped. It registers your data schemas on the engine, with the engine's own key, when they change (`uniweb engine register` does that on its own), sends your `blueprint.yml` the first time, and serves your site against it. The engine takes the blueprint once, as a live engine does. After that, change a setting in the engine's Admin App, or start the engine over. `uniweb engine status`, `start`, `stop` and `reset` manage it ([CLI reference](../reference/cli-commands.md#uniweb-engine)).
 
+Each time `uniweb dev` registers your foundation on the engine, it raises `uniweb.engine` in the foundation's `package.json` to that engine's release, such as `"1.6"`, and never lowers it. That is the oldest engine your code was tested against. `uniweb publish` sends it with the foundation, and a backend on an older engine refuses the foundation and says so, rather than serving code it may not run.
+
 You never sign in to the engine. The CLI stays signed in to Uniweb, and registering your data schemas on the engine is a registration, not a publish. When the site is ready, `uniweb publish` takes it live on Uniweb, as any site. Before you do, run `uniweb engine reset --yes` and check that the site still works. Your live site starts from `blueprint.yml` and your types, not from your local engine's test data.
 
 ### `uniweb dev` against an engine on your machine
