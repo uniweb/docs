@@ -40,6 +40,7 @@ The Application Engine works at the level of the app's domain. You declare the k
 | Who may see what | rules you write for each table or collection | each entry's owner and the people it is shared with, checked by the engine |
 | Payments and messages | other services, extensions or code of your own | the engine's store and inbox |
 | From the front end | a client library and the queries you write | the SDK's React hooks, with no routes, tokens or fetch code |
+| On your machine | the service's local stack or emulators | the engine's Developer Edition: the full engine, set up for the project by the CLI and kept in step with your data schemas by `uniweb dev` |
 
 **What you gain:** a backend that already has what most web apps need, so you write no tables, access rules, queries or server routes. Logic of your own goes where it fits: in the browser, in a [compute function](../web-apps/compute-functions.md) the platform runs, or in an outside service through an integration.
 

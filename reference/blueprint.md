@@ -91,7 +91,7 @@ access:
   them in.
 - **The file names types only**, since no record exists when a backend starts. A condition on
   one record ("holds the Annual membership"), and which teams may buy an offering, are set in
-  the Admin App.
+  the Solution Owner Console.
 - **A site never learns which teams the viewer is in.** It asks what they may do, and a team's
   members get different answers: whether they may add a type (`useMayCreate`), what each
   entry allows (`mayDo`), and whether they may buy an offering (`offeringState` reads
@@ -215,7 +215,7 @@ back to `blueprint.yml`, never into `site.yml`, and a pull of what you pushed ch
 The engine on your machine, its Developer Edition, starts from the blueprint as a live
 engine does: every type closed until the blueprint opens it, with its sign-up mode and its teams.
 `uniweb dev` sends it `blueprint.yml` the first time it serves the site, and the engine takes it
-once. After that, change a setting in the engine's Admin App, or start the engine over with
+once. After that, change a setting in the engine's Solution Owner Console, or start the engine over with
 `uniweb engine reset`. Who is in each team is set there too, since the file never names people.
 To see the entries the blueprint opens to visitors, name the engine's records beside its API in
 `$devBackend` ([Testing a Web App Locally](../web-apps/testing-locally.md)).

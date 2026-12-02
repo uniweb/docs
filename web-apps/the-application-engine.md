@@ -107,12 +107,15 @@ Whichever of these writes an entry, the engine applies the same rules to the wri
 
 ## Build it on your machine
 
-You can build and test the whole app on your machine before anyone pays for anything:
+You build and test the whole app on your machine before anyone pays for anything. The engine's **Developer Edition** is the full Application Engine and its PostgreSQL database, in a container on your machine: Apple's `container` on macOS 26 and later, or Docker. It is free for development and doesn't expire. Each project gets an engine of its own, from `uniweb create` for a solution template or `uniweb engine setup` for a project you have, and `uniweb dev` serves your site against it:
 
-1. **The engine's Developer Edition** runs the full Application Engine and PostgreSQL on your machine, in a container. It is free for development and doesn't expire. `uniweb create` sets it up for a solution, and `uniweb dev` runs your site against it, with an engine of its own.
-2. **`uniweb dev --published`** runs your working copy against a published site's own engine, on Uniweb.
+- **What production does.** Sign-up and its mail, the teams and roles that decide what each member may do, what the blueprint opens to visitors, compute functions, and payments in Stripe's test mode, with no real money moved.
+- **In step with your work.** `uniweb dev` registers your data schemas on the engine whenever they change, and runs your compute functions from your working copy when the engine calls them, so an edit answers the next call.
+- **Under the names it will have live.** The engine holds your account's organizations on Uniweb, so a foundation's types are `@acme/course` on your machine as they are live.
+- **The owner's side.** You sign in to the engine's Solution Owner Console as its owner, and set there what a live engine's owner sets.
+- **Kept as it moves on.** `uniweb engine update` moves the engine to a newer release, keeping its data when the release opens it. Your foundation records the engine it was last tested against, and a live engine older than that refuses it rather than run it.
 
-[Testing a Web App Locally](./testing-locally.md) walks through both.
+Once the site is published, `uniweb dev --published` runs your working copy against its own engine, on Uniweb. [Testing a Web App Locally](./testing-locally.md) walks through both.
 
 ---
 

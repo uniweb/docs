@@ -41,6 +41,8 @@ Describe it as you would to a person: who it is for, what it should say or do, w
 
 Your part: say what you want, look at what you get, and do two things in your browser: sign in, and pay when the site goes live.
 
+**Building a web app?** Your agent also runs its [Application Engine](../web-apps/the-application-engine.md) on your computer, free, so you can sign up as a member and try the members' pages before anything is live. The engine is yours, so your agent signs you in to Uniweb to set it up and shows you the engine's licence to accept. On a Mac, it may also ask you to allow Apple's container in System Settings.
+
 We recommend Uniweb hosting even for a few pages: that is when it costs the least, and the site is ready to grow with no changes. To host it yourself instead, ask your agent to put it on a static host, such as GitHub Pages or Cloudflare Pages (see [Go live](#go-live)).
 
 ### Coming back later

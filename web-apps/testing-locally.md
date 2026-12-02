@@ -17,7 +17,7 @@ Your foundation doesn't change between them. It talks to whichever one answers t
 
 ## The Developer Edition
 
-The Developer Edition is the Application Engine's edition for your machine: the full engine and its PostgreSQL database, licensed for development only and run in a container, with Apple's `container` on macOS 26 and later or with Docker. It is free and doesn't expire. Each project gets an engine of its own, so what you test is what production does: sign-up and its mail, permissions, public queries, compute functions, and payments in Stripe's test mode.
+The Developer Edition is the Application Engine's edition for your machine: the full engine and its PostgreSQL database, licensed for development only and run in a container, with Apple's `container` on macOS 26 and later or with Docker. It is free and doesn't expire. Each project gets an engine of its own, so what you test is what production does: sign-up and its mail, permissions, public queries, compute functions, and payments in Stripe's test mode. It moves no real money, since it refuses a live Stripe key.
 
 There are two steps, and the CLI runs them both:
 
@@ -28,23 +28,23 @@ uniweb dev                                              # registers your data sc
 ```
 
 `create` sees that the template's site asks for a `backend` service and has a `blueprint.yml`, and gives the project its engine:
-1. It picks what runs the engine: Apple's `container` where it runs, otherwise Docker (`--container docker` or `--container apple` on `uniweb engine setup` chooses). Then it signs you in to Uniweb in your browser if you aren't. The engine is made under your handle. If your account hasn't accepted the engine's licence, the CLI shows it to you and asks. Run by an AI agent, the CLI accepts nothing for you: the agent shows you `uniweb engine licence` and, with your yes, runs `uniweb engine licence --accept <version>`. It also gets the engine's check-in from your account: the engine checks in with Uniweb each time it starts and about once a day, and keeps working offline in between for as long as its lease runs.
+1. It picks what runs the engine: Apple's `container` where it runs, otherwise Docker (`--container docker` or `--container apple` on `uniweb engine setup` chooses). Then it signs you in to Uniweb in your browser if you aren't. The engine is made under your handle. If your account hasn't accepted the engine's licence, the CLI shows it to you and asks. Run by an AI agent, the CLI accepts nothing for you: the agent shows you `uniweb engine licence` and, with your yes, runs `uniweb engine licence --accept <version>`. It also gets the engine's check-in from your account: the engine checks in with Uniweb each time it starts and about once a day, and keeps working offline in between for as long as its lease runs. At each check-in it takes your account's organizations on Uniweb, so your foundation's types register on it under the names they will have live, such as `@acme/course`.
 2. It starts the engine. The CLI stays signed in to Uniweb, where you publish. On macOS, your machine reaches an engine in Apple's `container` only once Apple's container is allowed in System Settings → Privacy & Security → Local Network; if the engine never answers, allow it there, then run `container system stop` and `container system start`.
 3. It names the engine in your site's `$devBackend` (see below).
 
-The engine prints where its Admin App is and how to sign in as its owner. To add the engine to a project you already have, run `uniweb engine setup` in it.
+The engine prints where its Solution Owner Console is and how to sign in to it as the engine's owner, to set what the owner of a live engine sets. To add the engine to a project you already have, run `uniweb engine setup` in it.
 
 While the engine can't serve, say a licence it needs isn't accepted yet or it has been offline past its lease, it serves nothing, and its data is untouched. `uniweb dev`, `uniweb engine start` and `uniweb engine status` say why and what to do. When a newer engine release is offered, they say so too, and nothing changes until you run `uniweb engine update`. It moves the engine to that release, keeping its data when the new release opens it, and asks before wiping the data when it doesn't.
 
-`uniweb dev` then starts the engine if it is stopped. It registers your data schemas on the engine, with the engine's own key, when they change (`uniweb engine register` does that on its own), sends your `blueprint.yml` the first time, and serves your site against it. The engine takes the blueprint once, as a live engine does. After that, change a setting in the engine's Admin App, or start the engine over. `uniweb engine status`, `start`, `stop` and `reset` manage it ([CLI reference](../reference/cli-commands.md#uniweb-engine)).
+`uniweb dev` then starts the engine if it is stopped. It registers your data schemas on the engine, with the engine's own key, when they change (`uniweb engine register` does that on its own), sends your `blueprint.yml` the first time, and serves your site against it. The engine takes the blueprint once, as a live engine does. After that, change a setting in the engine's Solution Owner Console, or start the engine over. `uniweb engine status`, `start`, `stop` and `reset` manage it ([CLI reference](../reference/cli-commands.md#uniweb-engine)).
 
-Each time `uniweb dev` registers your foundation on the engine, it raises `uniweb.engine` in the foundation's `package.json` to that engine's release, such as `"1.6"`, and never lowers it. That is the oldest engine your code was tested against. `uniweb publish` sends it with the foundation, and a backend on an older engine refuses the foundation and says so, rather than serving code it may not run.
+Each time `uniweb dev` registers your foundation on the engine, it raises `uniweb.engine` in the foundation's `package.json` to that engine's release, such as `"1.6"`, and never lowers it. That is the engine your code was last tested against, and so the oldest it should run on. `uniweb publish` sends it with the foundation, and a backend on an older engine refuses the foundation and says so, rather than serving code it may not run.
 
 You never sign in to the engine. The CLI stays signed in to Uniweb, and registering your data schemas on the engine is a registration, not a publish. When the site is ready, `uniweb publish` takes it live on Uniweb, as any site. Before you do, run `uniweb engine reset --yes` and check that the site still works. Your live site starts from `blueprint.yml` and your types, not from your local engine's test data.
 
 ### `uniweb dev` against an engine on your machine
 
-`$devBackend` takes an engine's address. `uniweb dev` then forwards every request for your site's `backend` service to that engine:
+`$devBackend` takes an engine's address, and `uniweb engine setup` writes it for you. `uniweb dev` then forwards every request for your site's `backend` service to that engine:
 
 ```yaml
 services:
@@ -52,7 +52,7 @@ services:
 $devBackend: http://localhost:8080/api   # in `uniweb dev`, the engine at this address answers it
 ```
 
-Write the whole address the engine's instructions give for its API. The page still asks its own dev server, which forwards each request, so the page talks to one origin and sign-in cookies behave as they do in production. `uniweb dev` then sends your foundation's own types in full, `@/track` as `@acme/track`, as a build does, because the engine holds them under those names. Register them with it first (`uniweb register`, signed in to it). Records come from your record files until you name the engine's records too (below).
+Write the whole address the engine's instructions give for its API. The page still asks its own dev server, which forwards each request, so the page talks to one origin and sign-in cookies behave as they do in production. `uniweb dev` then sends your foundation's own types in full, `@/track` as `@acme/track`, as a build does, because the engine holds them under those names. It registers them there itself on an engine `uniweb engine setup` made. Records come from your record files until you name the engine's records too (below).
 
 If nothing answers at the address, the dev server says so with a `502` that names it.
 

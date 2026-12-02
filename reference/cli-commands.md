@@ -454,7 +454,7 @@ compute functions on the port the engine was given for them. It registers the pr
 the engine's own key, when they changed since the last time, and again whenever `src/schemas` changes while it runs
 (`uniweb engine register` does the same on its own). After the
 first registration it sends the site's `blueprint.yml`, which the engine takes once: change a
-setting afterwards in the engine's Admin App, or start over. The CLI never signs in to the engine,
+setting afterwards in the engine's Solution Owner Console, or start over. The CLI never signs in to the engine,
 so nothing registered there reaches Uniweb. The engine upgrades a
 changed type in place, keeping its entries. A change those entries can't take is refused, and
 `uniweb dev` says to start the engine over: `uniweb engine reset --yes`.
@@ -1006,6 +1006,7 @@ uniweb engine start | stop      # start it and wait until it answers; stop it, k
 uniweb engine reset --yes       # wipe it and start over: the next `uniweb dev` registers and sends the blueprint again
 uniweb engine guide             # print the engine's own guide, for you or your AI agent
 uniweb engine update            # move it to the release offered now, keeping its data when the release opens it
+uniweb engine get [<dir>]       # download the engine's files for this machine, for `setup --engine <dir>`
 uniweb engine licence           # show the engine's licence, and whether your account accepted it
 uniweb engine licence --accept 1   # accept version 1 of it for your account
 ```
@@ -1014,13 +1015,14 @@ uniweb engine licence --accept 1   # accept version 1 of it for your account
 otherwise Docker, or the one `--container` names. The engine keeps what it was set up on. Then it takes your
 handle from the backend you are signed in to (Uniweb, by default). If your account hasn't accepted
 the engine's licence, it shows it to you and asks. Then it gets the engine's files from that
-backend, loads the engine's images, and starts the engine. The engine's organization takes your handle, so
-your foundation's types register as `@<your handle>/…` on the engine and on Uniweb alike. Then
+backend, loads the engine's images, and starts the engine. The engine's owner is your handle, and at each
+check-in it takes your account's organizations, so your foundation's types register under the same
+names on the engine and on Uniweb, such as `@acme/…`. Then
 `site.yml` names the engine's addresses. `uniweb create` runs it for a solution template. The CLI
 never signs in to the engine, and `uniweb login` refuses it: you stay signed in to Uniweb, where
 `uniweb publish` takes the site live.
 
-`update` moves the project's engine to the release its backend offers now. It first checks that this CLI can drive the release (otherwise it says to update the CLI) and that the release opens the engine's data. If it does, the engine keeps its members, entries and settings. If it doesn't, updating wipes them, so `update` asks, or run unattended takes `--yes`, and nothing changes until then. It gets the engine a check-in when it has none, downloads the release, and restarts the engine on it, leaving it running or stopped as it was.
+`update` moves the project's engine to the release its backend offers now. It first checks that this CLI can drive the release (otherwise it says to update the CLI) and that the release opens the engine's data. If it does, the engine keeps its members, entries and settings. If it doesn't, updating wipes them, so `update` asks, or run unattended takes `--yes`, and nothing changes until then. It gets the engine a check-in when it has none, downloads the release, and restarts the engine on it, leaving it running or stopped as it was. `update <dir>` refreshes a folder of the engine's files, as `get` wrote it.
 
 **The licence is yours to accept.** At a terminal, `setup` shows it and asks. Run by an AI agent,
 the CLI accepts nothing for you: the agent shows you the licence (`uniweb engine licence`) and, with
@@ -1037,7 +1039,7 @@ publish, and `uniweb dev` makes it again whenever the schemas change.
 | `--container docker\|apple` | `setup`: run the engine with Docker, or with Apple's `container`, instead of the one picked |
 | `--yes` | `reset`, or an `update` whose release can't open the engine's data: go ahead and wipe it |
 | `--accept <version>` | `licence`: accept that version of the engine's licence for your account |
-| `<name>` | `status`, `start`, `stop`, `reset`: an engine by its name, instead of this project's |
+| `<name>` | `status`, `start`, `stop`, `reset`, `guide`, `update`: an engine by its name, instead of this project's |
 
 **Reset before going live.** Your site goes live with a new engine that starts from
 `blueprint.yml` and your types, not from your local engine's test data or settings. Starting
