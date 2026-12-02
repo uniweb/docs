@@ -1001,7 +1001,7 @@ keys. A project finds its engine by the address its `site.yml::$devBackend` name
 ```bash
 uniweb engine setup             # give this project its engine, and point the project at it
 uniweb engine register          # register the project's data schemas on it, then send blueprint.yml
-uniweb engine status            # whether it runs, and its addresses
+uniweb engine status            # whether it runs, its addresses, and the organizations it holds
 uniweb engine start | stop      # start it and wait until it answers; stop it, keeping its data
 uniweb engine reset --yes       # wipe it and start over: the next `uniweb dev` registers and sends the blueprint again
 uniweb engine guide             # print the engine's own guide, for you or your AI agent
