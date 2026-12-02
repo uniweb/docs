@@ -1005,6 +1005,7 @@ uniweb engine status            # whether it runs, and its addresses
 uniweb engine start | stop      # start it and wait until it answers; stop it, keeping its data
 uniweb engine reset --yes       # wipe it and start over: the next `uniweb dev` registers and sends the blueprint again
 uniweb engine guide             # print the engine's own guide, for you or your AI agent
+uniweb engine update            # move it to the release offered now, keeping its data when the release opens it
 uniweb engine licence           # show the engine's licence, and whether your account accepted it
 uniweb engine licence --accept 1   # accept version 1 of it for your account
 ```
@@ -1019,6 +1020,8 @@ your foundation's types register as `@<your handle>/…` on the engine and on Un
 never signs in to the engine, and `uniweb login` refuses it: you stay signed in to Uniweb, where
 `uniweb publish` takes the site live.
 
+`update` moves the project's engine to the release its backend offers now. It first checks that this CLI can drive the release (otherwise it says to update the CLI) and that the release opens the engine's data. If it does, the engine keeps its members, entries and settings. If it doesn't, updating wipes them, so `update` asks, or run unattended takes `--yes`, and nothing changes until then. It gets the engine a check-in when it has none, downloads the release, and restarts the engine on it, leaving it running or stopped as it was.
+
 **The licence is yours to accept.** At a terminal, `setup` shows it and asks. Run by an AI agent,
 the CLI accepts nothing for you: the agent shows you the licence (`uniweb engine licence`) and, with
 your yes, runs `uniweb engine licence --accept <version>`. The version names the text you read, so a
@@ -1032,7 +1035,7 @@ publish, and `uniweb dev` makes it again whenever the schemas change.
 |--------|-------------|
 | `--engine <dir>` | `setup`: take the engine's files from `<dir>` instead of downloading them |
 | `--container docker\|apple` | `setup`: run the engine with Docker, or with Apple's `container`, instead of the one picked |
-| `--yes` | `reset`: go ahead and wipe it |
+| `--yes` | `reset`, or an `update` whose release can't open the engine's data: go ahead and wipe it |
 | `--accept <version>` | `licence`: accept that version of the engine's licence for your account |
 | `<name>` | `status`, `start`, `stop`, `reset`: an engine by its name, instead of this project's |
 

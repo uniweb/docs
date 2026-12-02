@@ -34,7 +34,7 @@ uniweb dev                                              # registers your data sc
 
 The engine prints where its Admin App is and how to sign in as its owner. To add the engine to a project you already have, run `uniweb engine setup` in it.
 
-While the engine can't serve, say a licence it needs isn't accepted yet or it has been offline past its lease, it serves nothing, and its data is untouched. `uniweb dev`, `uniweb engine start` and `uniweb engine status` say why and what to do. When a newer engine release is offered, they say so too, and nothing changes until you update.
+While the engine can't serve, say a licence it needs isn't accepted yet or it has been offline past its lease, it serves nothing, and its data is untouched. `uniweb dev`, `uniweb engine start` and `uniweb engine status` say why and what to do. When a newer engine release is offered, they say so too, and nothing changes until you run `uniweb engine update`. It moves the engine to that release, keeping its data when the new release opens it, and asks before wiping the data when it doesn't.
 
 `uniweb dev` then starts the engine if it is stopped. It registers your data schemas on the engine, with the engine's own key, when they change (`uniweb engine register` does that on its own), sends your `blueprint.yml` the first time, and serves your site against it. The engine takes the blueprint once, as a live engine does. After that, change a setting in the engine's Admin App, or start the engine over. `uniweb engine status`, `start`, `stop` and `reset` manage it ([CLI reference](../reference/cli-commands.md#uniweb-engine)).
 
