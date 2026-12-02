@@ -44,31 +44,23 @@ You never sign in to the engine. The CLI stays signed in to Uniweb, and register
 
 ### `uniweb dev` against an engine on your machine
 
-`$devBackend` takes an engine's address, and `uniweb engine setup` writes it for you. `uniweb dev` then forwards every request for your site's `backend` service to that engine:
+`uniweb engine setup` names the engine's addresses in your site's `$devBackend`, and `uniweb dev` serves your site against them:
 
 ```yaml
 services:
   backend: true                          # in production, your host's
-$devBackend: http://localhost:8080/api   # in `uniweb dev`, the engine at this address answers it
+$devBackend:                             # in `uniweb dev`, the engine on your machine answers it
+  backend: http://localhost:4100/api
+  records: http://localhost:4100/<the engine's records path>/{locale}
 ```
 
-Write the whole address the engine's instructions give for its API. The page still asks its own dev server, which forwards each request, so the page talks to one origin and sign-in cookies behave as they do in production. `uniweb dev` then sends your foundation's own types in full, `@/track` as `@acme/track`, as a build does, because the engine holds them under those names. It registers them there itself on an engine `uniweb engine setup` made. Records come from your record files until you name the engine's records too (below).
+**The backend.** `uniweb dev` forwards every request for your site's `backend` service to the engine. The page still asks its own dev server, which forwards each request, so the page talks to one origin and sign-in cookies behave as they do in production. It sends your foundation's own types in full, `@/track` as `@acme/track`, as a build does, because the engine holds them under those names. If the engine doesn't answer, the dev server says so with a `502` that names its address.
 
-If nothing answers at the address, the dev server says so with a `502` that names it.
+**Public records.** The engine also serves the entries your `blueprint.yml` opens to visitors (`publicQueries:`). With `records`, `uniweb dev` acts as your site's host. Every query a page asks is answered from your record files and the engine's public entries together, merged the way a published site's records service merges them. Entries members created then show on a page next to the records in your files. If the engine doesn't answer, a page still gets your files' records. Your site's search keeps working from its local index.
 
-**Public records.** An engine also serves the entries your `blueprint.yml` opens to visitors (`publicQueries:`). Name its records address beside its API, each address whole as the engine's instructions give it:
+**Compute functions.** When an integration calls one of your [compute functions](./compute-functions.md), the engine asks a runner for it, and `uniweb dev` is that runner. The engine was given its address at setup: a port of its own on `127.0.0.1`, which an engine in Docker reaches, or, in Apple's `container`, on its network's gateway address, the only address of your machine a container reaches there. Each call runs the function from your working copy, so an edit answers the next call with nothing registered again. It runs under the same rules as `uniweb compute run`. A call that takes more CPU than the platform allows is refused, as the platform refuses it. The runner checks that each call is signed with the engine's own key, which it reads again after `uniweb engine reset`.
 
-```yaml
-$devBackend:
-  backend: http://localhost:8080/api
-  records: http://localhost:8080/<the engine's records path>/{locale}
-```
-
-With `records`, `uniweb dev` acts as your site's host. Every query a page asks is answered from your record files and the engine's public entries together, merged the way a published site's records service merges them. Entries members created then show on a page next to the records in your files. If the engine doesn't answer, a page still gets your files' records. Your site's search keeps working from its local index.
-
-**Compute functions.** When an integration calls one of your [compute functions](./compute-functions.md), the engine asks a runner for it. With `$devBackend` set to an address, `uniweb dev` is that runner. An engine set up with `uniweb engine setup` is already pointed at it: `uniweb dev` answers its calls on a port of their own: on `127.0.0.1`, which an engine in Docker can reach, or, for an engine in Apple's `container`, on its network's gateway address, the only address of your machine a container reaches there. For an engine you set up yourself, choose a port, give the engine `http://host.docker.internal:<port>/_compute` as its functions address, and start `uniweb dev` with `UNIWEB_FUNCTIONS_PORT=<port>`.
-
-Each call runs the function from your working copy, so an edit answers the next call with nothing registered again. It runs under the same rules as `uniweb compute run`. A call that takes more CPU than the platform allows is refused, as the platform refuses it. For an engine `uniweb engine setup` made, the runner checks that each call is signed by it, with the engine's own key, which it reads again after `uniweb engine reset`. For an engine you set up yourself, set `UNIWEB_FUNCTIONS_KEY` to its functions key before `uniweb dev`, and the runner checks each call with that.
+When `$devBackend` names no engine on your machine, as in a project cloned from someone else's, `uniweb dev` says so as it starts: `uniweb engine setup` gives the project an engine of its own.
 
 ---
 

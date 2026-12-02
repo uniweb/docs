@@ -128,8 +128,8 @@ service"* — the two differ, and [`useSearch`](./kit-reference.md) answers the 
 [Application Engine](../web-apps/the-application-engine.md), and it has to be provisioned, so on a site you publish you ask for it — `backend: true` under
 `services:` — and its address arrives in the payload. Arriving with the site does not make your host
 its provider — what answers there has a provider of its own. An address of your own is how a static
-build reaches a backend you run; in `uniweb dev`, `$devBackend` names the engine that answers it,
-such as the one on your machine, and the dev server forwards each request to it. See
+build reaches a backend you run; in `uniweb dev`, `$devBackend` names the engine on your machine that
+answers it, which `uniweb engine setup` writes, and the dev server forwards each request to it. See
 [The SDK](../web-apps/the-sdk.md).
 *This service was called `api` before; written that way under `services:`, it now stops the build
 with the new name.*

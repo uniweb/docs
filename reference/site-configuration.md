@@ -56,7 +56,7 @@ services:
     exclude: { routes: [/legal] }
   submit: https://forms.example.com/f/abc   # a provider you bring
   backend: true                      # ask your host for the site's own Application Engine
-$devBackend: http://localhost:8080/api   # what answers `backend` in `uniweb dev`: an engine's address (never published)
+$devBackend: http://localhost:4100/api   # what answers `backend` in `uniweb dev`: the engine `uniweb engine setup` names (never published)
 
 # Build Options
 build:
@@ -729,32 +729,24 @@ Without one, every type starts closed, and only the account that runs the site a
 
 ### Developing against it: `$devBackend`
 
-In `uniweb dev`, `$devBackend` names the engine that answers the site's `backend` service, by its
-whole address, `http:` or `https:`:
+In `uniweb dev`, `$devBackend` names the engine on your machine that answers the site's `backend`
+service: the engine's Developer Edition. `uniweb engine setup` writes it, with the engine's API and
+its records service ([Testing a Web App Locally](../web-apps/testing-locally.md#the-developer-edition)),
+and `uniweb create` runs setup for a solution template:
 
 ```yaml
 services:
   backend: true                          # in production, your host's
-$devBackend: http://localhost:8080/api   # in `uniweb dev`, the engine at this address answers it
+$devBackend:                             # in `uniweb dev`, the engine on your machine answers it
+  backend: http://localhost:4100/api
+  records: http://localhost:4100/<the engine's records path>/{locale}
 ```
 
-`uniweb create` writes it for a project whose engine it sets up: the engine's Developer Edition, on
-your machine ([Testing a Web App Locally](../web-apps/testing-locally.md#the-developer-edition)).
-The dev server forwards each request it gets for the service to that address and keeps the
+The dev server forwards each request it gets for the service to the engine and keeps the
 engine's sign-in cookie on its own origin, so the page stays **same-origin** with what answers it
 and sign-in cookies behave as they will in production. `uniweb dev` then sends your foundation's own
-types in full, `@/track` as `@acme/track`, as a build does.
-
-To show the engine's public records too, name both services in a map, each address whole:
-
-```yaml
-$devBackend:
-  backend: http://localhost:8080/api
-  records: http://localhost:8080/<the engine's records path>/{locale}
-```
-
-The dev server then answers your site's queries from your record files and the engine's public
-entries together. See
+types in full, `@/track` as `@acme/track`, as a build does, and answers your site's queries from your
+record files and the engine's public entries together. See
 [Testing a Web App Locally](../web-apps/testing-locally.md#uniweb-dev-against-an-engine-on-your-machine).
 
 > **`$devBackend` is never published.** Keys beginning with `$` are local to your working
