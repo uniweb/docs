@@ -487,6 +487,8 @@ When font imports are present, each page's `<head>` links the stylesheet for eac
 
 From a Google Fonts import, only the families your font roles use are requested: a family no role names is left out of the request, and an import left with none is dropped. Another provider's stylesheet is linked as written.
 
+An import is the quick way to try fonts, since a family takes one line. Once you've chosen, serving the files from your site gets text into its font sooner on a first visit: see [Self-hosted fonts](#self-hosted-fonts).
+
 Generated CSS variables:
 
 ```css
@@ -501,7 +503,7 @@ Foundations may also expose additional typefaces of their own (an editorial `fon
 
 ### Self-hosted fonts
 
-To serve fonts from your own origin instead of a CDN, place the files under `site/public/fonts/` and declare `@font-face` faces:
+Once you've chosen your fonts, serve their files from your own site: place them under `site/public/fonts/` and declare a face for each, in place of the import. The browser then asks for each file as soon as it reads a page, where an import makes it fetch the font service's stylesheet first, which names the files only once it arrives. Visitors' browsers don't contact a font service, and a font no service offers, such as one you licensed, loads the same way:
 
 ```yaml
 fonts:
@@ -525,6 +527,27 @@ Each face becomes an `@font-face` rule in the theme's CSS and a `<link rel="prel
 Write `src` as a path from the site root even when the site is deployed under a subdirectory (`base: /docs/`, a GitHub Pages project site). The base is prefixed for you, so the same `theme.yml` works at the root and under a prefix. A `src` that is already absolute (`https://…`, `//…`) is left alone.
 
 A site you publish with Uniweb gets the same fonts: `uniweb push` uploads each face's file with the site's other media, and the published pages load it from wherever the host serves that media.
+
+#### What a face's file decides
+
+- **The letters it draws.** A face has no `unicode-range`, so its one file serves every character in its family, and a letter the file lacks is drawn in the next font of the role's stack. Choose a file that holds every letter your site's languages use. When Google Fonts splits those across its files (Polish or Czech need `latin-ext` as well as `latin`, Russian needs `cyrillic`), use a WOFF2 file from the font's own release, which holds them all in a larger file, or keep that family in `import:`.
+- **When it downloads.** Every face is preloaded on every page, so each is a download on a first visit, whether the page draws it or not: a code font on pages with no code, an italic on pages with none. With an import, a page downloads only what it draws. List the faces your pages use, and leave a family that only a few pages use in `import:`.
+
+#### Taking the files from Google Fonts
+
+The files Google Fonts serves are the ones an import loads, so a family moved to `faces:` is drawn from the same files:
+
+1. **Read Google's stylesheet as a browser does.** Open the import's URL in a browser, or fetch it with a browser's `User-Agent` (other clients are sent TrueType files rather than WOFF2). For a variable family, ask for its weights as a range:
+
+   ```bash
+   curl -A "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36" \
+     "https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap"
+   ```
+
+2. **Pick the files for your languages.** The stylesheet has an `@font-face` block for each subset of the family, named in a comment (`/* latin */`, `/* latin-ext */`, `/* cyrillic */` …), with the characters it covers in its `unicode-range`. `latin` holds English and most Western European languages, such as French, Spanish, German, Italian and Portuguese. Download the `.woff2` of the subset that holds your languages' letters into `public/fonts/`; when they need more than one, see *The letters it draws* above.
+3. **Write a face for each file,** with the `weight` its block gives: `400 700` for a variable family, which draws every weight in that range from one file, or one weight for a family with a file per weight, such as Poppins. An italic is a file of its own, with `style: italic`.
+4. **Keep each family's licence beside its files.** The family's page on Google Fonts names it; most are the SIL Open Font License.
+5. **Take the family out of `import:`,** then check your pages: the browser's developer tools show which font each element is drawn in.
 
 ### Fonts beyond the three roles
 

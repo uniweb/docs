@@ -157,7 +157,9 @@ fonts:
 
 ### Loading web fonts
 
-If you're using fonts from Google Fonts (or another provider), tell the site where to load them:
+A font loads in one of two ways, and each suits a moment: a font service's stylesheet while you choose your fonts, and the font files served from your own site once you have.
+
+While you choose, name a stylesheet from Google Fonts or another font service. Trying a family takes one line:
 
 ```yaml
 fonts:
@@ -169,26 +171,28 @@ fonts:
     - url: "https://fonts.googleapis.com/css2?family=Poppins:wght@600;700"
 ```
 
-List the weights your design uses. A page downloads only the ones it draws text in.
+List the weights your design uses. A page downloads only the ones it draws text in. Your pages also get preconnect hints, so the browser starts connecting to the font service early, and several Google Fonts imports go out as one request.
 
-> **Automatic optimization:** When you use Google Fonts (or any external font provider), your pages get preconnect hints automatically, so the browser starts connecting to the font server earlier. You don't need to do anything extra — just list your imports and the optimization happens for you.
+### Self-hosting the fonts you chose
 
-### Self-hosting fonts
-
-Prefer not to depend on a font CDN — for privacy, offline use, or load consistency? Put the font files in your site's `public/fonts/` folder and declare them with `faces:`:
+Once you've chosen, put the font files in your site's `public/fonts/` folder and declare them with `faces:` in place of the import:
 
 ```yaml
 fonts:
-  heading: "Söhne, sans-serif"
-  body: "Inter, sans-serif"
+  body: "Inter, system-ui, sans-serif"
+  heading: "Poppins, system-ui, sans-serif"
 
   faces:
-    - { family: "Söhne", src: /fonts/soehne-bold.woff2, weight: 700 }
-    - { family: "Söhne", src: /fonts/soehne-regular.woff2, weight: 400 }
-    - { family: "Inter", src: /fonts/inter.woff2, weight: 400 }
+    - { family: Inter, src: /fonts/inter-latin.woff2, weight: "400 700" }
+    - { family: Poppins, src: /fonts/poppins-600.woff2, weight: 600 }
+    - { family: Poppins, src: /fonts/poppins-700.woff2, weight: 700 }
 ```
 
-Each face needs a `family` (matching the name you use in `body`/`heading`/`code` or any font your foundation offers), a `src` path (from your site root — a file at `public/fonts/x.woff2` is referenced as `/fonts/x.woff2`), and a `weight` (400 if you leave it out). The `@font-face` rules are written for you, and each file is preloaded, so the browser asks for it as soon as it reads the page. A face whose family none of your fonts use is skipped automatically, so it's fine to keep a shared list.
+The files then come from your site, and the browser asks for them as soon as it reads a page. With an import, it first fetches the font service's stylesheet, which names the files only once it arrives, so on a first visit your text takes its font later. Visitors' browsers don't contact the font service at all, and this is also how you load a font no service offers, such as one you licensed.
+
+Each face needs a `family` (matching the name you use in `body`/`heading`/`code` or any font your foundation offers), a `src` path (from your site root — a file at `public/fonts/x.woff2` is referenced as `/fonts/x.woff2`), and a `weight` (400 if you leave it out). A variable font draws a range of weights from one file, so its face gives the range, as Inter's does above. The `@font-face` rules are written for you, and each file is preloaded. A face whose family none of your fonts use is skipped automatically, so it's fine to keep a shared list.
+
+Every face is preloaded on every page, so list the faces your pages use, and choose files that hold all the letters your languages need. [Site Theming → Self-hosted fonts](../reference/site-theming.md#self-hosted-fonts) says how to take the files Google Fonts serves, and what a face's file decides.
 
 ### Using system fonts
 
