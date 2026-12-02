@@ -483,9 +483,9 @@ fonts:
 
 The framework wires these three roles onto elements for you: `body` → `body`, `heading` → `h1, h2, h3`, `code` → `code, pre, kbd, samp`. (`code` was formerly named `mono`; rename any `fonts.mono` to `fonts.code` — it is no longer an alias.)
 
-When font imports are present, the build injects the stylesheet `<link>` for each import into `<head>`, preceded by a `<link rel="preconnect">` for its origin so the DNS/TLS handshake overlaps the stylesheet request rather than following it. Multiple Google Fonts imports are merged into a single `css2` request, and Google gets a second preconnect for `fonts.gstatic.com` (where the font files themselves are served, separate from the CSS endpoint).
+When font imports are present, each page's `<head>` links the stylesheet for each import, preceded by a `<link rel="preconnect">` for its origin so the DNS/TLS handshake overlaps the stylesheet request rather than following it. Multiple Google Fonts imports are merged into a single `css2` request, and Google gets a second preconnect for `fonts.gstatic.com` (where the font files themselves are served, separate from the CSS endpoint).
 
-Only families you actually reference in `fonts:` are requested — an import for a family no unused role points at is dropped rather than downloaded.
+From a Google Fonts import, only the families your font roles use are requested: a family no role names is left out of the request, and an import left with none is dropped. Another provider's stylesheet is linked as written.
 
 Generated CSS variables:
 
@@ -520,9 +520,9 @@ fonts:
 | `style` | no | Defaults to `normal` |
 | `format` | no | Inferred from the file extension (`.woff2` → `woff2`) |
 
-The build emits one `@font-face` rule per face plus a `<link rel="preload">` hint, and **filters out any face whose family no font role references** — an unused face costs nothing. Consequently a `faces:` block with no matching role (`body`/`heading`/`code`, or a foundation font var) produces no CSS at all.
+Each face becomes an `@font-face` rule in the theme's CSS and a `<link rel="preload">` hint in each page's `<head>`, and **any face whose family no font role references is left out** — an unused face costs nothing. Consequently a `faces:` block with no matching role (`body`/`heading`/`code`, or a foundation font var) produces no CSS at all.
 
-Write `src` as a path from the site root even when the site is deployed under a subdirectory (`base: /docs/`, a GitHub Pages project site). The build prefixes the base for you, so the same `theme.yml` works at the root and under a prefix. A `src` that is already absolute (`https://…`, `//…`) is left alone.
+Write `src` as a path from the site root even when the site is deployed under a subdirectory (`base: /docs/`, a GitHub Pages project site). The base is prefixed for you, so the same `theme.yml` works at the root and under a prefix. A `src` that is already absolute (`https://…`, `//…`) is left alone.
 
 A site you publish with Uniweb gets the same fonts: `uniweb push` uploads each face's file with the site's other media, and the published pages load it from wherever the host serves that media.
 

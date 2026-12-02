@@ -169,9 +169,9 @@ fonts:
     - url: "https://fonts.googleapis.com/css2?family=Poppins:wght@600;700"
 ```
 
-Only load the font weights you actually use. Each weight adds to your page load time.
+List the weights your design uses. A page downloads only the ones it draws text in.
 
-> **Automatic optimization:** When you use Google Fonts (or any external font provider), the build automatically adds preconnect hints so the browser starts connecting to the font server earlier. You don't need to do anything extra — just list your imports and the optimization happens for you.
+> **Automatic optimization:** When you use Google Fonts (or any external font provider), your pages get preconnect hints automatically, so the browser starts connecting to the font server earlier. You don't need to do anything extra — just list your imports and the optimization happens for you.
 
 ### Self-hosting fonts
 
@@ -188,7 +188,7 @@ fonts:
     - { family: "Inter", src: /fonts/inter.woff2, weight: 400 }
 ```
 
-Each face needs a `family` (matching the name you use in `body`/`heading`/`code` or any font your foundation offers), a `src` path (from your site root — a file at `public/fonts/x.woff2` is referenced as `/fonts/x.woff2`), and a `weight`. The build writes the `@font-face` rules for you and preloads the files so text doesn't flash while they load. A face whose family none of your fonts use is skipped automatically, so it's fine to keep a shared list.
+Each face needs a `family` (matching the name you use in `body`/`heading`/`code` or any font your foundation offers), a `src` path (from your site root — a file at `public/fonts/x.woff2` is referenced as `/fonts/x.woff2`), and a `weight` (400 if you leave it out). The `@font-face` rules are written for you, and each file is preloaded, so the browser asks for it as soon as it reads the page. A face whose family none of your fonts use is skipped automatically, so it's fine to keep a shared list.
 
 ### Using system fonts
 
