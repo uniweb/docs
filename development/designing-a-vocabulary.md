@@ -52,7 +52,7 @@ A foundation whose layouts have no area beside the text can't make that site, wh
 **A design is the theme and the params.** Take the first of these that holds a difference, as in [Libraries](./libraries.md#when-two-sites-need-two-foundations):
 
 - Colors, fonts, light and dark: the site's `theme.yml`. Sections that use semantic tokens follow it with no change ([Thinking in Contexts](./thinking-in-contexts.md)).
-- Corner radius, shadow depth and spacing, which make a design classic or modern: variables you declare in `main.js` `vars` and every component reads, set per site in `theme.yml`.
+- Corner radius, shadow depth and spacing, which make a design classic or modern: variables you declare in `main.js` `vars` and every component reads, set per site in `theme.yml`. Uniweb names standard ones you may follow, so an author finds the same settings across the foundations that do ([Standard look variables](../reference/foundation-config.md#standard-look-variables)).
 - How a section lays out: a param, with a preset for each arrangement an author can start from.
 
 ```js

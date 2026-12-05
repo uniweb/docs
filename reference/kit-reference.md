@@ -1825,6 +1825,28 @@ The list comes back as the visitor left it only if its view does too: keep a fil
 
 ---
 
+## Stylesheets
+
+Kit's styles come as stylesheets a foundation imports in its `styles.css`, after Tailwind. Each owns one concern, so a foundation takes only what it draws:
+
+| Import | What it does |
+|--------|--------------|
+| `@uniweb/kit/theme-tokens.css` | Makes the theme's tokens and palette Tailwind utilities (`text-heading`, `bg-section`, `bg-primary-600`), and has Tailwind read kit's own classes. See [Site Theming → Tailwind Integration](./site-theming.md#tailwind-integration). |
+| `@uniweb/kit/prose-tokens.css` | Long-form text, in `Prose` and `Render` ([Both need the prose stylesheet](#both-need-the-prose-stylesheet)), colored by the theme. A site tunes it with `prose-*` variables ([Site Theming → Long-form text](./site-theming.md#long-form-text)). |
+| `@uniweb/kit/math-tokens.css` | Lays out equations. Opt-in: a foundation that renders equations imports it as well as the prose stylesheet. |
+| `@uniweb/kit/callout-tokens.css` | Draws the concept blocks such as `md:warning`, which are otherwise plain prose. Opt-in. |
+| `@uniweb/kit/looks.css` | Makes Tailwind's corners, shadows and line heights, and kit's prose, follow the standard look variables a foundation declares. Opt-in. See [Standard look variables](./foundation-config.md#standard-look-variables). |
+
+```css
+/* src/styles.css */
+@import "tailwindcss" source("./");
+@import "@uniweb/kit/theme-tokens.css";
+@import "@uniweb/kit/prose-tokens.css";
+@import "@uniweb/kit/looks.css";
+```
+
+---
+
 ## Words
 
 Kit is bundled into foundations for sites in any language, so its components bring no words of their own. They use what the author wrote, a role or a symbol. Where a word would help, a component takes it as a prop, and where that word comes from is your foundation's to decide: a constant for a foundation made for one site, or the site's content for one made for many.

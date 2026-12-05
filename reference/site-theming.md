@@ -742,6 +742,20 @@ vars:
   max-content-width: 72rem
 ```
 
+### Standard look variables
+
+Many foundations offer the same few settings, under names Uniweb standardizes: `shape` for how round corners are, `depth` for how strong shadows are, `space` for the room sections leave, and `type-headings`, `type-weight` and `type-letters` for the size, weight and letter-spacing of headings, with `type-lines` for the space between lines. A foundation that follows them reads each the same way, so the same line moves any of them:
+
+```yaml
+# site/theme.yml
+vars:
+  shape: 2      # round corners (0 square, 0.5 sharp, 1 soft)
+  depth: 0.6    # light shadows
+  space: 1.33   # spacious sections
+```
+
+Which of them a foundation offers is in its own variables, beside any of its own. Every step, and what each changes: [Standard look variables](./foundation-config.md#standard-look-variables).
+
 ## Tailwind Integration
 
 Foundations using Tailwind CSS v4 import a bridge file that maps theme variables to Tailwind's namespace:

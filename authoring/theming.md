@@ -471,6 +471,8 @@ vars:
 
 What settings are available depends entirely on your template. Check your template's documentation or look at the comments in the `theme.yml` file that came with your site.
 
+Many templates share some of these settings, with the same names and choices: `shape` sets how round corners are, from `0` (square) to `2` (round); `depth` how strong shadows are; `space` how much room sections leave; `type-headings`, `type-weight` and `type-letters` the size, weight and letter-spacing of headings; and `type-lines` the space between lines. A template that offers them reads them the same way, so what you learn with one carries over to the next. Every choice: [Standard look variables](../reference/foundation-config.md#standard-look-variables).
+
 ---
 
 ## Component-Specific Settings
