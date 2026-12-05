@@ -43,7 +43,7 @@ uniweb dev
 
 - A push makes the branch's content the site's: Uniweb App shows it, and the next publish, yours or an author's, takes it live. Records the branch added, changed or removed are live at once on a site that serves them, since a published site reads its records as the backend holds them.
 - A push also releases the branch's foundation code as the foundation's next version, the one the app shows the site with and the next publish takes live.
-- A version the branch registers with `uniweb register` becomes the foundation's newest. A push from your main branch then stops on it, and a publish of the site, an author's in Uniweb App included, may take it if it's a newer patch of the version the site names.
+- A version the branch registers with `uniweb register` becomes the foundation's newest, and a push from your main branch then stops on it.
 
 Nothing in the CLI knows the branch isn't meant to go live, so tell any agent that works on it.
 
@@ -51,7 +51,7 @@ Nothing in the CLI knows the branch isn't meant to go live, so tell any agent th
 
 **When it's ready,** merge the branch, check with `uniweb status`, and run `uniweb publish`. It releases the foundation's next version and takes the content live with it.
 
-**If other sites use this foundation,** each moves to the redesigned code at a publish: when it names the new version, or, for a patch, as Uniweb hosting decides ([How a published site gets new code](./deploying.md#how-a-published-site-gets-new-code)). A publish releases changed code as the next patch, so for a redesign that isn't backwards compatible, set a higher minor or major version in the foundation's `package.json` first ([`uniweb push`](../reference/cli-commands.md#uniweb-push)). Or give the redesigned site a foundation of its own, as [a new site](#a-new-site) can have.
+**If other sites use this foundation,** each moves to the redesigned code when it names the new version and publishes ([How a published site gets new code](./deploying.md#how-a-published-site-gets-new-code)). A publish releases changed code as the next patch, so for a redesign that isn't backwards compatible, set a higher minor or major version in the foundation's `package.json` first ([`uniweb push`](../reference/cli-commands.md#uniweb-push)). Or give the redesigned site a foundation of its own, as [a new site](#a-new-site) can have.
 
 **To go back,** revert the merge and publish again. A released foundation version never changes, so the earlier code goes out as a newer version.
 
@@ -61,7 +61,7 @@ Nothing in the CLI knows the branch isn't meant to go live, so tell any agent th
 
 A new site starts from a copy of this one's content. The copy must not name the original's site, as the original's `sync.json` does, and its foundation depends on what you're trying:
 
-- **The same foundation,** when the new site uses the vocabulary as it is. A foundation can serve several sites, and each moves to a new version of it at a publish ([How a published site gets new code](./deploying.md#how-a-published-site-gets-new-code)). Copy only the site's directory: see [Keeping the same foundation](#keeping-the-same-foundation).
+- **The same foundation,** when the new site uses the vocabulary as it is. A foundation can serve several sites, and each moves to a new version of it when it names it and publishes ([How a published site gets new code](./deploying.md#how-a-published-site-gets-new-code)). Copy only the site's directory: see [Keeping the same foundation](#keeping-the-same-foundation).
 - **A new foundation,** when the redesign changes the code. Copy the foundation's source too, and give it a name of its own. It is then a foundation of its own, with its own versions, and nothing it releases reaches the original site, which keeps the foundation it has.
 
 Don't keep a second copy of a foundation's source under the same name. Both copies would release into one line of versions, and a push from whichever is behind would stop on the other's newer version.

@@ -1477,7 +1477,7 @@ The pin's use is **validation**: checking that a site's chosen runtime satisfies
 
 ### A new version reaches a site at a publish
 
-Registering stores a version and moves no published site. A site names the version of its foundation that its content was composed with, and moves to another at a publish, by you or by an author in Uniweb App: to the version it names, or to a newer patch of it, as Uniweb hosting decides. The runtime is chosen at each publish too, from the floors above. See [Deploying → How a published site gets new code](../development/deploying.md#how-a-published-site-gets-new-code).
+Registering stores a version and moves no published site. A site names the version of its foundation that its content was composed with, and a publish, yours or an author's in Uniweb App, gives it that version: it moves to a new one when it names it. The runtime is chosen at each publish, from the floors above. See [Deploying → How a published site gets new code](../development/deploying.md#how-a-published-site-gets-new-code).
 
 *(`runtimePolicy` governs the **runtime**, not the foundation, and it is recorded rather than consumed. Two different artifacts, two different versions.)*
 
