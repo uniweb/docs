@@ -503,6 +503,8 @@ A move is a `git mv` plus every place that names the old folder: the site's `fil
 - **A foundation that loses a level.** Moving `foundations/docs/src/*` up to `docs/src/` also changes the paths in its `package.json` (`main`, `exports`, `imports`) and any `@source` in `styles.css` that reaches `node_modules`. A stale `@source` still builds, with a warning, and the CSS is missing every class it found there. A foundation that imports `@uniweb/kit/theme-tokens.css` needs no such line for kit: that stylesheet names kit's source wherever it is installed.
 - **A site synced with a backend.** A pull merges against the last commit it synced, and no commit from before the move holds the site where it is now. So settle the site before the move: commit, then push and pull until neither has anything to do. After the move, run `uniweb pull` once in the site's new folder. With nothing pending it changes no file and records where the site is. A file that does differ is a conflict for you to settle.
 
+To copy a project rather than move it, so the copy becomes a new site, see [Trying a New Version of a Site](./trying-a-new-version.md#a-copy).
+
 ### Adding a library
 
 ```bash

@@ -48,6 +48,8 @@ From then on:
 
 **Collaboration happens on both sides at once:** teammates through git, authors through the app. `uniweb refresh` takes both kinds of change into your project.
 
+**Trying something bigger,** such as a new design, out of visitors' sight: work on a git branch and push nothing from it until it's merged, or copy the project to start a new site from it. [Trying a New Version of a Site](./trying-a-new-version.md) says which fits and how.
+
 ---
 
 ## Path 1 — You manage the content

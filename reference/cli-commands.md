@@ -1565,6 +1565,8 @@ Until you do, a push or publish from either of the two is refused when both are 
 
 A copy placed outside the workspace cannot be told apart from a teammate's clone — both hold the same site, and for the clone that is correct — so there, running the command is up to you. `uniweb create --template` never copies a template's `sync.json` or `deploy.yml`: a project made from a template always starts as a new site.
 
+A copy that holds its foundation's source needs the foundation renamed too, `name` in its `main.js`: under the original's name, its first publish would release the copy's code as the original foundation's next version. [Trying a New Version of a Site](../development/trying-a-new-version.md#a-copy) has every step, and says when a git branch fits better than a copy.
+
 ### Options
 
 | Option | Description |
@@ -1880,7 +1882,7 @@ cd my-site-2
 uniweb forget --all
 ```
 
-The next push from the copy creates a new site. Neither form touches `site.yml` or your record files — a record's `$uuid` is its own id, not a backend's.
+The next push from the copy creates a new site. Neither form touches `site.yml` or your record files — a record's `$uuid` is its own id, not a backend's. Nor does either rename a foundation the copy holds the source of: see [Copying a project](#copying-a-project).
 
 `--server` is required even when the project has synced with only one backend: forgetting a backend you still use means its next push creates a second site there, so you name it. Both forms are safe to repeat; nothing recorded means nothing to do.
 
