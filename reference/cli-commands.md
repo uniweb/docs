@@ -1552,7 +1552,7 @@ Record files keep their own `$uuid`. It is the record's id in your project, not 
 
 ### Copying a project
 
-A copy made with `cp -r` carries the original's `sync.json`, so its first push would update the **original's** site. To start a new site from a copy, run [`uniweb forget --all`](#uniweb-forget) in the copy first.
+A copy made with `cp -R` carries the original's `sync.json`, so its first push would update the **original's** site. To start a new site from a copy, run [`uniweb forget --all`](#uniweb-forget) in the copy first.
 
 Until you do, a push or publish from either of the two is refused when both are in the same workspace:
 
@@ -1875,7 +1875,7 @@ uniweb forget --all              # everything — for a copy that should become 
 **`--all`** deletes `sync.json`, `deploy.yml` and the local cache: everything that names the sites and destinations of the project this one was copied from. `deploy.yml` goes whole, targets included, because a copy's targets are the original's destinations. To duplicate a project:
 
 ```bash
-cp -r my-site my-site-2
+cp -R my-site my-site-2
 cd my-site-2
 uniweb forget --all
 ```
