@@ -59,7 +59,7 @@ Nothing in the CLI knows the branch isn't meant to go live, so tell any agent th
 
 ## A new site
 
-A new site starts from a copy of this one's content. The copied directory still names the original site in its `sync.json`, so the first thing it needs is to forget it. Its foundation depends on what you're trying:
+A new site starts from a copy of this one's content. The copy must not name the original's site, as the original's `sync.json` does, and its foundation depends on what you're trying:
 
 - **The same foundation,** when the new site uses the vocabulary as it is. A foundation can serve several sites, and each moves to a new version of it at a publish ([How a published site gets new code](./deploying.md#how-a-published-site-gets-new-code)). Copy only the site's directory: see [Keeping the same foundation](#keeping-the-same-foundation).
 - **A new foundation,** when the redesign changes the code. Copy the foundation's source too, and give it a name of its own. It is then a foundation of its own, with its own versions, and nothing it releases reaches the original site, which keeps the foundation it has.
@@ -70,24 +70,21 @@ The steps below make a new site with a new foundation. They copy a project `mark
 
 **1. Bring the original up to date.** Run `uniweb pull` in its site, so the copy starts from what the site holds, edits made in Uniweb App included.
 
-**2. Copy the project, and forget the original's site.**
+**2. Copy the project, as a new site and a new foundation.** From the workspace root:
 
 ```bash
-cp -R marketing marketing-v2
-cd marketing-v2/site
-uniweb forget --all
+uniweb add project marketing-v2 --from ./marketing
 ```
 
-`-R` copies the links in `node_modules` as links. On macOS, `-r` follows them instead, and copies every package they reach.
+The copy is `marketing-v2/src/` and `marketing-v2/site/`, and it is a project of its own:
 
-`forget --all` deletes `sync.json`, `deploy.yml` and the local cache, everything that names the original's site and where it ships. Until you run it, push and publish are refused in both projects, since both name the same site.
+- It holds nothing that names the original's site or where it ships. `sync.json`, `deploy.yml` and the local cache stay behind, as [`uniweb forget --all`](../reference/cli-commands.md#uniweb-forget) would remove them, so its first push creates a new site.
+- Its foundation is named for it, in the original's scope: `'@acme/marketing'` becomes `'@acme/marketing-v2'` in `main.js`, which makes it a new foundation with versions of its own.
+- Its packages are `marketing-v2-src` and `marketing-v2-site`, so each command that names a package reaches one project, and the site's dependency and `foundation:` name the copy's foundation. The site gets root scripts of its own, such as `dev:marketing-v2`.
 
-**3. Give the copy names of its own.**
+Add `--dry-run` to see all of this before anything is written.
 
-- **The foundation's name,** `name` in `marketing-v2/src/main.js`: `'@acme/marketing'` becomes `'@acme/marketing-v2'`, which makes it a new foundation.
-- **The package names,** so that each command that names a package reaches one project: pnpm accepts two packages with the same name, and `pnpm --filter marketing-site` then runs in both. `marketing-src` becomes `marketing-v2-src` in `src/package.json`, and `marketing-site` becomes `marketing-v2-site` in `site/package.json`. In the site, point at the renamed foundation: the dependency `"marketing-v2-src": "file:../src"` in `package.json`, and `foundation: marketing-v2-src` in `site.yml`. If the root `package.json` has scripts for the original, such as `dev:marketing`, give the copy its own.
-
-Then run `pnpm install` at the workspace root. `uniweb doctor` names each site's foundation, so you can check that the new site uses the new foundation.
+**3. Install, and check it.** Run `pnpm install` at the workspace root. `uniweb doctor` names each site's foundation, so you can check that the new site uses the new foundation.
 
 **4. Push it.** `uniweb push` creates the new site in the Uniweb workspace you work in, with the copy's records as its own, and releases the new foundation.
 
@@ -130,7 +127,7 @@ Outside the original's workspace, the CLI can't tell a copy from a teammate's cl
 
 A site deployed to a static host is built from your files, and the host serves what the build made. Nothing of it is on a backend, so a git branch is all a redesign takes. A host that builds pull requests, such as Cloudflare Pages, Netlify or Vercel set up with [`uniweb add ci`](./deploying.md#other-free-static-hosts--cloudflare-pages-netlify-vercel), shows each one at an address of its own.
 
-A new site from a copy needs a deploy target of its own: the original's `deploy.yml` names where the original ships, and `uniweb forget --all` deletes it. The foundation's name can stay, since nothing registers it. In the same workspace, the package names change as in step 3.
+A new site from a copy needs a deploy target of its own: the original's `deploy.yml` names where the original ships, and a copy leaves it out. In the same workspace, make the copy as in step 2.
 
 ---
 

@@ -220,6 +220,21 @@ Run this from a workspace root (the folder `uniweb create` made), once its depen
 | `--from <template>` | Apply content from a template after scaffolding |
 | `--path <dir>` | Custom directory for the package |
 
+### Project Options
+
+| Option | Description |
+|--------|-------------|
+| `--from <path>` | A copy of the project at that path in this workspace (`./marketing`), as a new site and a new foundation. A bare name is a template, as above |
+| `--dry-run` | With `--from <path>`: say what the copy would be, and write nothing |
+
+`uniweb add project marketing-v2 --from ./marketing` copies the project's foundation and site to `marketing-v2/src/` and `marketing-v2/site/`, and makes the copy a project of its own:
+
+- It leaves out what names the original's site and where it ships, as [`uniweb forget --all`](#uniweb-forget) would (`sync.json`, `deploy.yml` and the local cache), along with `node_modules` and `dist`. The copy's first push creates a new site.
+- It names the foundation for the new project, in the original's scope (`'@acme/marketing'` becomes `'@acme/marketing-v2'` in `main.js`), so its first release registers a new foundation rather than the original's next version.
+- It names the packages `marketing-v2-src` and `marketing-v2-site`, points the site's dependency and `foundation:` at the copy's foundation, keeps any other `file:` dependency reaching what it reached, and adds the site's scripts.
+
+The path names a directory that holds one site and the foundation it uses. The copy holds the original's files as they are on your machine, so run `uniweb pull` in the original first if it may have been edited in Uniweb App. What a copy can't take, it says: the original's secrets, and its Application Engine's members and their data. [Redesigning a Live Site](../development/redesigning-a-live-site.md#a-new-site) shows where the command fits.
+
 ### Foundation Options
 
 | Option | Description |
@@ -375,6 +390,9 @@ When applying site content, the CLI reports which section types the template exp
 # Add a co-located foundation + site pair
 uniweb add project docs
 uniweb add project docs --from academic
+
+# A new site and foundation, from a copy of a project in this workspace
+uniweb add project marketing-v2 --from ./marketing
 
 # Add a foundation (first goes to root)
 uniweb add foundation
@@ -1550,7 +1568,9 @@ Record files keep their own `$uuid`. It is the record's id in your project, not 
 
 ### Copying a project
 
-A copy made with `cp -R` carries the original's `sync.json`, so its first push would update the **original's** site. To start a new site from a copy, run [`uniweb forget --all`](#uniweb-forget) in the copy first.
+In a workspace, [`uniweb add project <name> --from ./<project>`](#project-options) makes the copy for you: a new site and a new foundation, with nothing that names the original's site.
+
+A copy made by hand with `cp -R` carries the original's `sync.json`, so its first push would update the **original's** site. To start a new site from such a copy, run [`uniweb forget --all`](#uniweb-forget) in the copy first.
 
 Until you do, a push or publish from either of the two is refused when both are in the same workspace:
 
