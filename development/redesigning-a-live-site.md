@@ -51,9 +51,9 @@ Nothing in the CLI knows the branch isn't meant to go live, so tell any agent th
 
 **When it's ready,** merge the branch, check with `uniweb status`, and run `uniweb publish`. It releases the foundation's next version and takes the content live with it.
 
-**If other sites use this foundation,** each moves to the redesigned code when it names the new version and publishes ([How a published site gets new code](./deploying.md#how-a-published-site-gets-new-code)). A publish releases changed code as the next patch, so for a redesign that isn't backwards compatible, set a higher minor or major version in the foundation's `package.json` first ([`uniweb push`](../reference/cli-commands.md#uniweb-push)). Or give the redesigned site a foundation of its own, as [a new site](#a-new-site) can have.
+**If other sites use this foundation,** set a higher minor version in the foundation's `package.json` on the branch. A publish releases changed code as the next patch ([`uniweb push`](../reference/cli-commands.md#uniweb-push)), and a patch that changes only code, as a new look can, reaches every site on that minor version at its next publish, an author's in the app included. Under a new minor version, each site moves to the redesigned code when it names that version and publishes ([How a published site gets new code](./deploying.md#how-a-published-site-gets-new-code)). Or give the redesigned site a foundation of its own, as [a new site](#a-new-site) can have.
 
-**To go back,** revert the merge and publish again. A released foundation version never changes, so the earlier code goes out as a newer version.
+**To go back,** revert the merge and publish again. A released foundation version never changes, so the earlier code goes out as a newer version. When the redesign raised the version in `package.json`, the revert lowers it below the one registered, and the publish stops on that one: run `uniweb publish --bump` to release the earlier code above it.
 
 ---
 
@@ -61,7 +61,7 @@ Nothing in the CLI knows the branch isn't meant to go live, so tell any agent th
 
 A new site starts from a copy of this one's content. The copy must not name the original's site, as the original's `sync.json` does, and its foundation depends on what you're trying:
 
-- **The same foundation,** when the new site uses the vocabulary as it is. A foundation can serve several sites, and each moves to a new version of it when it names it and publishes ([How a published site gets new code](./deploying.md#how-a-published-site-gets-new-code)). Copy only the site's directory: see [Keeping the same foundation](#keeping-the-same-foundation).
+- **The same foundation,** when the new site uses the vocabulary as it is. A foundation can serve several sites: each gets a patch that changes only code at its next publish, and any other version when it names it and publishes ([How a published site gets new code](./deploying.md#how-a-published-site-gets-new-code)). Copy only the site's directory: see [Keeping the same foundation](#keeping-the-same-foundation).
 - **A new foundation,** when the redesign changes the code. Copy the foundation's source too, and give it a name of its own. It is then a foundation of its own, with its own versions, and nothing it releases reaches the original site, which keeps the foundation it has.
 
 Don't keep a second copy of a foundation's source under the same name. Both copies would release into one line of versions, and a push from whichever is behind would stop on the other's newer version.

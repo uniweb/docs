@@ -485,7 +485,9 @@ runs: after editing one, run `uniweb build` and reload.
 **A site whose foundation is a released version** — `foundation: '@org/name@1.2.0'`,
 as in every [`uniweb clone`](#uniweb-clone) — has no build of that foundation in the
 project. `uniweb dev` asks the backend the site is on (the one you are logged in to)
-where that version is served, and runs the dev server against it for that run only:
+which version a publish would give the site, the one it names or a later patch of it
+that changes only code ([A new version reaches a site at a publish](#a-new-version-reaches-a-site-at-a-publish)),
+and where that version is served, and runs the dev server against it for that run only:
 nothing is written, and `site.yml` keeps the version. Images the site keeps as the
 backend's own URLs are fetched from that backend as well. When the backend does not
 say where the version is served, `uniweb dev` says so and does not start — pushing,
@@ -1477,7 +1479,7 @@ The pin's use is **validation**: checking that a site's chosen runtime satisfies
 
 ### A new version reaches a site at a publish
 
-Registering stores a version and moves no published site. A site names the version of its foundation that its content was composed with, and a publish, yours or an author's in Uniweb App, gives it that version: it moves to a new one when it names it. The runtime is chosen at each publish, from the floors above. See [Deploying → How a published site gets new code](../development/deploying.md#how-a-published-site-gets-new-code).
+Registering stores a version and moves no published site. A site names the version of its foundation that its content was composed with, and a publish, yours or an author's in Uniweb App, gives it the newest later patch of that version that changes only code, or the version it names when there is none. So a fix released as a patch reaches every site on that minor version at its next publish, and any other version reaches a site when the site names it. The runtime is chosen at each publish, from the floors of the versions it gives the site. See [Deploying → How a published site gets new code](../development/deploying.md#how-a-published-site-gets-new-code).
 
 *(`runtimePolicy` governs the **runtime**, not the foundation, and it is recorded rather than consumed. Two different artifacts, two different versions.)*
 
@@ -1540,7 +1542,7 @@ Run from a site, or a workspace with one site. The **first push creates the site
 
 When the site uses a local foundation whose code changed since its last release, push brings it along the way `publish` does — it releases the code before the content goes up, because Uniweb App can only open a site against a released foundation. `--no-release` sends the content against the version already released.
 
-A registered version never changes, so changed code is released under a new one: when the foundation's `package.json` still names the registered version, push releases the change as the next version (`1.4.2` → `1.4.3`) and writes that version into `package.json`. In a git repository the push commits it, unless the file holds edits of yours; otherwise commit it yourself. Unchanged code is not released again. The version picked is always the next patch (a pre-release gets its next pre-release); for a change that is not backwards compatible, set a higher minor or major version in `package.json` yourself before you push.
+A registered version never changes, so changed code is released under a new one: when the foundation's `package.json` still names the registered version, push releases the change as the next version (`1.4.2` → `1.4.3`) and writes that version into `package.json`. In a git repository the push commits it, unless the file holds edits of yours; otherwise commit it yourself. Unchanged code is not released again. The version picked is always the next patch (a pre-release gets its next pre-release). A patch that changes only code reaches every site that names an earlier patch of its minor version at the site's next publish ([A new version reaches a site at a publish](#a-new-version-reaches-a-site-at-a-publish)), so for anything else, such as a new section type, a new look, or a change that is not backwards compatible, set a higher minor or major version in `package.json` yourself before you push.
 
 If the registry holds a version *newer* than yours — released from another copy of the project — push stops before sending anything, since your copy may not have that release's code. Pull the change first, or pass `--bump` to release yours above it.
 
@@ -1717,7 +1719,7 @@ uniweb clone <site-uuid> [name|.]
 
 `clone` scaffolds a full site package whose foundation is loaded by URL (the site carries its own foundation ref), records the site's id in `sync.json`, installs dependencies, and then runs the project-local `uniweb pull` to fill in the content. Like `uniweb create`, it puts a new project under git — unless a repository already holds its folder — and the first commit holds the site as the backend has it, so your first `uniweb pull` merges from it. Sites are private — authenticate with `uniweb login` first.
 
-Preview the clone with [`uniweb dev`](#uniweb-dev), which asks the backend where the site's foundation version is served.
+Preview the clone with [`uniweb dev`](#uniweb-dev), which asks the backend which version of the site's foundation a publish would give it, and where that version is served.
 
 ### Options
 
@@ -1799,7 +1801,7 @@ Run it when you begin, when you come back to the project, before you push, publi
 |---|---|
 | `project` | the workspace's sites and foundations, from its globs; the foundation this site is built with — its source here, or from the catalog or a URL — and the other sites a change to it reaches; the libraries it bundles; its extensions; pages it takes from outside its folder, and whether that folder is its own git repository; the languages it is written in |
 | `git` | files in conflict, a merge waiting for its commit, the site's content not committed — in a git repository a push sends what is committed, a page folder mounted from elsewhere in the same repository included — the project's other files not committed, such as an update or the foundation's source, which a push neither sends nor waits for; and commits on the git remote you do not have |
-| `app` | your session and workspace; what changed on the backend since this copy last synced, by file — the files `uniweb pull` would change, translations and records included; what you hold that the backend lacks; who has the site open in the app; your foundation against its registered version |
+| `app` | your session and workspace; what changed on the backend since this copy last synced, by file — the files `uniweb pull` would change, translations and records included; what you hold that the backend lacks; who has the site open in the app; your foundation against its registered versions, and for one the site names from the catalog, the version a publish gives the site and the one live |
 | `hosting` | where the site is live on the backend, and when it was published; the other hosts in `deploy.yml` — deployed by CI on every push, by hand and how far behind, or never from this copy, which is a host the site has not gone to yet or one it left; workflows in a project's own `.github/`, below the repository's top, which GitHub never runs; the services the live site has, beside what `site.yml` asks for |
 | `uniweb` | whether a newer Uniweb release is out than the project runs |
 | `health` | what `uniweb doctor` finds |

@@ -346,16 +346,24 @@ You don't have to commit upfront. A single-site foundation can become a shared p
 
 ### How a published site gets new code
 
-A site on Uniweb hosting runs two pieces of code it doesn't hold: a version of its foundation, and the runtime that loads it. Each publish, yours or an author's in Uniweb App, settles which of each the site goes live with. Registering a foundation version stores it and moves no published site.
+A site on Uniweb hosting runs two pieces of code it doesn't hold: a version of its foundation, and the runtime that loads it. Each publish, yours or an author's in Uniweb App, settles which of each the site goes live with. Registering a foundation version stores it, and a published site gets it only at a publish.
 
 **The foundation.** A site names the version of its foundation that its content was composed with, the section types, params and options its authors chose from:
 
 - A site whose foundation is in its own project names each version that `uniweb publish` or `uniweb push` releases.
 - A site that uses a registered foundation names its version in `site.yml`, as in `foundation: '@acme/marketing@1.4.7'`. To move it to another version, change the version there and publish.
 
-A publish, yours or an author's in Uniweb App, gives the site the version it names. Registering a newer one moves no site: each moves when it names that version, as above. Release a change that isn't backwards compatible under a higher minor or major version, so the number tells whoever moves a site to it what kind of change it is. A push releases changed code as the next patch unless you set a higher version first ([`uniweb push`](../reference/cli-commands.md#uniweb-push)).
+A publish, yours or an author's in Uniweb App, gives the site the newest later patch of the version it names that changes only code, and the version it names when there is none. Changing only code means that nothing the site's authors compose with has changed, such as its section types, their params and options, and its layouts, and that the patch declares what the version named declares for the site, such as the data schemas and services it uses. The site goes on naming its version, the one its content was composed with, and a pre-release is never chosen for it. The same holds for each extension a site loads. For a site that names a registered foundation, `uniweb status` says which version a publish gives it, and `uniweb dev` previews it with that version.
 
-**The runtime.** Each foundation's build records the runtime version it was built against, in `dist/runtime-pin.json` ([what it holds](../reference/cli-commands.md#the-pin-is-a-compatibility-floor-not-a-selector)), as the lowest it runs on. At each publish Uniweb hosting takes the higher of two floors, the highest of those versions among the site's foundations and the lowest runtime it runs any site on, and gives the site the newest runtime it serves on that floor's major version. A site's runtime never moves down. So a publish can move a site to a newer runtime with nothing in the site or its foundation changed: a newer runtime runs a foundation built against an older one.
+What reaches a site that names `1.4.7`, at its next publish:
+
+- `1.4.8`, a fix in the code alone, reaches it.
+- `1.4.9`, which adds a section type, doesn't, and neither does a later 1.4 patch that still has it. The site keeps `1.4.8` until it names one of those versions.
+- `1.5.0` reaches it only when the site names it.
+
+So keep a minor version's patches to changes in code alone, which then reach every site on that minor. Release anything else under a higher minor version: a new section type, param or option; a change that isn't backwards compatible; or a change in code alone that each site should choose for itself, such as a new look for its sections. A site moves to such a version when it names it and publishes. A push releases changed code as the next patch unless you set a higher version first ([`uniweb push`](../reference/cli-commands.md#uniweb-push)).
+
+**The runtime.** Each foundation's build records the runtime version it was built against, in `dist/runtime-pin.json` ([what it holds](../reference/cli-commands.md#the-pin-is-a-compatibility-floor-not-a-selector)), as the lowest it runs on. At each publish Uniweb hosting takes the higher of two floors, the highest of those versions among the foundation versions the publish gives the site and the lowest runtime it runs any site on, and gives the site the newest runtime it serves on that floor's major version. A site's runtime never moves down. So a publish can move a site to a newer runtime with nothing in the site or its foundation changed: a newer runtime runs a foundation built against an older one.
 
 A site on a static host moves at its next build, to the foundation and runtime its project holds then.
 
