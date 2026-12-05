@@ -371,7 +371,9 @@ default, or unset, every value is Tailwind's and kit's own.
   stays yours either way.
 - **Kit's prose follows `type-lines` through `--prose-lines`,** which the import
   binds. A foundation that declares `type-lines` without the import, and wants
-  kit's prose to follow, binds `--prose-lines: var(--type-lines, 1)` itself.
+  kit's prose to follow, binds it itself, on `.prose` as well as the root, so that
+  a section's own look reaches its prose:
+  `:root, .prose { --prose-lines: var(--type-lines, 1); }`.
 - **Kit's prose headings follow `type-weight` through `--prose-heading-weight`,**
   bound the same way (`--prose-heading-weight: var(--type-weight, 0)`), their bold
   words with them. Their letter-spacing is yours: kit's prose sets none, so add
