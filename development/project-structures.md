@@ -491,6 +491,8 @@ pnpm install
 
 This creates `docs/src/` and `docs/site/`, and lists `*/src` and `*/site` — each only if the workspace's patterns don't cover that folder already. Package names are `docs-src` and `docs-site`. Use `--from` to apply template content: `add project docs --from academic`.
 
+Given a path instead, `--from` makes the new project a copy of one in this workspace: `uniweb add project marketing-v2 --from ./marketing`. The copy is a new site at its first push and a new foundation at its first release: it leaves out what names the original's site, and its foundation and packages are named for it ([what the copy changes](../reference/cli-commands.md#project-options)).
+
 Your original `src/` and `site/` still work — they match their existing globs. You can keep the hybrid layout or move them into a project directory when you're ready.
 
 For a project with several sites, add each one by its folder — `uniweb add site docs/sites/guide --foundation docs-src` — as in [Projects with several sites](#projects-with-several-sites). `--project docs` places the project's foundation (`docs/src/`) or its one site (`docs/site/`) and takes no name of its own: given one, the command stops and names the folder form instead.
@@ -503,7 +505,7 @@ A move is a `git mv` plus every place that names the old folder: the site's `fil
 - **A foundation that loses a level.** Moving `foundations/docs/src/*` up to `docs/src/` also changes the paths in its `package.json` (`main`, `exports`, `imports`) and any `@source` in `styles.css` that reaches `node_modules`. A stale `@source` still builds, with a warning, and the CSS is missing every class it found there. A foundation that imports `@uniweb/kit/theme-tokens.css` needs no such line for kit: that stylesheet names kit's source wherever it is installed.
 - **A site synced with a backend.** A pull merges against the last commit it synced, and no commit from before the move holds the site where it is now. So settle the site before the move: commit, then push and pull until neither has anything to do. After the move, run `uniweb pull` once in the site's new folder. With nothing pending it changes no file and records where the site is. A file that does differ is a conflict for you to settle.
 
-To start a new site from a copy of one, with the same foundation or a new one, see [Redesigning a Live Site](./redesigning-a-live-site.md#a-new-site).
+To start a new site from a copy of one, with the same foundation or a new one, see [Redesigning a Live Site](./redesigning-a-live-site.md#a-new-site): `uniweb add project <name> --from <path>` makes a copy with a new foundation, and a site that keeps its foundation is copied by hand.
 
 ### Adding a library
 

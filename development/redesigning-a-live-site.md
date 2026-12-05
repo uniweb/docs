@@ -127,7 +127,7 @@ Outside the original's workspace, the CLI can't tell a copy from a teammate's cl
 
 A site deployed to a static host is built from your files, and the host serves what the build made. Nothing of it is on a backend, so a git branch is all a redesign takes. A host that builds pull requests, such as Cloudflare Pages, Netlify or Vercel set up with [`uniweb add ci`](./deploying.md#other-free-static-hosts--cloudflare-pages-netlify-vercel), shows each one at an address of its own.
 
-A new site from a copy needs a deploy target of its own: the original's `deploy.yml` names where the original ships, and a copy leaves it out. In the same workspace, make the copy as in step 2.
+A new site from a copy needs a deploy target of its own, since the original's `deploy.yml` names where the original ships. `uniweb add project <name> --from <path>` leaves it out, as in step 2, and `uniweb forget --all` removes it from a copy made by hand.
 
 ---
 
