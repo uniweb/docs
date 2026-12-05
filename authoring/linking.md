@@ -110,7 +110,7 @@ Have questions? Visit our [contact form](page:about#contact).
 
 ### Links written as files
 
-Docs kept in a repository link to each other by file, because that's what works on GitHub and in an editor. They work on the site too. A relative link to a markdown file leads to the page that file became, built or pushed, and its anchor to that page's heading, whether it's GitHub's anchor or the site's:
+Docs kept in a repository link to each other by file, because that's what works on GitHub and in an editor. They work on the site too. A relative link to a markdown file leads to the page that file became, built or pushed, and its anchor to that page's heading, whether it's GitHub's anchor or the site's. A heading repeated in a file is numbered as GitHub numbers it, so `#example-1`, the second *Example*, leads to the second on the site too:
 
 ```markdown
 [Deploying](./deploying.md)                  <!-- /docs/guides/deploying -->

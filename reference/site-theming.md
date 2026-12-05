@@ -615,7 +615,7 @@ code:
   background: '#0D0D0D'    # the site's own terminal surface
 ```
 
-Omit `theme:` and the overrides apply to the default (`github-dark`).
+Omit `theme:` and the overrides apply to the default (`github-dark`). The default draws its comments lighter than github-dark does (`#8b949e`), so they read against its ground: 4.7:1, where github-dark's own grey is 3:1, under the 4.5:1 that WCAG AA asks of text. Set `comment` to choose another.
 
 Each side of a pair takes the same adjustments:
 

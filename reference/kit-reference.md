@@ -369,6 +369,8 @@ Headings come back nested — each carries `{ id, text, level, children }`. The 
 
 The anchor ids match what `<Render>` and `<Prose>` stamp — same generator — so `scrollTo` always finds its target.
 
+Each heading's anchor is its own on its page. Two headings with the same text, such as an *Example* under each entry of a reference, get `example` and `example-1`, numbered in the order they stand across the page's sections, as GitHub numbers a file's headings. An author's own id (`## Setup {#install}`) stays as written, and no number lands on one. A foundation that draws a heading itself, with a link to it for instance, gives it the same anchor with `headingAnchor(element, block)`, from the element of `content.sequence` and the section's `block`. `numberAnchors` is the numbering alone, for a list of `{ authored, text }`.
+
 `activeId` is the last heading to have come up to the line under the header. A page usually ends before its last headings can get that far, so over the last stretch of scrolling the line comes down the screen, and each of them gets its turn. A heading the reader asked for, through `scrollTo` or the page's address, stays marked until they scroll on from it, wherever the page came to rest.
 
 Both `activeId` and `scrollTo` work on the window's scroll. In a layout where an inner element scrolls, such as a `<main>` with `overflow-y: auto` inside a full-height shell, the list still renders, but `activeId` doesn't follow the reader and `scrollTo` doesn't move the page. To use this hook, let the page itself scroll and make the rails `sticky`.
