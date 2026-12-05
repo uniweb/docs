@@ -1360,7 +1360,7 @@ From a foundation, `register` first registers each data schema it names that a l
 | `-o <file>` | Write the `.uwx` to a file; submit nothing. |
 | `--json` | Porcelain: one compact JSON line on stdout (`{ok,scope,origin,entities:[{name,uuid,version,unchanged}]}`); human output to stderr. |
 
-> Note: foundation **propagation** controls (`--propagate`) and **access policy** (`--edit-access`) from the legacy `publish` aren't wired into `register` yet — see [Propagation](#propagation-currently-silent) below. The retired `--local` flag is gone; to register on a local backend, log in to it (`uniweb login --server <url>`).
+> Note: registering a version moves no published site; see [A new version reaches a site at a publish](#a-new-version-reaches-a-site-at-a-publish) below. **Access policy** (`--edit-access`) from the legacy `publish` isn't wired into `register` yet. The retired `--local` flag is gone; to register on a local backend, log in to it (`uniweb login --server <url>`).
 
 ### Identity (scope + name)
 
@@ -1445,7 +1445,7 @@ This is the part that is easy to read backwards, so it is worth stating plainly.
 
 The pin's use is **validation**: checking that a site's chosen runtime satisfies the floor of *every* foundation that site loads. That is `max()` over the primary foundation's floor and each extension's — so only something holding all of them can compute it, which is why it is not done at build time.
 
-`uniweb register` reads the pin and carries it with the foundation, so a floor stated at build time reaches whatever resolves the site later. The framework states the floor and carries it; acting on it is the host's. Don't design around `runtimePolicy` having an effect.
+`uniweb register` reads the pin and carries it with the foundation, so a floor stated at build time reaches whatever resolves the site later. The framework states the floor and carries it; acting on it is the host's. On Uniweb hosting it sets the lowest runtime a publish gives the site ([Deploying](../development/deploying.md#how-a-published-site-gets-new-code)). Don't design around `runtimePolicy` having an effect.
 
 #### What happens when fields aren't set
 
@@ -1457,13 +1457,11 @@ The pin's use is **validation**: checking that a site's chosen runtime satisfies
 
 *(An earlier version of this page described a resolver that applied `runtimePolicy` at serve time, a publish step that rejected a foundation whose pinned runtime wasn't deployed, and a legacy fallback path for a missing pin. None of those existed. They were removed on 2026-08-06 after the pin's consumers were checked directly and found to be none.)*
 
-### Propagation (currently silent)
+### A new version reaches a site at a publish
 
-Today every `register` is **silent**: the version is uploaded and stored, sites that pin it exactly resolve to it, but sites on earlier versions don't move until they re-pin.
+Registering stores a version and moves no published site. A site names the version of its foundation that its content was composed with, and moves to another at a publish, by you or by an author in Uniweb App: to the version it names, or to a newer patch of it, as Uniweb hosting decides. The runtime is chosen at each publish too, from the floors above. See [Deploying → How a published site gets new code](../development/deploying.md#how-a-published-site-gets-new-code).
 
-Automatic **propagation** — a gated rollout that moves consenting sites forward (canary → a percentage → the full population, with health gates between waves) — is a registry capability being brought to `register`; the explicit opt-in control (the legacy `--propagate`) isn't wired yet. Until it lands, sites move forward by re-pinning their `foundation:` version.
-
-*(Not via `runtimePolicy` — that governs the **runtime**, not the foundation, and as noted above it is recorded rather than consumed today. Two different artifacts, two different versions.)*
+*(`runtimePolicy` governs the **runtime**, not the foundation, and it is recorded rather than consumed. Two different artifacts, two different versions.)*
 
 ### What Happens
 

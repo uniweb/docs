@@ -319,10 +319,10 @@ The command prints the exact URLs it will produce, so you can paste one into `si
 A few things worth knowing:
 
 - **Versions accumulate at stable URLs forever.** Every previous version stays reachable; sites pinning an older URL keep working.
-- **Pinning is the URL itself.** Sites move forward by editing the URL in `site.yml`, not through a registry-driven propagation walk.
+- **Pinning is the URL itself.** Sites move forward by editing the URL in `site.yml`.
 - **Add a `.nojekyll` marker** to the gh-pages branch root. Without it, GitHub Pages's Jekyll processing silently 404s any file or directory starting with an underscore — including the foundation's generated entry chunks.
 
-The trade-off versus the Uniweb registry: no per-site trust grants, and no part in [propagation](#foundation-propagation) once the registry has it. You get permanent stable URLs and a free CDN; you give up the visual editor / CMS for content authors (it requires sites managed on the Uniweb platform).
+The trade-off versus the Uniweb registry: you get permanent stable URLs and a free CDN, and give up the visual editor / CMS for content authors (it requires sites managed on the Uniweb platform).
 
 ### How a foundation reaches the catalog
 
@@ -335,7 +335,7 @@ On Uniweb hosting a foundation always lives in the catalog as `@org/name@version
 | Best when | A foundation powers one site | The foundation is a product across multiple sites |
 | Catalog visibility | Released under your `@org`, not surfaced as a separate product | Yes — a listed, license-gated product |
 | Multi-site shareable | Promote it later with a deliberate `uniweb register` | Yes — across whichever sites the foundation owner grants access |
-| Propagation | Not yet — [every registration is silent today](#foundation-propagation) | Same |
+| A new version reaches a site | At the publish that releases it | At a publish of the site — [how](#how-a-published-site-gets-new-code) |
 | Live example | [uniweb.io](https://uniweb.io/) | [proximify.com](https://www.proximify.com/) |
 
 **Brought along by `uniweb publish`** is the natural choice when a foundation only powers one site. No separate register step, no naming ceremony — `uniweb publish` from the site directory releases the foundation (when its code changed) and takes it live with the content. [uniweb.io](https://uniweb.io/) ships exactly this way: one repo, one command.
@@ -344,28 +344,20 @@ On Uniweb hosting a foundation always lives in the catalog as `@org/name@version
 
 You don't have to commit upfront. A single-site foundation can become a shared product when a second site wants it; the move is a deliberate `uniweb register` and a one-line edit in each consuming site's `site.yml`.
 
-### Foundation propagation
+### How a published site gets new code
 
-When you register a new foundation version, sites that already use it don't move automatically by default — registration is *silent*: the version is stored, sites that pin it exactly can resolve to it, but earlier-version sites don't move.
+A site on Uniweb hosting runs two pieces of code it doesn't hold: a version of its foundation, and the runtime that loads it. Each publish, yours or an author's in Uniweb App, settles which of each the site goes live with. Registering a foundation version stores it and moves no published site.
 
-Opting a release into automatic **propagation** — a gated rollout to consenting sites (canary → a small percentage → the full population, with health gates between waves) — is a registry capability being brought to `register`; today every registration is silent. Once it lands, a site that isn't pinned and whose foundation update policy permits the version jump picks up the new version on the platform without redeploying the site.
+**The foundation.** A site names the version of its foundation that its content was composed with, the section types, params and options its authors chose from:
 
-A site declares its update policy in `site.yml`:
+- A site whose foundation is in its own project names each version that `uniweb publish` or `uniweb push` releases.
+- A site that uses a registered foundation names its version in `site.yml`, as in `foundation: '@acme/marketing@1.4.7'`. To move it to another version, change the version there and publish.
 
-```yaml
-# String form (default policy)
-foundation: '@acme/marketing@1.4.7'
+The version a site names records what its content was composed with. It isn't a lock, as a version in a package manager's lockfile is: at a publish, Uniweb hosting may also move the site to a newer patch of that version. So release a change that isn't backwards compatible under a higher minor or major version, which a site moves to when it names it. A push releases changed code as the next patch unless you set a higher version first ([`uniweb push`](../reference/cli-commands.md#uniweb-push)).
 
-# Object form with explicit policy
-foundation:
-  ref: '@acme/marketing@1.4.7'
-  policy: auto-minor   # exact | auto-patch | auto-minor
-  pinned: false
-```
+**The runtime.** Each foundation's build records the runtime version it was built against, in `dist/runtime-pin.json` ([what it holds](../reference/cli-commands.md#the-pin-is-a-compatibility-floor-not-a-selector)), as the lowest it runs on. At each publish Uniweb hosting takes the higher of two floors, the highest of those versions among the site's foundations and the lowest runtime it runs any site on, and gives the site the newest runtime it serves on that floor's major version. A site's runtime never moves down. So a publish can move a site to a newer runtime with nothing in the site or its foundation changed: a newer runtime runs a foundation built against an older one.
 
-A foundation can also declare a policy *intent* in `package.json::uniweb.runtimePolicy` — how far past the runtime version it built against a host may move a site. It is a declaration recorded in `dist/runtime-pin.json`, not a mechanism: `uniweb register` doesn't send it, the framework doesn't act on it, and the runtime a site runs is the host's to select. See [CLI Commands](../reference/cli-commands.md#the-pin-is-a-compatibility-floor-not-a-selector).
-
-This is one thing you give up when you don't deploy to the Uniweb platform: propagation is a property of the registry+hosting combination, not of the framework. Sites hosted elsewhere move forward only when you redeploy them.
+A site on a static host moves at its next build, to the foundation and runtime its project holds then.
 
 ---
 
@@ -441,12 +433,12 @@ The two destinations (foundation + site) don't have to be the same provider:
 
 | Foundation | Site | Notes |
 |---|---|---|
-| Uniweb registry | Uniweb hosting | Easiest. Pages prerendered at the edge over live data; propagation once the registry has it. |
-| Uniweb registry | Vercel / Netlify / GH Pages | Linked mode against the registry URL; the site is a generic static deploy. No platform-driven propagation. |
+| Uniweb registry | Uniweb hosting | Easiest. Pages prerendered at the edge over live data. |
+| Uniweb registry | Vercel / Netlify / GH Pages | Linked mode against the registry URL; the site is a generic static deploy. |
 | GH Pages / S3 / etc. | Vercel / Netlify / GH Pages | Fully self-hosted. No platform dependencies. Move forward by editing the foundation URL in `site.yml` and redeploying. |
 | (none — bundled) | Anywhere static | Foundation source is bundled into the site's `dist/`. No separate foundation step. |
 
-Uniweb hosting is currently optimized for foundations served from the Uniweb registry — that's the path its edge prerendering is built around, and propagation will be. Sites hosted on Uniweb but pointing at an external foundation URL fall outside the propagation system. Sites hosted elsewhere can point anywhere.
+On Uniweb hosting a site's foundation is always a version registered in the catalog. Sites hosted elsewhere can point anywhere.
 
 ---
 
@@ -524,7 +516,7 @@ A foundation is **registered**. A site is **deployed**. They answer different qu
 
 In standalone mode, the two collapse — the site bundle contains the foundation's code, so shipping the site is the only step. There is no separate "where does the foundation live?" because the answer is "inside the site." This is the third-party static-host path.
 
-In linked mode, the two are explicit. On Uniweb hosting, `uniweb publish` handles both for a single site — it brings the foundation along (releasing it to the catalog) and takes the site live in one flow. For a multi-site product they run separately: register the foundation, then publish each site that references it — on different schedules, in different repos, by different people. A foundation can serve sites on multiple hosts at once. A site can switch foundations without changing where it's hosted. A team can update the foundation without touching any site, and have the change reach existing sites through a one-line edit in `site.yml` — and on Uniweb hosting, through [propagation](#foundation-propagation) once the registry has it.
+In linked mode, the two are explicit. On Uniweb hosting, `uniweb publish` handles both for a single site — it brings the foundation along (releasing it to the catalog) and takes the site live in one flow. For a multi-site product they run separately: register the foundation, then publish each site that references it — on different schedules, in different repos, by different people. A foundation can serve sites on multiple hosts at once. A site can switch foundations without changing where it's hosted. A team can release the foundation without touching any site, and each existing site takes the new version at a publish ([How a published site gets new code](#how-a-published-site-gets-new-code)).
 
 The framework knows both verbs, in both orders, against both kinds of destinations. That awareness is what lets you start with path 1 and grow into path 2 without restructuring the project.
 
@@ -536,6 +528,6 @@ The framework knows both verbs, in both orders, against both kinds of destinatio
 - **[Project Structures](./project-structures.md)** — Workspace layouts: single, segregated, co-located, extensions; multiple sites sharing one foundation.
 - **[Foundation Categories](./foundation-categories.md)** — Bundled vs portable on the foundation-design axis (orthogonal to standalone vs linked deployment).
 - **[Registering a Foundation](./publishing-and-clients.md)** — Making a foundation a catalog product that other sites can use.
-- **[CLI Commands](../reference/cli-commands.md)** — Full reference for `uniweb publish`, `uniweb register`, `uniweb deploy`, `uniweb push`/`pull`, runtime policy, and propagation.
+- **[CLI Commands](../reference/cli-commands.md)** — Full reference for `uniweb publish`, `uniweb register`, `uniweb deploy`, `uniweb push`/`pull`, and runtime policy.
 - **[Static Hosting](../reference/deployment.md)** — Per-host recipes for Vercel, Netlify, Cloudflare Pages, GitHub Pages, S3, and self-hosted servers.
 - **[Deploying to GitHub Pages](./deploy-github-pages.md)** — The full recipe: scaffold, push, custom domain, draft-mode escape hatches, troubleshooting.

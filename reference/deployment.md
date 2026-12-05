@@ -497,7 +497,7 @@ uniweb publish       # brings the foundation along, syncs content, goes live
 
 `uniweb publish` resolves which site, brings its foundation along (releasing the site's local foundation to the catalog under your `@org` when its code changed), syncs the content, and makes the site live. When going live needs payment (a first go-live, or a change that adds a paid feature), it opens a browser to settle it; an already-paid site just goes live.
 
-Uniweb hosting serves the foundation as a separate file the runtime loads at startup. Foundations on Uniweb hosting are always **cataloged** (`@org/name@version`) — served from the catalog's CDN, licensed to the sites that use them. Whether you let `uniweb publish` release the foundation for you (single-site) or registered it deliberately with `uniweb register` (a multi-site product), it gets the same edge serving: JIT prerender and locale routing. Today a site moves to a new foundation version when you publish it with that version; [propagation](./cli-commands.md#propagation-currently-silent), which would move published sites forward without republishing, is still being brought to `register`.
+Uniweb hosting serves the foundation as a separate file the runtime loads at startup. Foundations on Uniweb hosting are always **cataloged** (`@org/name@version`) — served from the catalog's CDN, licensed to the sites that use them. Whether you let `uniweb publish` release the foundation for you (single-site) or registered it deliberately with `uniweb register` (a multi-site product), it gets the same edge serving: JIT prerender and locale routing. A new foundation version reaches a site at a publish, and registering one moves no published site ([How a published site gets new code](../development/deploying.md#how-a-published-site-gets-new-code)).
 
 See [Deploying → How a foundation reaches the catalog](../development/deploying.md#how-a-foundation-reaches-the-catalog) for the full picture.
 
@@ -523,15 +523,13 @@ uniweb register --scope @your-org
 
 Catalog registrations require an `@org` scope. A foundation that exists for one specific site doesn't need a deliberate `uniweb register` step — `uniweb publish` brings it along, releasing it to the catalog under your `@org` automatically when its code changed. Reach for `uniweb register` directly when the foundation is a product meant for multiple sites, or when you want to register it on its own schedule independent of any one site's go-live.
 
-Sites control their foundation update policy in `site.yml`:
+A site that uses it names its version in `site.yml`, and moves to a new one when you change the version there and publish:
 
 ```yaml
-foundation:
-  ref: '@your-org/foundation-name@1.4.7'
-  policy: auto-minor    # exact | auto-patch | auto-minor
+foundation: '@your-org/foundation-name@1.4.7'
 ```
 
-See [CLI Commands](./cli-commands.md) and [Deploying](../development/deploying.md) for the full register + propagation surface.
+See [CLI Commands](./cli-commands.md) for registering, and [Deploying](../development/deploying.md#how-a-published-site-gets-new-code) for how a new version reaches a site.
 
 ---
 
