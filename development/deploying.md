@@ -97,7 +97,9 @@ cd site
 uniweb publish            # go live on Uniweb hosting
 ```
 
-When going live needs payment — the very first go-live of a new site, or a change that adds a paid feature such as a custom domain — `uniweb publish` opens a browser to settle it. An already-paid site just goes live.
+When going live needs payment — the very first go-live of a new site, or a change to what the site's plan covers, such as one more language or a service it asks for — `uniweb publish` opens a browser to settle it. An already-paid site just goes live.
+
+**Your own domain.** A published site is live at an address of its own from its first publish. To serve it at a domain you own, connect the domain to the site in Uniweb App. `uniweb publish` and `uniweb status` then show it as where visitors go.
 
 End-to-end first run from a fresh project:
 
