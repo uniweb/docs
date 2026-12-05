@@ -201,7 +201,7 @@ The theme writes each variable you declare as a CSS custom property on every pag
 
 A `styles.css` `@theme` block does something else: it makes Tailwind generate utilities from a variable (`@theme { --breakpoint-xs: 30rem }` gives the `xs:` variant). Two things follow for your variables:
 
-- **A name in one of Tailwind's namespaces sets that scale.** `radius-*`, `shadow-*`, `spacing` and `font-*` are Tailwind's own, so a variable named `radius-lg` changes every `rounded-lg`, in your components and in kit's, whether or not you register it. Choose such a name when that's what you mean, and another (`card-radius`) when it isn't.
+- **A name in one of Tailwind's namespaces sets that scale.** `radius-*`, `shadow-*`, `spacing` and `font-*` are Tailwind's own, so a variable named `radius-lg` changes every `rounded-lg`, in your components and in kit's, whether or not you register it (unless you import kit's `looks.css`, which hands Tailwind's corner, shadow and line-height scales to the [standard look variables](#standard-look-variables)). Choose such a name when that's what you mean, and another (`card-radius`) when it isn't.
 - **`@theme inline` writes the value into the utility.** Registered as `@theme inline { --radius-lg: 1rem }`, `rounded-lg` compiles to `border-radius: 1rem`, and a site's `radius-lg` in `theme.yml` no longer reaches it. A plain `@theme` keeps the utility reading the variable.
 
 ### Using Variables in Components
@@ -351,7 +351,15 @@ variables you declare, and so do the weights of kit's prose headings. At the
 default, or unset, every value is Tailwind's and kit's own.
 
 - **A size you set in your own `@theme` stays yours,** whichever comes first. To
-  make one follow, multiply it yourself: `--radius-lg: calc(10px * var(--shape, 1))`.
+  make one follow, multiply it yourself, in `@theme inline` so that a section's own
+  look reaches it too: `@theme inline { --radius-lg: calc(10px * var(--shape, 1)); }`.
+- **A look a section sets for itself reaches them too.** A section's `theme:` can
+  set your variables for that section alone (`theme: { vars: { shape: 0 } }`), and
+  each of these classes, like kit's prose, computes the look where it's used. Text
+  that only inherits the page's base line height keeps the site's `type-lines`.
+- **Imported, these scales follow the looks.** A variable of your own named after
+  one of them (`radius-lg` in `vars`) no longer moves its class: name it otherwise
+  (`card-radius`), or set the size in your own `@theme`.
 - **Heading sizes, weights and letter-spacing, and spacing, are yours to apply,**
   since only your design knows which text is a heading and which spacing is a
   section's. Tailwind's weights and tracking are every text's, so the import
