@@ -1565,7 +1565,7 @@ Until you do, a push or publish from either of the two is refused when both are 
 
 A copy placed outside the workspace cannot be told apart from a teammate's clone — both hold the same site, and for the clone that is correct — so there, running the command is up to you. `uniweb create --template` never copies a template's `sync.json` or `deploy.yml`: a project made from a template always starts as a new site.
 
-A copy that holds its foundation's source needs the foundation renamed too, `name` in its `main.js`: under the original's name, its first publish would release the copy's code as the original foundation's next version. [Trying a New Version of a Site](../development/trying-a-new-version.md#a-copy) has every step, and says when a git branch fits better than a copy.
+A copy that holds its foundation's source holds the same foundation, under the same name, and two copies that release under one name share one line of versions. Before the first push, give the copy's foundation a name of its own (`name` in its `main.js`) to make it a new foundation, or copy only the site, to keep the original's. [Redesigning a Live Site](../development/redesigning-a-live-site.md#a-new-site) has the steps for each, and says when a git branch fits better than a copy.
 
 ### Options
 

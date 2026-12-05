@@ -44,11 +44,11 @@ From then on:
 
 **Nobody's work is overwritten without asking.** A push that would overwrite changes made in the app since your last pull is refused before anything is written; merge them in with `uniweb pull` (or `uniweb refresh`) and push again. Edits to different sections never collide, and where the same text changed on both sides you resolve the conflict markers in git, like any merge, then `git commit`. `--force` is the deliberate overwrite in either direction: on `push` it replaces the backend's changes, on `pull` it discards your local ones.
 
-**A pushed site is a draft.** Authors see it in the app as soon as you push; visitors see nothing until the site goes live, with `uniweb publish` or from the app. Records are the exception once it is live: a published site reads its records as the backend holds them, so a record a push adds, changes or removes is live at once, as is one saved in the app.
+**A pushed site is a draft.** Authors see it in the app as soon as you push; visitors see nothing until the site goes live, with `uniweb publish` or from the app. Records are the exception once it is live: a site that serves its records (`records: true` under `services:`) reads them as the backend holds them, so a record a push adds, changes or removes is live at once, as is one saved in the app.
 
 **Collaboration happens on both sides at once:** teammates through git, authors through the app. `uniweb refresh` takes both kinds of change into your project.
 
-**Trying something bigger,** such as a new design, out of visitors' sight: work on a git branch and push nothing from it until it's merged, or copy the project to start a new site from it. [Trying a New Version of a Site](./trying-a-new-version.md) says which fits and how.
+**A redesign,** out of visitors' sight: work on a git branch and send nothing from it to the backend until it's merged, or start a new site from a copy of this one's content and move your domain to it when it's ready. [Redesigning a Live Site](./redesigning-a-live-site.md) says which fits, and when the new site needs a foundation of its own.
 
 ---
 
