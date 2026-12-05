@@ -229,7 +229,7 @@ Run this from a workspace root (the folder `uniweb create` made), once its depen
 
 `uniweb add project marketing-v2 --from ./marketing` copies the project's foundation and site to `marketing-v2/src/` and `marketing-v2/site/`, and makes the copy a project of its own:
 
-- It leaves out what names the original's site and where it ships, as [`uniweb forget --all`](#uniweb-forget) would (`sync.json`, `deploy.yml` and the local cache), along with `node_modules` and `dist`. The copy's first push creates a new site.
+- It leaves out the original site's own state: `sync.json`, `deploy.yml` and the `.uniweb/` folder, which holds the site's local caches and the record of its running dev server, along with `node_modules` and `dist`. The copy's first push creates a new site, and its `uniweb dev` starts a server of its own.
 - It names the foundation for the new project, in the original's scope (`'@acme/marketing'` becomes `'@acme/marketing-v2'` in `main.js`), so its first release registers a new foundation rather than the original's next version.
 - It names the packages `marketing-v2-src` and `marketing-v2-site`, points the site's dependency and `foundation:` at the copy's foundation, keeps any other `file:` dependency reaching what it reached, and adds the site's scripts.
 
