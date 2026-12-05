@@ -66,10 +66,10 @@ The convention this guide follows:
 | Layout | Folder | Package `name` |
 |---|---|---|
 | Single foundation | `src/` | `src` (folder name = package name) |
-| Co-located, multi-foundation | `marketing/src/`, `docs/src/`, … | `marketing-src`, `docs-src`, … (the `-src` suffix disambiguates them within one workspace, since pnpm requires unique package names) |
+| Co-located, multi-foundation | `marketing/src/`, `docs/src/`, … | `marketing-src`, `docs-src`, … (the `-src` suffix keeps them apart within one workspace: pnpm accepts two packages with the same name, but `pnpm --filter` then runs in both) |
 | Segregated, multi-foundation | `foundations/marketing/`, `foundations/docs/`, … | `marketing`, `docs`, … (the parent `foundations/` is the disambiguator at the folder level; package names match the leaf folder name) |
 
-In every layout, **folder and package name are the same string** — except in the co-located multi-foundation case, where pnpm's workspace-uniqueness rule forces a per-project suffix. The single-foundation case keeps the names matching: folder `src/`, package `src`.
+In every layout, **folder and package name are the same string** — except in the co-located multi-foundation case, where a per-project suffix keeps each package's name its own. The single-foundation case keeps the names matching: folder `src/`, package `src`.
 
 That's the complete wiring. Workspace globs tell pnpm what's a package, `file:` tells the site where the foundation lives on disk, and `foundation:` tells the build which package it is. Everything else — directory names, nesting depth, number of packages — is convention.
 
