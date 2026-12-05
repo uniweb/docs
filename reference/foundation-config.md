@@ -195,27 +195,14 @@ export const vars = {
 
 The site sets any role — built-in or foundation-added — by name in `theme.yml` under `fonts:` (or `vars:`), and loads the file with `fonts.import` / `fonts.faces`. Defaults should be OS stacks (`ui-serif, Georgia, serif`) so the foundation renders natively before a site opts into brand faces. See [Site Theming → Fonts beyond the three roles](./site-theming.md#fonts-beyond-the-three-roles) for the site side.
 
-### Registering Defaults in `styles.css`
+### Variables and Tailwind
 
-The `main.js` declaration is metadata — descriptions, types, and editor UI hints that end up in `schema.json`. To ensure the default values are present in the foundation's actual CSS output, register them in `styles.css` via `@theme inline`:
+The theme writes each variable you declare as a CSS custom property on every page: the site's value from `theme.yml`, or your `default` where the site sets none. It does so in development and production, bundled or runtime-loaded, so a component reads `var(--section-padding-y)`, or Tailwind's shorthand `py-(--section-padding-y)`, with nothing to register.
 
-```css
-/* src/styles.css */
-@theme inline {
-  --radius: 0.5rem;
-  --radius-lg: 1rem;
-  --section-padding-y: clamp(4rem, 6vw, 7rem);
-  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-}
-```
+A `styles.css` `@theme` block does something else: it makes Tailwind generate utilities from a variable (`@theme { --breakpoint-xs: 30rem }` gives the `xs:` variant). Two things follow for your variables:
 
-This is best practice for two reasons:
-
-1. **Guarantees defaults are available.** The `@theme inline` block compiles into the foundation's CSS (`dist/assets/style.css`, shipped alongside `entry.js`). The defaults are present regardless of whether the site's `theme.yml` sets them — important for runtime-loaded foundations where the site build doesn't have access to `schema.json`.
-
-2. **Enables Tailwind shorthand.** With registration, you can use `py-(--section-padding-y)` instead of `py-[var(--section-padding-y)]`.
-
-When a site overrides a variable in `theme.yml`, the site's theme CSS takes priority over the foundation defaults.
+- **A name in one of Tailwind's namespaces sets that scale.** `radius-*`, `shadow-*`, `spacing` and `font-*` are Tailwind's own, so a variable named `radius-lg` changes every `rounded-lg`, in your components and in kit's, whether or not you register it. Choose such a name when that's what you mean, and another (`card-radius`) when it isn't.
+- **`@theme inline` writes the value into the utility.** Registered as `@theme inline { --radius-lg: 1rem }`, `rounded-lg` compiles to `border-radius: 1rem`, and a site's `radius-lg` in `theme.yml` no longer reaches it. A plain `@theme` keeps the utility reading the variable.
 
 ### Using Variables in Components
 
@@ -253,16 +240,16 @@ vars:
   section-padding-y: clamp(3rem, 5vw, 5rem)   # tighter spacing
 ```
 
-The build generates theme CSS with the site's values. These override the foundation defaults (from `@theme inline` in `styles.css`) because the site's theme CSS loads with higher priority:
+The site's theme CSS then holds its values, and your defaults for the rest:
 
 ```css
-/* Site theme CSS — overrides foundation @theme inline defaults */
+/* The site's theme CSS */
 :root {
   --radius: 0.75rem;
   --radius-lg: 1.25rem;
   --section-padding-y: clamp(3rem, 5vw, 5rem);
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);   /* the foundation's default: the site didn't set it */
 }
-/* --shadow keeps its foundation default since the site didn't override it */
 ```
 
 ### Standard look variables
