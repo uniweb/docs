@@ -5,6 +5,7 @@ pages:
   - the-entity-model
   - building-a-solution
   - the-sdk
+  - an-agent-for-members
   - testing-locally
   - compute-functions
   - ...

@@ -176,6 +176,11 @@ as the member.
 **Tell a member what concerns them.** `useNotifications()` reads their inbox: the unread
 count for a badge, and the rows — such as an entry shared with them — when they open it.
 
+**Give members an agent for their work.** Where the owner turns it on, `useAgent()` keeps a
+member's conversation with the site's agent, and runs the tools your foundation declares in
+`src/tools/` in the page, as the member, so the agent can do nothing they couldn't
+([An Agent for Your Members](./an-agent-for-members.md)).
+
 **Build your own admin area; leave the rest to the Solution Owner Console.** The people who run
 your solution work in an admin area you build, in its own words. The engine's own administration —
 the Solution Owner Console, the same for every solution — keeps what every solution has: the
@@ -201,6 +206,7 @@ the components that need a session are simply not rendered on the site that has 
 
 - [The Application Engine](./the-application-engine.md) — what the engine gives a site, and where your logic runs
 - [Building a Solution](./building-a-solution.md) — the parts of a site that is also an app, step by step
+- [An Agent for Your Members](./an-agent-for-members.md) — the site's agent, with your foundation's tools
 - [Testing a Web App Locally](./testing-locally.md) — the engine's Developer Edition, and the site as published
 - **[`@uniweb/sdk`](https://www.npmjs.com/package/@uniweb/sdk)** — the SDK's own reference, in full
 - [Data Sources](../development/data-sources.md) — content, which is a different problem

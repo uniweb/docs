@@ -1,0 +1,169 @@
+---
+description: "Give a web app's members an agent that works in the app's own terms: your foundation's tools, run in the page as the member, on the site owner's own model key."
+---
+
+# An Agent for Your Members
+
+A web app can give its members an agent that works in the app's own terms: it drafts a course from
+an instructor's notes, or fills in a request from what a client describes. The agent talks with the
+member in your foundation's pages, and does its work through tools your foundation provides, run in
+the page as the member. The model's work runs on the site's
+[Application Engine](./the-application-engine.md), on the site owner's own Anthropic API key.
+
+> **Audience:** foundation developers building a solution, and the agents working for them. The
+> parts of a solution are in [Building a Solution](./building-a-solution.md). The SDK's reference
+> for the agent is the **[`@uniweb/sdk`](https://www.npmjs.com/package/@uniweb/sdk)** README, under
+> *The site's agent*.
+
+---
+
+## Who decides what
+
+| | decides |
+|---|---|
+| **The site's owner**, in the Solution Owner Console | whether there is an agent, on their own key; which members may use it, by team or by role; which of your tools it offers; instructions of their own; the model; how much it may spend each month, for the site and for each member |
+| **Your foundation** | the tools it can offer and what each does, the instructions for your app's work, and the pages where members meet the agent |
+| **The member** | what they ask, and the files they give it |
+
+The agent is the owner's: they pay their model provider directly, and nobody may use it until they
+admit someone. The engine sends the owner's instructions first, then your foundation's.
+
+---
+
+## Declaring tools
+
+A tool is something your foundation's code does when the agent asks for it: show a drafted course,
+look up an entry, add a quiz to a module. Declare each in a file of its own in `src/tools/`, named
+for the tool:
+
+```js
+// src/tools/draft_course.js
+export default {
+  label: 'Draft a course',
+  description:
+    'Draft a whole course from what the instructor gave: its modules, lessons and quizzes. ' +
+    'The instructor reviews the draft before anything is saved.',
+  input_schema: {
+    type: 'object',
+    properties: {
+      title: { type: 'string' },
+      modules: { type: 'array', items: { type: 'object' } },
+    },
+    required: ['title', 'modules'],
+  },
+}
+```
+
+- The file's name is the tool's: 1 to 128 letters, digits, `_` or `-`. A file whose name starts with
+  `_` is left out, and `.js`, `.json`, `.yml` and `.yaml` files all count.
+- `description` is what the agent reads to know when to use the tool, and what the owner reads to
+  choose it. `label`, which is optional, is the owner's short name for it.
+- `input_schema` is a JSON Schema of what the agent writes for the tool. A tool with none takes no
+  input.
+- The build refuses a tool it can't offer, and says why.
+
+Once the site is published with a foundation version that declares them, the owner sees your tools
+by their labels and descriptions and chooses which the agent may use. The engine refuses a tool the
+owner didn't choose, and the SDK sends only those the owner offers, so the agent never sees the
+others.
+
+---
+
+## A page with the agent
+
+`useAgent` from [`@uniweb/sdk`](https://www.npmjs.com/package/@uniweb/sdk) reads whether the viewer
+may use the agent, and keeps their conversation with it. Your code imports the same declaration the
+build read, and gives the tool its `run`:
+
+```jsx
+import { useState } from 'react'
+import { useAgent } from '@uniweb/sdk'
+import draftCourse from '../../tools/draft_course.js'
+
+export default function CourseDrafting() {
+  const [draft, setDraft] = useState(null)
+  const agent = useAgent({
+    name: 'drafting',
+    instructions: 'You help an instructor turn their notes into a course. Draft it with draft_course, then ask what to change.',
+    tools: {
+      draft_course: {
+        ...draftCourse,
+        run: (course) => {
+          setDraft(course)
+          return 'The draft is shown to the instructor, who saves it when it is right.'
+        },
+      },
+    },
+  })
+  if (agent.status !== 'ready') return null
+  return (
+    <>
+      <Chat turns={agent.turns} working={agent.working} onSend={agent.send} onStop={agent.stop} />
+      {draft && <CoursePreview course={draft} />}
+    </>
+  )
+}
+```
+
+**Show the agent only where it is `ready`.** `status` is `ready` for a member the owner admitted,
+`forbidden` for one they didn't, `none` while the owner has it off, and `absent` with no one signed
+in or no engine. As with every feature of the engine, when the answer is no, draw nothing.
+
+**Draw the conversation from `turns`.** Each turn has a `kind`: the member's words and files, the
+agent's words as they stream, each tool it asks for with its `status`, and a note where it stopped
+other than by answering, such as at the length a reply may have. `send(text, { files })` sends the
+member's words, `stop()` stops the reply or the tool running, and `reset()` starts over. The README
+lists every turn and state.
+
+**Draw the agent's words as Markdown that makes no HTML.** What the agent writes can come from what
+a member gave it, a PDF included, so draw its Markdown with a renderer that never turns HTML in it
+into markup.
+
+**A conversation lasts the visit.** It is kept under its `name`, so a member who leaves the page and
+comes back finds it, until they sign out. Two pages that use the same name share one conversation.
+
+---
+
+## Writing a tool's `run`
+
+The tool runs in the page, as the member, so **the agent can do nothing the member couldn't do on a
+screen**: the engine checks every write against the member's own access, whatever the agent asked.
+The owner decides who may talk to the agent; the member's access decides what its tools may change.
+
+- **Answer the agent in words.** What `run` returns is what the agent is told: text, or any other
+  value, sent as JSON. Keep it short, since it goes again with every message after.
+- **Refuse by throwing.** The agent is told why, the error's message or the engine's refusal, and
+  can try another way.
+- **Check the input as you would a form's.** The agent writes it, and nothing checks it before your
+  `run` does.
+- **Leave a change for the member to confirm.** A tool that would create or change entries can
+  prepare the change and show it, and leave saving it to the member's click, as `draft_course` does
+  above.
+- **Let a long tool stop.** `run(input, { signal })` is given a signal that aborts when the member
+  stops. Once they do, the conversation goes on without waiting for the tool's answer.
+
+---
+
+## Files, and what a conversation costs
+
+A member can give the agent pictures, PDFs and texts, such as Markdown, CSV or JSON:
+`send(text, { files })` reads each by its bytes, whatever its name, and refuses any other file
+before anything is sent. A picture larger than 1024 pixels on its longest side goes as a smaller
+copy.
+
+Each message sends the whole conversation again, files included, so a file costs again with every
+message after it. Send a file once, and keep what the agent made of it rather than the file. A
+conversation that grows larger than the engine takes is refused `too-large`, and the message is left
+out, so the member can send it with less, or start over.
+
+The owner limits each month's spending, for the site and for each member, in credits. `credits` from
+`useAgent` is the member's month, `{ period, used, allowance }`. A message past their month or the
+site's is refused `spent`, and its `extensions.limit` says whose month ran out, `member` or `site`.
+
+---
+
+## See also
+
+- [Building a Solution](./building-a-solution.md) — the parts of a site that is also an app
+- [The SDK](./the-sdk.md) — `@uniweb/sdk`, and the habits its components need
+- **[`@uniweb/sdk`](https://www.npmjs.com/package/@uniweb/sdk)** — the SDK's own reference, in full
