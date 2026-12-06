@@ -145,6 +145,9 @@ The owner decides who may talk to the agent; the member's access decides what it
 - **Name entries by their handles.** `run(input, { handles })`: `handles.of(uuid)` gives an entry's
   short name for the conversation, the last 8 hex digits of its uuid, and `handles.uuid(text)` finds
   the entry the agent named by one, so the agent never copies a whole uuid.
+- **Take a file the member attached by its name.** `run(input, { files })`: each file the member
+  attached in the conversation, by the name the agent was told, `{ name, kind, file }`. A file keeps
+  its own name, or where an earlier one has it, takes a number (`photo (2).jpg`).
 - **Leave a change for the member to confirm.** `run(input, { confirm })`: `await confirm(held)`
   holds the tool's work, its turn showing `held`, what you gave, until the member confirms or
   cancels it in your page, and answers whether they confirmed. A member who stops the agent has
@@ -214,15 +217,18 @@ steps:
 
 A change names what it changes by those ids, as in `{ op: 'set', item: 10, fields: { title: 'Plan
 it' } }`, `{ op: 'add', section: 'steps', after: 10, fields: { title: 'Prove' } }`, `{ op: 'remove',
-item: 11 }` or `{ op: 'move', item: 11, after: 'first' }`. A rich text is written in Markdown and a
-translated field in the page's language. A tool answers in a few lines: what it did, or each problem
-where it is, with nothing written, so the agent corrects it and tries again.
+item: 11 }` or `{ op: 'move', item: 11, after: 'first' }`. A rich text is written in Markdown, a
+translated field in the page's language, and a file field takes a file's address, or the name of a
+file the member attached: a member who sends a photo and asks for it on a listing gets it there. A
+tool answers in a few lines: what it did, or each problem where it is, with nothing written, so the
+agent corrects it and tries again.
 
 A write is guarded as the member's own writes are: one made over someone else's change is refused,
 and the agent is told to read the entry again. The engine checks every write against the member's
 access. With `confirm: true`, for all of a type's tools or for one, each write waits for the member
-to confirm it. A secret is never shown to the agent or written by it: the member sets one in your
-page.
+to confirm it. A file the member attached is uploaded once they have confirmed, just before the
+write, so a cancelled write uploads nothing. A secret is never shown to the agent or written by it:
+the member sets one in your page.
 
 ### A tool of your own
 
@@ -232,26 +238,28 @@ has looked at it:
 - `entryText(entity, definition, { handles })` is an entry as the agent reads it.
 - `draftSchema(definition)` is the JSON Schema of a draft of an entry of a type, for a tool's
   `input_schema`, each field described in the type's own words.
-- `itemsOfDraft(definition, draft, { handles })` checks a draft against its type and makes it into
-  the items `createEntity` takes. Its `problems` name where each is, in words the agent corrects the
-  draft by.
+- `itemsOfDraft(definition, draft, { handles, files })` checks a draft against its type and makes it
+  into the items `createEntity` takes. Its `problems` name where each is, in words the agent corrects
+  the draft by. With `files`, a file field may name a file the member attached.
+- `uploadAttached(items, { entity })` uploads each file the member attached that the items hold, and
+  puts the address it is served from in its place.
 - `richTextOf(markdown)` and `markdownOf(doc)` turn Markdown and stored rich text into each other.
 
 ```jsx
 import { createEntity, readDefinition, uuidv7 } from '@uniweb/sdk/client'
-import { draftSchema, itemsOfDraft } from '@uniweb/sdk/tools'
+import { draftSchema, itemsOfDraft, uploadAttached } from '@uniweb/sdk/tools'
 import draftCourse from '../../tools/draft_course.js'
 
 const draft_course = {
   ...draftCourse,
   input_schema: async () => draftSchema(await readDefinition({ schema: '@/course' })),
-  run: async (draft, { handles, confirm }) => {
+  run: async (draft, { handles, files, confirm }) => {
     const definition = await readDefinition({ schema: '@/course' })
-    const { items, problems } = await itemsOfDraft(definition, draft, { handles })
+    const { items, problems } = await itemsOfDraft(definition, draft, { handles, files })
     if (problems.length) throw new Error(`Not saved. Correct these and send it again:\n${problems.join('\n')}`)
     if (!(await confirm({ items }))) return 'The instructor kept it unsaved.'
     const uuid = uuidv7()
-    await createEntity({ schema: '@/course', uuid, items })
+    await createEntity({ schema: '@/course', uuid, items: await uploadAttached(items) })
     return `Saved the course ${handles.of(uuid)}.`
   },
 }
@@ -264,7 +272,7 @@ const draft_course = {
 A member can give the agent pictures, PDFs and texts, such as Markdown, CSV or JSON:
 `send(text, { files })` reads each by its bytes, whatever its name, and refuses any other file
 before anything is sent. A picture larger than 1024 pixels on its longest side goes as a smaller
-copy.
+copy. The agent is told each file's name, so it can give a tool the file.
 
 Each message sends the whole conversation again, files included, so a file costs again with every
 message after it. Send a file once, and keep what the agent made of it rather than the file. A
