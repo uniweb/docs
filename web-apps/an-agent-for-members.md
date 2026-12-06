@@ -192,7 +192,7 @@ agent reads; the SDK gives it its input and what it does:
 
 | tool | does |
 |---|---|
-| find | lists the entries the member may read, newest first, each by its handle and its brief, or those whose brief holds the words the agent gives |
+| find | lists the entries the member may read, each by its handle and its brief: the newest first, or those whose brief holds the words the agent gives, case ignored and accents as written |
 | read | shows one entry |
 | add | makes an entry from the agent's draft of it |
 | change | sets fields, and adds, removes and moves items, all at once or none of it |
