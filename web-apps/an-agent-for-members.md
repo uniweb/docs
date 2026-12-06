@@ -112,8 +112,10 @@ in or no engine. As with every feature of the engine, when the answer is no, dra
 **Draw the conversation from `turns`.** Each turn has a `kind`: the member's words and files, the
 agent's words as they stream, each tool it asks for with its `status`, and a note where it stopped
 other than by answering, such as at the length a reply may have. `send(text, { files })` sends the
-member's words, `stop()` stops the reply or the tool running, and `reset()` starts over. The README
-lists every turn and state.
+member's words, `stop()` stops the reply or the tool running, and `reset()` starts over. A tool turn
+that is `held` waits for the member to confirm what it holds: draw what it would do, and call
+`confirm(turn.id)` or `cancel(turn.id)` with the member's answer. The README lists every turn and
+state.
 
 **Draw the agent's words as rich text.** What the agent writes can come from what a member gave it,
 a PDF included, so never draw its Markdown as HTML. `richTextOf(turn.text)` from
@@ -138,13 +140,16 @@ The owner decides who may talk to the agent; the member's access decides what it
 - **Describe the input fully in `input_schema`.** The SDK checks what the agent writes against it
   before your `run`: an input that doesn't fit is answered with its problems, and the agent sends it
   again. Check what a schema can't say, such as whether a date comes after another, as you would a
-  form's.
+  form's. An `input_schema` may be a function, asked once when the conversation starts, for a schema
+  made from what the page reads, such as a type's definition.
 - **Name entries by their handles.** `run(input, { handles })`: `handles.of(uuid)` gives an entry's
   short name for the conversation, the last 8 hex digits of its uuid, and `handles.uuid(text)` finds
   the entry the agent named by one, so the agent never copies a whole uuid.
-- **Leave a change for the member to confirm.** A tool that would create or change entries can
-  prepare the change and show it, and leave saving it to the member's click, as `draft_course` does
-  above.
+- **Leave a change for the member to confirm.** `run(input, { confirm })`: `await confirm(held)`
+  holds the tool's work, its turn showing `held`, what you gave, until the member confirms or
+  cancels it in your page, and answers whether they confirmed. A member who stops the agent has
+  confirmed nothing. A tool can also prepare a change and leave saving it to the member's own click,
+  as `draft_course` does above.
 - **Let a long tool stop.** `run(input, { signal })` is given a signal that aborts when the member
   stops. Once they do, the conversation goes on without waiting for the tool's answer.
 
@@ -152,19 +157,46 @@ The owner decides who may talk to the agent; the member's access decides what it
 
 ## Tools for your entries
 
-The agent reads and writes text, and an entry is items in sections. `@uniweb/sdk/tools` turns one
-into the other, for a tool that reads an entry or makes one:
+Much of what a member asks the agent is about their entries: find last week's order, add a lesson,
+move a step up. `entryTools` from `@uniweb/sdk/tools` makes the tools for that, for a type your
+foundation names, each doing a whole job in one call, as the member:
 
-- `entryText(entity, definition, { handles })` is an entry as short YAML for the agent to read: each
-  section and field that holds something, a rich text as Markdown, each list item with its id, and
-  each reference by its handle with what it names beside it.
-- `draftSchema(definition)` is the JSON Schema of a draft of an entry of a type, for a tool's
-  `input_schema`, each field described in the type's own words.
-- `itemsOfDraft(definition, draft, { handles })` checks a draft against its type and makes it into
-  the items `createEntity` takes. Its `problems` name where each is, in words the agent corrects the
-  draft by.
+```jsx
+import { useAgent } from '@uniweb/sdk'
+import { entryTools } from '@uniweb/sdk/tools'
+import findTasks from '../../tools/find_tasks.js'
+import readTask from '../../tools/read_task.js'
+import addTask from '../../tools/add_task.js'
+import changeTask from '../../tools/change_task.js'
+import removeTask from '../../tools/remove_task.js'
 
-A draft is set out as `entryText` shows an entry, so the agent writes an entry the way it reads one:
+const tasks = entryTools('@/task')
+const agent = useAgent({
+  name: 'tasks',
+  instructions: 'You help a member plan their tasks.',
+  tools: {
+    find_tasks: tasks.find(findTasks),
+    read_task: tasks.read(readTask),
+    add_task: tasks.add(addTask),
+    change_task: tasks.change(changeTask),
+    remove_task: tasks.remove(removeTask, { confirm: true }),
+  },
+})
+```
+
+Each tool's file in `src/tools/` gives its label and description, which the owner chooses by and the
+agent reads; the SDK gives it its input and what it does:
+
+| tool | does |
+|---|---|
+| find | lists the entries the member may read, newest first, each by its handle and its brief, or those whose brief holds the words the agent gives |
+| read | shows one entry |
+| add | makes an entry from the agent's draft of it |
+| change | sets fields, and adds, removes and moves items, all at once or none of it |
+| remove | removes an entry |
+
+The agent reads an entry as short YAML, each list item with its id, and drafts a new one the same
+way:
 
 ```yaml
 # 1b2a40c3, an entry of @acme/task
@@ -180,37 +212,50 @@ steps:
     title: Build
 ```
 
-A tool that adds a task gives the agent the type's own schema, and writes what the agent drafted
-once it fits:
+A change names what it changes by those ids, as in `{ op: 'set', item: 10, fields: { title: 'Plan
+it' } }`, `{ op: 'add', section: 'steps', after: 10, fields: { title: 'Prove' } }`, `{ op: 'remove',
+item: 11 }` or `{ op: 'move', item: 11, after: 'first' }`. A rich text is written in Markdown and a
+translated field in the page's language. A tool answers in a few lines: what it did, or each problem
+where it is, with nothing written, so the agent corrects it and tries again.
+
+A write is guarded as the member's own writes are: one made over someone else's change is refused,
+and the agent is told to read the entry again. The engine checks every write against the member's
+access. With `confirm: true`, for all of a type's tools or for one, each write waits for the member
+to confirm it. A secret is never shown to the agent or written by it: the member sets one in your
+page.
+
+### A tool of your own
+
+The same pieces are there for a tool you write, such as one that saves a draft only once the member
+has looked at it:
+
+- `entryText(entity, definition, { handles })` is an entry as the agent reads it.
+- `draftSchema(definition)` is the JSON Schema of a draft of an entry of a type, for a tool's
+  `input_schema`, each field described in the type's own words.
+- `itemsOfDraft(definition, draft, { handles })` checks a draft against its type and makes it into
+  the items `createEntity` takes. Its `problems` name where each is, in words the agent corrects the
+  draft by.
+- `richTextOf(markdown)` and `markdownOf(doc)` turn Markdown and stored rich text into each other.
 
 ```jsx
-import { createEntity, useAgent, useDefinition, uuidv7 } from '@uniweb/sdk'
+import { createEntity, readDefinition, uuidv7 } from '@uniweb/sdk/client'
 import { draftSchema, itemsOfDraft } from '@uniweb/sdk/tools'
-import addTask from '../../tools/add_task.js'
+import draftCourse from '../../tools/draft_course.js'
 
-const definition = useDefinition({ schema: '@/task' })
-const agent = useAgent({
-  name: 'tasks',
-  tools:
-    definition.status === 'ready'
-      ? {
-          add_task: {
-            ...addTask,
-            input_schema: draftSchema(definition),
-            run: async (draft, { handles }) => {
-              const { items, problems } = await itemsOfDraft(definition, draft, { handles })
-              if (problems.length) throw new Error(`Not added. Correct these and send it again:\n${problems.join('\n')}`)
-              const uuid = uuidv7()
-              await createEntity({ schema: '@/task', uuid, items })
-              return `Added the task ${handles.of(uuid)}.`
-            },
-          },
-        }
-      : {},
-})
+const draft_course = {
+  ...draftCourse,
+  input_schema: async () => draftSchema(await readDefinition({ schema: '@/course' })),
+  run: async (draft, { handles, confirm }) => {
+    const definition = await readDefinition({ schema: '@/course' })
+    const { items, problems } = await itemsOfDraft(definition, draft, { handles })
+    if (problems.length) throw new Error(`Not saved. Correct these and send it again:\n${problems.join('\n')}`)
+    if (!(await confirm({ items }))) return 'The instructor kept it unsaved.'
+    const uuid = uuidv7()
+    await createEntity({ schema: '@/course', uuid, items })
+    return `Saved the course ${handles.of(uuid)}.`
+  },
+}
 ```
-
-A secret is never shown to the agent or written by it: the member sets one in your page.
 
 ---
 
