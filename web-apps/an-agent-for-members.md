@@ -115,9 +115,10 @@ other than by answering, such as at the length a reply may have. `send(text, { f
 member's words, `stop()` stops the reply or the tool running, and `reset()` starts over. The README
 lists every turn and state.
 
-**Draw the agent's words as Markdown that makes no HTML.** What the agent writes can come from what
-a member gave it, a PDF included, so draw its Markdown with a renderer that never turns HTML in it
-into markup.
+**Draw the agent's words as rich text.** What the agent writes can come from what a member gave it,
+a PDF included, so never draw its Markdown as HTML. `richTextOf(turn.text)` from
+`@uniweb/sdk/tools` reads it as your site's rich text, and kit's `<Prose>` draws that as it draws
+every rich text, any HTML in it staying the text it is.
 
 **A conversation lasts the visit.** It is kept under its `name`, so a member who leaves the page and
 comes back finds it, until they sign out. Two pages that use the same name share one conversation.
@@ -146,6 +147,70 @@ The owner decides who may talk to the agent; the member's access decides what it
   above.
 - **Let a long tool stop.** `run(input, { signal })` is given a signal that aborts when the member
   stops. Once they do, the conversation goes on without waiting for the tool's answer.
+
+---
+
+## Tools for your entries
+
+The agent reads and writes text, and an entry is items in sections. `@uniweb/sdk/tools` turns one
+into the other, for a tool that reads an entry or makes one:
+
+- `entryText(entity, definition, { handles })` is an entry as short YAML for the agent to read: each
+  section and field that holds something, a rich text as Markdown, each list item with its id, and
+  each reference by its handle with what it names beside it.
+- `draftSchema(definition)` is the JSON Schema of a draft of an entry of a type, for a tool's
+  `input_schema`, each field described in the type's own words.
+- `itemsOfDraft(definition, draft, { handles })` checks a draft against its type and makes it into
+  the items `createEntity` takes. Its `problems` name where each is, in words the agent corrects the
+  draft by.
+
+A draft is set out as `entryText` shows an entry, so the agent writes an entry the way it reads one:
+
+```yaml
+# 1b2a40c3, an entry of @acme/task
+brief:
+  title: Bake
+steps:
+  - # item 10
+    title: Plan
+    current: true
+    note:
+      text: Sketch first
+  - # item 11
+    title: Build
+```
+
+A tool that adds a task gives the agent the type's own schema, and writes what the agent drafted
+once it fits:
+
+```jsx
+import { createEntity, useAgent, useDefinition, uuidv7 } from '@uniweb/sdk'
+import { draftSchema, itemsOfDraft } from '@uniweb/sdk/tools'
+import addTask from '../../tools/add_task.js'
+
+const definition = useDefinition({ schema: '@/task' })
+const agent = useAgent({
+  name: 'tasks',
+  tools:
+    definition.status === 'ready'
+      ? {
+          add_task: {
+            ...addTask,
+            input_schema: draftSchema(definition),
+            run: async (draft, { handles }) => {
+              const { items, problems } = await itemsOfDraft(definition, draft, { handles })
+              if (problems.length) throw new Error(`Not added. Correct these and send it again:\n${problems.join('\n')}`)
+              const uuid = uuidv7()
+              await createEntity({ schema: '@/task', uuid, items })
+              return `Added the task ${handles.of(uuid)}.`
+            },
+          },
+        }
+      : {},
+})
+```
+
+A secret is never shown to the agent or written by it: the member sets one in your page.
 
 ---
 
