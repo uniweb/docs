@@ -392,7 +392,7 @@ The same block written as Docusaurus, Starlight and similar tools write it works
 ```
 ````
 
-A `filename="…"` is read the same way, for the file the code comes from. Anything else after the language, such as `showLineNumbers`, is left out, and the build says so. How a title and highlighted lines look is the foundation's choice. GitHub and code editors read only the first word, the language, so the block still shows as code there.
+A `filename="…"` is read the same way, for the file the code comes from. Anything else after the language, such as `showLineNumbers`, is left out, and the build says so: how a block is drawn, line numbers included, is the foundation's choice, as is how a title and highlighted lines look. GitHub and code editors read only the first word, the language, so the block still shows as code there.
 
 ### Diagrams
 
