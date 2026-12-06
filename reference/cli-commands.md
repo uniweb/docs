@@ -1479,7 +1479,7 @@ The pin's use is **validation**: checking that a site's chosen runtime satisfies
 
 ### A new version reaches a site at a publish
 
-Registering stores a version and moves no published site. A site names the version of its foundation that its content was composed with, and a publish, yours or an author's in Uniweb App, gives it the newest release of that version's major, or the version it names when there is none newer. So a release reaches every site on its major at its next publish, and another major reaches a site only when the site names it. A pre-release reaches only a site that names it. The runtime is chosen at each publish, from the floors of the versions it gives the site. See [Deploying → How a published site gets new code](../development/deploying.md#how-a-published-site-gets-new-code).
+Registering stores a version and moves no published site. A site names the version of its foundation that its content was composed with, and a publish, yours or an author's in Uniweb App, gives it the newest release of that version's major, or the version it names when there is none newer. So a release reaches every site on its major at its next publish, and another major reaches a site only when the site names it. The runtime is chosen at each publish, from the floors of the versions it gives the site. See [Deploying → How a published site gets new code](../development/deploying.md#how-a-published-site-gets-new-code).
 
 Since every release of a major reaches the sites on it, a release must keep everything the release before it in its major has. The registry refuses one that removes something, such as a section type, a param or one of its options, a layout, a theme variable or a section type's data key, or changes its type, and `uniweb register` lists what it removes and the version that opens the next major, which takes it:
 
@@ -1492,11 +1492,13 @@ Since every release of a major reaches the sites on it, a release must keep ever
 
 A version registered under an older major after a newer one opened, such as `1.4.8` after `2.0.0`, reaches the sites that name `1.x`. `0` is a major like any other: a `0.x` release keeps everything `0.x` has.
 
+A foundation's version is three numbers, `major.minor.patch`, with no label: `register` stops on a version such as `2.0.0-beta.1` before it builds anything, and says what to write instead.
+
 *(`runtimePolicy` governs the **runtime**, not the foundation, and it is recorded rather than consumed. Two different artifacts, two different versions.)*
 
 ### What Happens
 
-1. Settles the name and its scope — the scope in `main.js`'s name, else `--scope`, else one derived from your login membership, written into the name — before anything is built, so the build carries the name the foundation registers as.
+1. Settles the name and its scope — the scope in `main.js`'s name, else `--scope`, else one derived from your login membership, written into the name — before anything is built, so the build carries the name the foundation registers as. Checks that the version in `package.json` is three numbers.
 2. Builds-if-stale, then reads `dist/meta/schema.json` for the foundation version and the data schemas it declares.
 3. Submits a names-only `.uwx`; the registry authorizes the org scope against your membership.
 4. A version already registered is **immutable** — the schema submit no-ops (the CLI resumes any unfinished code delivery; completed files are idempotent).
@@ -1553,7 +1555,7 @@ Run from a site, or a workspace with one site. The **first push creates the site
 
 When the site uses a local foundation whose code changed since its last release, push brings it along the way `publish` does — it releases the code before the content goes up, because Uniweb App can only open a site against a released foundation. `--no-release` sends the content against the version already released.
 
-A registered version never changes, so changed code is released under a new one: when the foundation's `package.json` still names the registered version, push releases the change as the next version of its major (`1.4.2` → `1.4.3`) and writes that version into `package.json`. In a git repository the push commits it, unless the file holds edits of yours; otherwise commit it yourself. Unchanged code is not released again. The version picked is always the next patch (a pre-release gets its next pre-release). Every release of a major reaches every site on that major at its next publish ([A new version reaches a site at a publish](#a-new-version-reaches-a-site-at-a-publish)), so for a change a site's owner should choose, such as a redesign, or one that removes something, set the next major version in `package.json` yourself before you push.
+A registered version never changes, so changed code is released under a new one: when the foundation's `package.json` still names the registered version, push releases the change as the next version of its major (`1.4.2` → `1.4.3`) and writes that version into `package.json`. In a git repository the push commits it, unless the file holds edits of yours; otherwise commit it yourself. Unchanged code is not released again. The version picked is always the next patch, three numbers, as every foundation version is. Every release of a major reaches every site on that major at its next publish ([A new version reaches a site at a publish](#a-new-version-reaches-a-site-at-a-publish)), so for a change a site's owner should choose, such as a redesign, or one that removes something, set the next major version in `package.json` yourself before you push.
 
 If the registry holds a version of your major *newer* than yours — released from another copy of the project — push stops before sending anything, since your copy may not have that release's code. Pull the change first, or pass `--bump` to release yours above it. A newer major doesn't stop it: a copy on `1.x` releases `1.x` versions while `2.x` moves on.
 

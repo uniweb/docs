@@ -359,13 +359,14 @@ What reaches a site that names `1.4.7`, at its next publish:
 
 - `1.4.8`, a fix, and `1.5.0`, which adds a section type, both reach it: the site goes live with the newer of the two.
 - `2.0.0` reaches it only when the site names it.
-- `1.6.0-beta.1`, a pre-release, reaches only a site that names it, and a site that names a pre-release gets it and nothing newer until it names a release.
 
 Content that uses something a later release added needs that release, so a site whose authors use a section type `1.5.0` added names `1.5.0` or later.
 
 So every release of a major reaches every site on that major at its next publish, and keeps all that the major has. Within a major you can fix and improve code and add section types, params and options. Release anything a site's owner should agree to under a new major: a redesign, a changed workflow, or anything taken away. The registry checks what it can: it refuses a release that removes something the release before it in its major has, or changes its type, such as a section type, a param or one of its options, a layout or one of its areas, a theme variable or a section type's data key, and says what. `0` is a major like any other: a `0.x` release keeps all that `0.x` has, and a change that breaks it goes to `1.0.0`.
 
 A new major leaves the old one open. A `1.x` release made after `2.0.0` reaches the sites that name `1.x`, so you can keep fixing them while newer sites use `2.x`. A push releases changed code as the next patch of its major ([`uniweb push`](../reference/cli-commands.md#uniweb-push)); to open a new major, set its version in the foundation's `package.json` first.
+
+A foundation's version is three numbers, `major.minor.patch`, such as `1.4.7`, with no label: `uniweb register` stops on a version such as `2.0.0-beta.1` before building anything, and the registry refuses one.
 
 **The runtime.** Each foundation's build records the runtime version it was built against, in `dist/runtime-pin.json` ([what it holds](../reference/cli-commands.md#the-pin-is-a-compatibility-floor-not-a-selector)), as the lowest it runs on. At each publish Uniweb hosting takes the higher of two floors, the highest of those versions among the foundation versions the publish gives the site and the lowest runtime it runs any site on, and gives the site the newest runtime it serves on that floor's major version. A site's runtime never moves down. So a publish can move a site to a newer runtime with nothing in the site or its foundation changed: a newer runtime runs a foundation built against an older one.
 
