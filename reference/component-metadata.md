@@ -700,6 +700,7 @@ The shared `@uniweb/schemas` package provides a common vocabulary any foundation
 | `@std/testimonial` | What a customer, client or patient said |
 | `@std/position` | A role someone held: a job, an appointment or a volunteer post |
 | `@std/qualification` | A degree, diploma or certificate someone earned |
+| `@std/task` | Something to be done: where it stands, when it is due, and its steps; a part done on its own is a task that names its `parent` |
 | `@std/nav` | A navigation menu or link tree (a list) |
 | `@std/form` | A form an author designs: the controls a visitor fills in (a list) |
 | `@std/scene` | A Scene Composition Format document |
