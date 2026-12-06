@@ -265,7 +265,7 @@ uniweb register --scope @your-org
 
 The first registration under a scope requires that you own the org scope (or are invited to it). Each subsequent `register` bumps the version per the foundation's `package.json::version`. `register` submits the foundation together with the data schemas it renders.
 
-Consuming sites pin the foundation by name and version:
+Consuming sites name the foundation and the version their content was composed with, and a publish gives each the newest release of the major it names ([how](#how-a-published-site-gets-new-code)):
 
 ```yaml
 # site.yml in a consumer site
@@ -330,7 +330,7 @@ On Uniweb hosting a foundation always lives in the catalog as `@org/name@version
 
 | | Brought along by `uniweb publish` | Registered deliberately |
 |---|---|---|
-| Workflow | `uniweb publish` from the site releases the local foundation, then goes live | `uniweb register` from the foundation (separate, deliberate) → consuming sites pin and publish |
+| Workflow | `uniweb publish` from the site releases the local foundation, then goes live | `uniweb register` from the foundation (separate, deliberate) → consuming sites name a version and publish |
 | `site.yml` | `foundation: src` (a workspace-local ref) | `foundation: '@<org>/<name>@<version>'` |
 | Best when | A foundation powers one site | The foundation is a product across multiple sites |
 | Catalog visibility | Released under your `@org`, not surfaced as a separate product | Yes — a listed, license-gated product |
@@ -340,7 +340,7 @@ On Uniweb hosting a foundation always lives in the catalog as `@org/name@version
 
 **Brought along by `uniweb publish`** is the natural choice when a foundation only powers one site. No separate register step, no naming ceremony — `uniweb publish` from the site directory releases the foundation (when its code changed) and takes it live with the content. [uniweb.io](https://uniweb.io/) ships exactly this way: one repo, one command.
 
-**Registered deliberately** is the natural choice when the foundation is a product across multiple sites. You register it once with `uniweb register`; consuming sites pin it by name and version. [proximify.com](https://www.proximify.com/) ships this way — its foundation is a catalog product the site's owner is licensed to use.
+**Registered deliberately** is the natural choice when the foundation is a product across multiple sites. You register it with `uniweb register`; consuming sites name it, with a version, in their `site.yml`. [proximify.com](https://www.proximify.com/) ships this way — its foundation is a catalog product the site's owner is licensed to use.
 
 You don't have to commit upfront. A single-site foundation can become a shared product when a second site wants it; the move is a deliberate `uniweb register` and a one-line edit in each consuming site's `site.yml`.
 
@@ -353,15 +353,19 @@ A site on Uniweb hosting runs two pieces of code it doesn't hold: a version of i
 - A site whose foundation is in its own project names each version that `uniweb publish` or `uniweb push` releases.
 - A site that uses a registered foundation names its version in `site.yml`, as in `foundation: '@acme/marketing@1.4.7'`. To move it to another version, change the version there and publish.
 
-A publish, yours or an author's in Uniweb App, gives the site the newest later patch of the version it names that changes only code, and the version it names when there is none. Changing only code means that nothing the site's authors compose with has changed, such as its section types, their params and options, and its layouts, and that the patch declares what the version named declares for the site, such as the data schemas and services it uses. The site goes on naming its version, the one its content was composed with, and a pre-release is never chosen for it. The same holds for each extension a site loads. For a site that names a registered foundation, `uniweb status` says which version a publish gives it, and `uniweb dev` previews it with that version.
+The major version a site names is its owner's choice, and a publish, yours or an author's in Uniweb App, gives the site the newest release of that major, or the version it names when there is none newer. The site goes on naming its version, the one its content was composed with. The same holds for each extension a site loads. For a site that names a registered foundation, `uniweb status` says which version a publish gives it, and `uniweb dev` previews it with that version.
 
 What reaches a site that names `1.4.7`, at its next publish:
 
-- `1.4.8`, a fix in the code alone, reaches it.
-- `1.4.9`, which adds a section type, doesn't, and neither does a later 1.4 patch that still has it. The site keeps `1.4.8` until it names one of those versions.
-- `1.5.0` reaches it only when the site names it.
+- `1.4.8`, a fix, and `1.5.0`, which adds a section type, both reach it: the site goes live with the newer of the two.
+- `2.0.0` reaches it only when the site names it.
+- `1.6.0-beta.1`, a pre-release, reaches only a site that names it, and a site that names a pre-release gets it and nothing newer until it names a release.
 
-So keep a minor version's patches to changes in code alone, which then reach every site on that minor. Release anything else under a higher minor version: a new section type, param or option; a change that isn't backwards compatible; or a change in code alone that each site should choose for itself, such as a new look for its sections. A site moves to such a version when it names it and publishes. A push releases changed code as the next patch unless you set a higher version first ([`uniweb push`](../reference/cli-commands.md#uniweb-push)).
+Content that uses something a later release added needs that release, so a site whose authors use a section type `1.5.0` added names `1.5.0` or later.
+
+So every release of a major reaches every site on that major at its next publish, and keeps all that the major has. Within a major you can fix and improve code and add section types, params and options. Release anything a site's owner should agree to under a new major: a redesign, a changed workflow, or anything taken away. The registry checks what it can: it refuses a release that removes something the release before it in its major has, or changes its type, such as a section type, a param or one of its options, a layout or one of its areas, a theme variable or a section type's data key, and says what. `0` is a major like any other: a `0.x` release keeps all that `0.x` has, and a change that breaks it goes to `1.0.0`.
+
+A new major leaves the old one open. A `1.x` release made after `2.0.0` reaches the sites that name `1.x`, so you can keep fixing them while newer sites use `2.x`. A push releases changed code as the next patch of its major ([`uniweb push`](../reference/cli-commands.md#uniweb-push)); to open a new major, set its version in the foundation's `package.json` first.
 
 **The runtime.** Each foundation's build records the runtime version it was built against, in `dist/runtime-pin.json` ([what it holds](../reference/cli-commands.md#the-pin-is-a-compatibility-floor-not-a-selector)), as the lowest it runs on. At each publish Uniweb hosting takes the higher of two floors, the highest of those versions among the foundation versions the publish gives the site and the lowest runtime it runs any site on, and gives the site the newest runtime it serves on that floor's major version. A site's runtime never moves down. So a publish can move a site to a newer runtime with nothing in the site or its foundation changed: a newer runtime runs a foundation built against an older one.
 

@@ -485,8 +485,8 @@ runs: after editing one, run `uniweb build` and reload.
 **A site whose foundation is a released version** — `foundation: '@org/name@1.2.0'`,
 as in every [`uniweb clone`](#uniweb-clone) — has no build of that foundation in the
 project. `uniweb dev` asks the backend the site is on (the one you are logged in to)
-which version a publish would give the site, the one it names or a later patch of it
-that changes only code ([A new version reaches a site at a publish](#a-new-version-reaches-a-site-at-a-publish)),
+which version a publish would give the site, the one it names or a later release of
+its major ([A new version reaches a site at a publish](#a-new-version-reaches-a-site-at-a-publish)),
 and where that version is served, and runs the dev server against it for that run only:
 nothing is written, and `site.yml` keeps the version. Images the site keeps as the
 backend's own URLs are fetched from that backend as well. When the backend does not
@@ -1384,7 +1384,7 @@ From a foundation, `register` first registers each data schema it names that a l
 
 ### Identity (scope + name)
 
-A registered foundation's name has two pieces — a **scope** (the org it's registered under) and its **name**: `@acme/marketing`. Sites pin it by that name.
+A registered foundation's name has two pieces — a **scope** (the org it's registered under) and its **name**: `@acme/marketing`. Sites name it that way, with a version.
 
 #### Name
 
@@ -1479,7 +1479,18 @@ The pin's use is **validation**: checking that a site's chosen runtime satisfies
 
 ### A new version reaches a site at a publish
 
-Registering stores a version and moves no published site. A site names the version of its foundation that its content was composed with, and a publish, yours or an author's in Uniweb App, gives it the newest later patch of that version that changes only code, or the version it names when there is none. So a fix released as a patch reaches every site on that minor version at its next publish, and any other version reaches a site when the site names it. The runtime is chosen at each publish, from the floors of the versions it gives the site. See [Deploying → How a published site gets new code](../development/deploying.md#how-a-published-site-gets-new-code).
+Registering stores a version and moves no published site. A site names the version of its foundation that its content was composed with, and a publish, yours or an author's in Uniweb App, gives it the newest release of that version's major, or the version it names when there is none newer. So a release reaches every site on its major at its next publish, and another major reaches a site only when the site names it. A pre-release reaches only a site that names it. The runtime is chosen at each publish, from the floors of the versions it gives the site. See [Deploying → How a published site gets new code](../development/deploying.md#how-a-published-site-gets-new-code).
+
+Since every release of a major reaches the sites on it, a release must keep everything the release before it in its major has. The registry refuses one that removes something, such as a section type, a param or one of its options, a layout, a theme variable or a section type's data key, or changes its type, and `uniweb register` lists what it removes and the version that opens the next major, which takes it:
+
+```
+✗ @acme/marketing@1.5.0 was not registered: it removes or changes what 1.4.7, the newest 1.x release before it, has.
+    • section type Timeline
+  Every site on 1.x takes the newest 1.x release at its next publish, so a 1.x release keeps everything 1.x has.
+  Keep them, or release this as a new major: set "version" to "2.0.0" in the foundation's package.json, then run the command again. Sites move to 2.0.0 only when they name it.
+```
+
+A version registered under an older major after a newer one opened, such as `1.4.8` after `2.0.0`, reaches the sites that name `1.x`. `0` is a major like any other: a `0.x` release keeps everything `0.x` has.
 
 *(`runtimePolicy` governs the **runtime**, not the foundation, and it is recorded rather than consumed. Two different artifacts, two different versions.)*
 
@@ -1542,9 +1553,9 @@ Run from a site, or a workspace with one site. The **first push creates the site
 
 When the site uses a local foundation whose code changed since its last release, push brings it along the way `publish` does — it releases the code before the content goes up, because Uniweb App can only open a site against a released foundation. `--no-release` sends the content against the version already released.
 
-A registered version never changes, so changed code is released under a new one: when the foundation's `package.json` still names the registered version, push releases the change as the next version (`1.4.2` → `1.4.3`) and writes that version into `package.json`. In a git repository the push commits it, unless the file holds edits of yours; otherwise commit it yourself. Unchanged code is not released again. The version picked is always the next patch (a pre-release gets its next pre-release). A patch that changes only code reaches every site that names an earlier patch of its minor version at the site's next publish ([A new version reaches a site at a publish](#a-new-version-reaches-a-site-at-a-publish)), so for anything else, such as a new section type, a new look, or a change that is not backwards compatible, set a higher minor or major version in `package.json` yourself before you push.
+A registered version never changes, so changed code is released under a new one: when the foundation's `package.json` still names the registered version, push releases the change as the next version of its major (`1.4.2` → `1.4.3`) and writes that version into `package.json`. In a git repository the push commits it, unless the file holds edits of yours; otherwise commit it yourself. Unchanged code is not released again. The version picked is always the next patch (a pre-release gets its next pre-release). Every release of a major reaches every site on that major at its next publish ([A new version reaches a site at a publish](#a-new-version-reaches-a-site-at-a-publish)), so for a change a site's owner should choose, such as a redesign, or one that removes something, set the next major version in `package.json` yourself before you push.
 
-If the registry holds a version *newer* than yours — released from another copy of the project — push stops before sending anything, since your copy may not have that release's code. Pull the change first, or pass `--bump` to release yours above it.
+If the registry holds a version of your major *newer* than yours — released from another copy of the project — push stops before sending anything, since your copy may not have that release's code. Pull the change first, or pass `--bump` to release yours above it. A newer major doesn't stop it: a copy on `1.x` releases `1.x` versions while `2.x` moves on.
 
 ### The workspace you work in — and who owns a new site
 
