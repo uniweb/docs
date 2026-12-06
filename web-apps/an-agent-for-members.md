@@ -272,7 +272,8 @@ const draft_course = {
 A member can give the agent pictures, PDFs and texts, such as Markdown, CSV or JSON:
 `send(text, { files })` reads each by its bytes, whatever its name, and refuses any other file
 before anything is sent. A picture larger than 1024 pixels on its longest side goes as a smaller
-copy. The agent is told each file's name, so it can give a tool the file.
+copy, and one that size or smaller as it is, without its location and camera data. The agent is told
+each file's name, so it can give a tool the file.
 
 Each message sends the whole conversation again, files included, so a file costs again with every
 message after it. Send a file once, and keep what the agent made of it rather than the file. A
