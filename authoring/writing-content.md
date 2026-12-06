@@ -369,9 +369,9 @@ tiers:
 
 ### Code snippets
 
-Code blocks without a tag (just `` ```js `` or `` ```python ``) are code snippets — display content that shows formatted code on the page with syntax highlighting. They don't get parsed as data.
+Code blocks without a tag (just `` ```js `` or `` ```python ``) are code snippets. A section that shows code draws them with syntax highlighting, and a section built to run code, such as a site's own Loom functions, runs them. They don't get parsed as data.
 
-After the language, a snippet can take a title (a file's name, or words such as "Terminal") and the lines to highlight, counted from 1:
+After the language, a code block can take a title (a file's name, or words such as "Terminal") and the lines to highlight, counted from 1:
 
 ````markdown
 ```js {title="src/app.js" highlight="2,4-6"}

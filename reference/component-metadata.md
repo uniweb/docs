@@ -393,7 +393,7 @@ These names are a **fixed vocabulary** — each is something the semantic parser
 | `media` | `![…](…)` on its own line | An image, a video, or an embedded component — see [Media](#media) |
 | `icons` | `![](lu-star)` | Icons an author picks |
 | `documents` | `![…](file.pdf){role=pdf}` | Files, with an optional preview |
-| `snippets` | ` ```js ` | Code samples |
+| `snippets` | ` ```js ` | Code, as written, for a section that runs it |
 | `tables` | A markdown table | Tables |
 | `math` | `$$ … $$` | Displayed equations |
 | `quotes` | `> …` | Block quotes |

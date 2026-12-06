@@ -1276,7 +1276,7 @@ Fenced code in markdown serves three distinct purposes, decided by its info stri
 |---|---|
 | ` ```yaml:tag ` / ` ```json:tag ` | **Data** — parsed into a value at `content.data[tag]` |
 | ` ```md:tag ` | **A concept block** — prose under a name, at `content.data[tag]` |
-| ` ```js `, ` ```sh `, … | **A code sample**, in `content.snippets` |
+| ` ```js `, ` ```sh `, … | **Code**, as written in `content.snippets`, and a block to show in `content.sequence` |
 
 ### Tagged Data Blocks
 
@@ -1303,7 +1303,7 @@ const formConfig = content.data?.form
 
 ### Code Snippets
 
-Fenced code without a tag is a code snippet — display content with a language for syntax highlighting. Snippets are collected in `content.snippets`:
+Fenced code without a tag is a code snippet. Snippets are collected, as written, in `content.snippets`, for a section that runs the code it is given: a site's own [Loom](https://github.com/uniweb/loom#snippets) functions, for one.
 
 ````markdown
 ```jsx
@@ -1318,9 +1318,9 @@ content.snippets[0]
 // { language: 'jsx', code: 'function Hello() {\n  return <h1>Hello world</h1>\n}' }
 ```
 
-The `language` attribute is a display hint for syntax highlighting renderers, not a parsing format. Filter by language when needed: `content.snippets.filter(s => s.language === 'css')`.
+The `language` attribute says what the code is written in, not how to parse it. Filter by language when needed: `content.snippets.filter(s => s.language === 'css')`.
 
-A fence can also give the block a title and the lines to highlight (` ```js {title="src/app.js" highlight="2,4-6"} `, or ` ```js title="src/app.js" {2,4-6} ` as Docusaurus writes it; see [Code snippets](../authoring/writing-content.md#code-snippets)). They are on the block's element in `content.sequence`: `element.attrs.title`, `element.attrs.filename` and `element.attrs.highlight`, each a string, such as `'2,4-6'`. Kit's `Render` and `Prose` draw the title above the block and mark the lines.
+Code shown on the page is drawn from `content.sequence`, where each fence is a `codeBlock` element in its place among the section's content. Kit's `Render` and `Prose` draw it highlighted. A fence can also give the block a title and the lines to highlight (` ```js {title="src/app.js" highlight="2,4-6"} `, or ` ```js title="src/app.js" {2,4-6} ` as Docusaurus writes it; see [Code snippets](../authoring/writing-content.md#code-snippets)): `element.attrs.title`, `element.attrs.filename` and `element.attrs.highlight`, each a string, such as `'2,4-6'`. Kit draws the title above the block and marks the lines.
 
 ### Diagrams
 
@@ -1333,8 +1333,8 @@ For a diagram in a slot of its own, give the fence a tag. ` ```mermaid:flow ` is
 | | Tagged data blocks | Code snippets |
 |---|---|---|
 | **Syntax** | `` ```yaml:tagname `` | `` ```javascript `` |
-| **Purpose** | Structured data for the component | Display content |
-| **Language means** | Serialization format (how to parse) | Display hint (how to highlight) |
+| **Purpose** | Structured data for the component | Code for the component to run, such as Loom functions |
+| **Language means** | Serialization format (how to parse) | What the code is written in |
 | **Destination** | `content.data.tagName` (JS object) | `content.snippets` (array of `{ language, code }`) |
 | **Formats** | `yaml`, `json` | Any language identifier |
 
