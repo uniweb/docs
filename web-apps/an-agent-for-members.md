@@ -134,8 +134,13 @@ The owner decides who may talk to the agent; the member's access decides what it
   value, sent as JSON. Keep it short, since it goes again with every message after.
 - **Refuse by throwing.** The agent is told why, the error's message or the engine's refusal, and
   can try another way.
-- **Check the input as you would a form's.** The agent writes it, and nothing checks it before your
-  `run` does.
+- **Describe the input fully in `input_schema`.** The SDK checks what the agent writes against it
+  before your `run`: an input that doesn't fit is answered with its problems, and the agent sends it
+  again. Check what a schema can't say, such as whether a date comes after another, as you would a
+  form's.
+- **Name entries by their handles.** `run(input, { handles })`: `handles.of(uuid)` gives an entry's
+  short name for the conversation, the last 8 hex digits of its uuid, and `handles.uuid(text)` finds
+  the entry the agent named by one, so the agent never copies a whole uuid.
 - **Leave a change for the member to confirm.** A tool that would create or change entries can
   prepare the change and show it, and leave saving it to the member's click, as `draft_course` does
   above.
