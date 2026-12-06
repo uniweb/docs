@@ -371,6 +371,29 @@ tiers:
 
 Code blocks without a tag (just `` ```js `` or `` ```python ``) are code snippets — display content that shows formatted code on the page with syntax highlighting. They don't get parsed as data.
 
+After the language, a snippet can take a title (a file's name, or words such as "Terminal") and the lines to highlight, counted from 1:
+
+````markdown
+```js {title="src/app.js" highlight="2,4-6"}
+import { start } from './start.js'
+const app = start()
+
+app.use(router)
+app.use(store)
+app.use(i18n)
+app.mount('#app')
+```
+````
+
+The same block written as Docusaurus, Starlight and similar tools write it works too, so docs you bring from one of them keep their titles and highlighted lines:
+
+````markdown
+```js title="src/app.js" {2,4-6}
+```
+````
+
+A `filename="…"` is read the same way, for the file the code comes from. Anything else after the language, such as `showLineNumbers`, is left out, and the build says so. How a title and highlighted lines look is the foundation's choice. GitHub and code editors read only the first word, the language, so the block still shows as code there.
+
 ### Diagrams
 
 A code block in the `mermaid` language holds a diagram, in [Mermaid](https://mermaid.js.org/intro/)'s text syntax, the same text GitHub draws:

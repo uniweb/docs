@@ -1266,19 +1266,19 @@ Pass `components` to replace how one type of element is drawn, and kit keeps dra
 
 | Type | What the author wrote | What it receives |
 |---|---|---|
-| `codeBlock` | A fence with a language | `element.text`, `element.attrs.language` |
+| `codeBlock` | A fence with a language | `element.text`, `element.attrs.language`, and `title`, `filename` and `highlight` when the fence gives them |
 | `dataBlock` | A tagged fence, such as ` ```json:quiz ` | `element.tag`, `element.data` |
 | `concept_block` | A ` ```md:faq ` fence | `element.tag`, `children` |
 | `blockquote`, `table`, `image`, … | The rest of the vocabulary | `element`, and `children` for a container |
 
 ```jsx
-import { Prose, Code, Mermaid } from '@uniweb/kit'
+import { Prose, Mermaid, SequenceElement } from '@uniweb/kit'
 
-// A fence by its language: everything else stays kit's
-function CodeBlock({ element: { text, attrs } }) {
-  return attrs?.language === 'mermaid'
-    ? <Mermaid source={text} />
-    : <Code content={text} language={attrs?.language} />
+// A fence by its language: a diagram drawn as one, any other fence as kit draws it
+function CodeBlock({ element, block }) {
+  return element.attrs?.language === 'mermaid'
+    ? <Mermaid source={element.text} />
+    : <SequenceElement element={element} block={block} />
 }
 
 // A data block where the author put it, among the prose
@@ -1294,6 +1294,8 @@ export default function Lesson({ content, block }) {
 ```
 
 A foundation that wants the same everywhere wraps `Prose` once in a component of its own and uses that in its sections.
+
+`SequenceElement` with no `components` draws an element as kit does, so an override hands back what it doesn't change. For a code block, that is the code with the title its fence gives above it (its `title`, else its `filename`) and its highlighted lines marked. To draw code yourself, kit's `Code` marks the lines a fence's `highlight` names, `data-highlighted` on each, from the first paint: `<Code content={element.text} language={element.attrs.language} highlightLines={element.attrs.highlight} />`.
 
 #### Both need the prose stylesheet
 

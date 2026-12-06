@@ -1320,6 +1320,8 @@ content.snippets[0]
 
 The `language` attribute is a display hint for syntax highlighting renderers, not a parsing format. Filter by language when needed: `content.snippets.filter(s => s.language === 'css')`.
 
+A fence can also give the block a title and the lines to highlight (` ```js {title="src/app.js" highlight="2,4-6"} `, or ` ```js title="src/app.js" {2,4-6} ` as Docusaurus writes it; see [Code snippets](../authoring/writing-content.md#code-snippets)). They are on the block's element in `content.sequence`: `element.attrs.title`, `element.attrs.filename` and `element.attrs.highlight`, each a string, such as `'2,4-6'`. Kit's `Render` and `Prose` draw the title above the block and mark the lines.
+
 ### Diagrams
 
 A ` ```mermaid ` fence is a code snippet like any other, and the same text GitHub draws as a diagram. Whether a page draws it is the foundation's choice, with kit's [`Mermaid`](./kit-reference.md#mermaid); on a site that doesn't, it shows as code.
