@@ -374,7 +374,7 @@ Code blocks without a tag (just `` ```js `` or `` ```python ``) are code snippet
 After the language, a code block can take a title (a file's name, or words such as "Terminal") and the lines to highlight, counted from 1:
 
 ````markdown
-```js {title="src/app.js" highlight="2,4-6"}
+```js title="src/app.js" highlight="2,4-6"
 import { start } from './start.js'
 const app = start()
 
@@ -385,14 +385,14 @@ app.mount('#app')
 ```
 ````
 
-The same block written as Docusaurus, Starlight and similar tools write it works too, so docs you bring from one of them keep their titles and highlighted lines:
+Docs you bring from Docusaurus, Starlight or similar tools keep their titles and highlighted lines, since the lines written their way are read the same:
 
 ````markdown
 ```js title="src/app.js" {2,4-6}
 ```
 ````
 
-A `filename="…"` is read the same way, for the file the code comes from. Anything else after the language, such as `showLineNumbers`, is left out, and the build says so: how a block is drawn, line numbers included, is the foundation's choice, as is how a title and highlighted lines look. GitHub and code editors read only the first word, the language, so the block still shows as code there.
+A `filename="…"` is read the same way, for the file the code comes from, and a block with no language starts with its title (` ``` title="Terminal output" `). Anything else after the language, such as `showLineNumbers`, is left out, and the build says so: how a block is drawn, line numbers included, is the foundation's choice, as is how a title and highlighted lines look. GitHub and code editors read only the first word, the language, so the block still shows as code there.
 
 ### Diagrams
 

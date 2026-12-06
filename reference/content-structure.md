@@ -1320,7 +1320,7 @@ content.snippets[0]
 
 The `language` attribute says what the code is written in, not how to parse it. Filter by language when needed: `content.snippets.filter(s => s.language === 'css')`.
 
-Code shown on the page is drawn from `content.sequence`, where each fence is a `codeBlock` element in its place among the section's content. Kit's `Render` and `Prose` draw it highlighted. A fence can also give the block a title and the lines to highlight (` ```js {title="src/app.js" highlight="2,4-6"} `, or ` ```js title="src/app.js" {2,4-6} ` as Docusaurus writes it; see [Code snippets](../authoring/writing-content.md#code-snippets)): `element.attrs.title`, `element.attrs.filename` and `element.attrs.highlight`, each a string, such as `'2,4-6'`. Kit draws the title above the block and marks the lines.
+Code shown on the page is drawn from `content.sequence`, where each fence is a `codeBlock` element in its place among the section's content. Kit's `Render` and `Prose` draw it highlighted. A fence can also give the block a title and the lines to highlight (` ```js title="src/app.js" highlight="2,4-6" `, or with the lines as Docusaurus writes them, ` ```js title="src/app.js" {2,4-6} `; see [Code snippets](../authoring/writing-content.md#code-snippets)): `element.attrs.title`, `element.attrs.filename` and `element.attrs.highlight`, each a string, such as `'2,4-6'`. Kit draws the title above the block and marks the lines.
 
 ### Diagrams
 
