@@ -152,7 +152,10 @@ The owner decides who may talk to the agent; the member's access decides what it
   sent whole up to 100,000 characters, and cut there, the agent told how long it was, so a tool that
   reads a lot answers with a part of it, as `find` answers with a page.
 - **Refuse by throwing.** The agent is told why, the error's message or the engine's refusal, and
-  can try another way.
+  can try another way. To refuse for problems the agent can correct, throw an error that holds them
+  as `problems`, one line each naming where it is (`modules[2].title: is required`): the tool's turn
+  shows them as `problems`, as it does for an input that doesn't fit its `input_schema`, so your
+  page lists them without reading the answer's words.
 - **Describe the input fully in `input_schema`.** The SDK checks what the agent writes against it
   before your `run`: an input that doesn't fit is answered with its problems, and the agent sends it
   again. Check what a schema can't say, such as whether a date comes after another, as you would a
@@ -169,6 +172,9 @@ The owner decides who may talk to the agent; the member's access decides what it
   cancels it in your page, and answers whether they confirmed. A member who stops the agent, or
   writes instead, has confirmed nothing. A tool can also prepare a change and leave saving it to the member's own click,
   as `draft_course` does above.
+- **Name the conversation by what it made.** `run(input, { title })`: `title(text)` gives the saved
+  conversation that title, in place of the member's first words, which two conversations begun the
+  same way share. Call it when what the tool made is what the conversation is about.
 - **Let a long tool stop.** `run(input, { signal })` is given a signal that aborts when the member
   stops. Once they do, the conversation goes on without waiting for the tool's answer.
 
