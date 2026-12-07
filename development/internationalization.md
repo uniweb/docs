@@ -29,21 +29,15 @@ defaultLanguage: en
 languages: [en, es, fr]
 ```
 
-### 2. Build Your Site
-
-```bash
-uniweb build
-```
-
-### 3. Extract Translatable Strings
+### 2. Extract Translatable Strings
 
 ```bash
 uniweb i18n extract
 ```
 
-This reads your pages from their source files, and your records from what a build leaves in `public/data/`, and generates `locales/manifest.json` with all translatable strings keyed by content hash.
+This reads your pages and your records from their source files, with no build first, and generates `locales/manifest.json` with all translatable strings keyed by content hash, and your records' strings in `locales/records/manifest.json`.
 
-### 4. Initialize Language Files
+### 3. Initialize Language Files
 
 ```bash
 uniweb i18n init es fr
@@ -51,7 +45,7 @@ uniweb i18n init es fr
 
 Creates `locales/es.json` and `locales/fr.json` pre-populated with all manifest keys. Values default to source text so translators can see what to translate.
 
-### 5. Translate
+### 4. Translate
 
 Edit the generated language files, replacing source text with translations:
 
@@ -62,7 +56,7 @@ Edit the generated language files, replacing source text with translations:
 }
 ```
 
-### 6. Build with Translations
+### 5. Build with Translations
 
 ```bash
 uniweb build

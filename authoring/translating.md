@@ -41,23 +41,15 @@ code, so you only list codes. Any language gets its name this way; there is noth
 
 Here's the full process, step by step.
 
-### 1. Build your site
-
-```bash
-uniweb build
-```
-
-The translation tools read your pages from their source files, and your records from what a build leaves in `public/data/`. So you need a fresh build when your site has records.
-
-### 2. Extract translatable strings
+### 1. Extract translatable strings
 
 ```bash
 uniweb i18n extract
 ```
 
-This creates a `locales/manifest.json` file listing every piece of text on your site — titles, paragraphs, link labels, everything. Each string gets a short code (a hash) that identifies it.
+This creates a `locales/manifest.json` file listing every piece of text on your site — titles, paragraphs, link labels, everything. Each string gets a short code (a hash) that identifies it. It reads your pages and your records from their files, so there's no need to build first.
 
-### 3. Create translation files
+### 2. Create translation files
 
 ```bash
 uniweb i18n init es fr
@@ -78,7 +70,7 @@ If you prefer blank values (useful if you're sending files to a translation serv
 uniweb i18n init --empty
 ```
 
-### 4. Translate
+### 3. Translate
 
 Open each language file and replace the values with translations:
 
@@ -175,7 +167,7 @@ one of them its own (see
 An override names a page and a section, so two images in one section, such as a picture's light and
 dark versions, each need alt text of their own to show a file of their own.
 
-### 5. Build with translations
+### 4. Build with translations
 
 ```bash
 uniweb build
@@ -192,7 +184,7 @@ dist/
     └── index.html          ← French
 ```
 
-That's the whole cycle: **build → extract → init → translate → build**.
+That's the whole cycle: **extract → init → translate → build**.
 
 ---
 
@@ -203,7 +195,6 @@ When you change your content — add a page, edit a title, rewrite a paragraph �
 ### Check what changed
 
 ```bash
-uniweb build
 uniweb i18n sync
 ```
 
