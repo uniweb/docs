@@ -302,8 +302,11 @@ site's is refused `spent`, and its `extensions.limit` says whose month ran out, 
 ## Saved conversations
 
 A member can come back to a conversation another day. With `save: true`, `useAgent` keeps the
-conversation on the engine as it goes, the member's own: after each reply, what was said, and the
-files they gave the agent. `useConversations()` lists their conversations, latest first, each titled
+conversation on the engine as it goes, as the member's own: after each reply, what was said, and the
+files they gave the agent. The member reads it, and so do the people who administer their
+organization. Another member can't find it, and anyone else reads it only once it is shared with
+them. A file kept with it is read by whoever holds the file's address. `useConversations()` lists
+their conversations, latest first, each titled
 with their first words until they rename it, and `resume(id)` reopens one where it ended:
 
 ```jsx
