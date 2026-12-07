@@ -117,7 +117,8 @@ member's words, `stop()` stops the reply or the tool running, and `reset()` star
 that is `held` waits for the member to confirm what it holds: draw what it would do, and call
 `confirm(turn.id)` or `cancel(turn.id)` with the member's answer. Leave the member's input open
 while it waits: a message they send then is their answer, as a person says "no, make it…", the work
-cancelled and their words sent after the tool's answer. The README lists every turn and state.
+cancelled and their words sent after the tool's answer. The README lists every turn and state, and
+the SDK's [ready-made panel](#a-ready-made-panel) draws them all.
 
 **A reply that ends early is kept as far as it came.** Whether the member stopped it, the
 connection dropped, or it reached the length a reply may have, what the page shows is what the agent
@@ -330,6 +331,95 @@ the tools' `run`s, as it does for a new conversation. `saved` says how the open 
 kept, and `saveError` why its last save failed: a save is tried again with the next reply. Saving
 stops for a conversation that went on elsewhere, such as in another tab, and `saveStopped` says so:
 the conversation goes on unsaved, and the member can reopen it to see where it stands.
+
+---
+
+## A ready-made panel
+
+`@uniweb/sdk/agent-panel` draws the whole conversation from what `useAgent` and `useConversations`
+answer. It shows the member's saved conversations, and before the first message, a welcome and
+messages they can send with a click. It draws the agent's words as rich text, and each tool's line,
+with Confirm and Cancel for the work a tool holds. It says why a message failed, with Try again
+where asking again may help, and it gives the box, which takes files too. It takes your site's
+theme, light and dark, and every word it shows is yours.
+
+Those words are content, as are all the words a section type draws itself: an author can change
+them, and a site in several languages translates them with the page. Keep them in a data block the
+type declares, with your foundation's words as its defaults:
+
+```js
+// sections/CourseDrafting/words.js — the panel's words, in your foundation's language
+export default {
+  placeholder: 'Ask about your course…',
+  send: 'Send',
+  stop: 'Stop',
+  drafting: 'Drafting the course',
+  // … and the panel's other words: the SDK's README lists them all, in English
+}
+
+// sections/CourseDrafting/meta.js
+import WORDS from './words.js'
+export default {
+  data: { words: Object.fromEntries(Object.entries(WORDS).map(([key, text]) => [key, { type: 'string', default: text }])) },
+}
+```
+
+What the panel shows before the first message is the section's own Markdown: a paragraph that
+welcomes the member, and a list of messages they can send with a click.
+
+```markdown
+---
+type: CourseDrafting
+---
+
+I turn your notes into a course, then change it until it's right.
+
+- Draft a course from my notes
+- What can I give you to work from?
+```
+
+```jsx
+// sections/CourseDrafting/index.jsx
+import { P, stripTags } from '@uniweb/kit'
+import { useAgent, useConversations } from '@uniweb/sdk'
+import { AgentPanel } from '@uniweb/sdk/agent-panel'
+import WORDS from './words.js'
+
+export default function CourseDrafting({ content }) {
+  const words = { ...WORDS, ...content.data.words }
+  // `instructions` and `tools` as in A page with the agent, above
+  const agent = useAgent({ name: 'drafting', save: true, richText: true, instructions, tools })
+  const conversations = useConversations()
+  return (
+    <AgentPanel
+      agent={agent}
+      conversations={conversations}
+      words={{ ...words, tools: { draft_course: words.drafting } }}
+      welcome={<P text={content.paragraphs} />}
+      suggestions={(content.lists[0] ?? []).map((item) => stripTags(item.paragraphs[0]))}
+    />
+  )
+}
+```
+
+Only the words a section holds are translated, so a section written without the block shows your
+defaults in every language: `uniweb i18n words` names those sections, and `--write` writes the
+block into each. The panel is drawn with kit's theme tokens. Your foundation's stylesheet imports
+the panel's, which has Tailwind read the panel's files, and kit's `prose-tokens.css`, which draws
+the agent's words:
+
+```css
+@import "@uniweb/kit/theme-tokens.css";
+@import "@uniweb/kit/prose-tokens.css";
+@import "@uniweb/sdk/agent-panel.css";
+```
+
+**Make it your app's where it needs to be.** `renderTool(turn, line)` adds to a tool's line or draws
+it otherwise, by the tool's name: a link to what the tool made, or the problems your checks found
+in a draft. `renderHeld(turn)` shows what the work a tool holds would do, above Confirm and Cancel.
+The panel's parts are exported too, for a page that places them apart, such as the saved
+conversations in a sidebar, or that draws one of them itself: `AgentTurns`, the conversation;
+`AgentInput`, the box; and `AgentConversations`, the saved conversations.
 
 ---
 

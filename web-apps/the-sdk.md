@@ -178,7 +178,8 @@ count for a badge, and the rows — such as an entry shared with them — when t
 
 **Give members an agent for their work.** Where the owner turns it on, `useAgent()` keeps a
 member's conversation with the site's agent, and runs the tools your foundation declares in
-`src/tools/` in the page, as the member, so the agent can do nothing they couldn't
+`src/tools/` in the page, as the member, so the agent can do nothing they couldn't.
+`@uniweb/sdk/agent-panel` draws the conversation ready-made, in your site's theme and your words
 ([An Agent for Your Members](./an-agent-for-members.md)).
 
 **Build your own admin area; leave the rest to the Solution Owner Console.** The people who run
