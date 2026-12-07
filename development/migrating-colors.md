@@ -152,7 +152,7 @@ In **dark** context:
 
 | Token | Value | Visual |
 |---|---|---|
-| `--section` | `neutral-900` | Dark surface |
+| `--section` | `neutral-950` | Dark surface |
 | `--card` | `neutral-800` | Slightly lighter dark |
 | `--muted` | `neutral-700` | Medium dark |
 | `--body` | `neutral-50` | Near-white |
@@ -164,6 +164,8 @@ In **dark** context:
 | `--primary-foreground` | white | White |
 
 In **medium** context, values sit between light and dark — slightly shifted from light. `--section` is `neutral-100` instead of `neutral-50`, `--subtle` is `neutral-700` instead of `neutral-600`, etc.
+
+These are where each token starts. A text token that wouldn't read on its context's surfaces, as a sky blue's `primary-600` link wouldn't, is moved until it does ([Readable text](../reference/site-theming.md#readable-text)), so a component that uses the tokens reads on every surface it paints.
 
 ### Palette tokens (global, not context-aware)
 

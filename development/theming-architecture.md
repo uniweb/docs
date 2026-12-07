@@ -342,7 +342,7 @@ Resolve differently per context class. Components use these and adapt automatica
 |---|---|---|---|
 | `--heading` | `text-heading` | neutral-900 | white |
 | `--body` | `text-body` | neutral-950 | neutral-50 |
-| `--subtle` | `text-subtle` | neutral-600 | neutral-300 |
+| `--subtle` | `text-subtle` | neutral-600 | neutral-400 |
 | `--link` | `text-link` | primary-600 | primary-400 |
 | `--link-hover` | `hover:text-link-hover` | primary-700 | primary-300 |
 
@@ -376,6 +376,8 @@ Resolve differently per context class. Components use these and adapt automatica
 | `--info` / `--info-subtle` | `text-info` / `bg-info-subtle` | Information |
 
 Status colors have fixed hues (green, amber, red, blue). Shade adjusts per context for legibility.
+
+Each value above is where a token starts. A text token, a status color or a button's text that wouldn't read on its context's surfaces is moved until it does ([Readable text](../reference/site-theming.md#readable-text)).
 
 ### Palette tokens (global, not context-aware)
 

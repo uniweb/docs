@@ -66,7 +66,9 @@ If you're not sure what hex codes to use, tools like [Coolors](https://coolors.c
 
 When you set `primary: "#E35D25"`, the build generates 11 shades from that color. **Shade 500 is your exact input color.** Lighter shades (50–400) go above it, darker shades (600–950) go below, distributed proportionally to maintain a smooth scale.
 
-Buttons and links use shade **600** (not 500) for accessibility — shade 600 provides better contrast with white text. If you set a medium-bright color like orange, buttons will be noticeably darker than your brand color. See below for how to control this.
+Buttons and links start from shade **600** (not 500), which reads with white text for most colors. If you set a medium-bright color like orange, buttons will be noticeably darker than your brand color. See below for how to control this.
+
+The theme also checks that every text color can be read on what it sits on, and adjusts one that can't, by as little as it takes: a pale link gets a little darker, and white text on a yellow button becomes near-black.
 
 ### Matching your brand color on buttons
 
@@ -82,7 +84,7 @@ contexts:
     primary-hover: primary-600   # Darker shade on hover
 ```
 
-> **Accessibility note:** Bright brand colors (orange, yellow, light green) may not have enough contrast with white text at shade 500. Check that your buttons are readable — if they're not, use shade 600 (the default) or choose a darker base color.
+On a bright color (orange, yellow, light green), white text can't be read at shade 500, so the theme gives these buttons near-black text. To keep white text anyway, add `primary-foreground: white` under `light:`, and check that your buttons are still readable.
 
 ### Fixed lightness mode
 

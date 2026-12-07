@@ -139,7 +139,7 @@ colors:
 
 ### Using Your Brand Color on Buttons
 
-Buttons and links in light contexts use shade **600** (not 500) for accessibility — shade 600 provides better contrast with white foreground text. To use your exact brand color on buttons, override the primary token:
+Buttons and links in light contexts start from shade **600** (not 500), which reads with white text for most brand colors, and the theme adjusts any text color that wouldn't read on what it sits on ([Readable text](#readable-text)). To use your exact brand color on buttons, override the primary token:
 
 ```yaml
 colors:
@@ -151,7 +151,7 @@ contexts:
     primary-hover: primary-600   # Darker shade on hover
 ```
 
-> **Accessibility note:** Bright brand colors (orange, yellow, light green) at shade 500 may not meet WCAG contrast requirements (4.5:1) with white text. Test your buttons for readability.
+On a bright brand color (orange, yellow, light green) white text doesn't reach WCAG's 4.5:1, so the theme gives these buttons near-black text. To choose the text yourself, set `primary-foreground` too: a token you set is drawn as you set it.
 
 ### Using Colors
 
@@ -312,7 +312,7 @@ A context's name is lowercase letters, digits and dashes, starting with a letter
 
 ### Context Value Mappings
 
-The following table shows how each semantic token resolves in each context. These defaults derive from the neutral and primary palettes set in `theme.yml`:
+The following table shows where each semantic token starts in each context. These defaults derive from the neutral and primary palettes set in `theme.yml`, and a text token that wouldn't read on its context's surfaces is moved until it does ([Readable text](#readable-text)):
 
 | Token | `context-light` | `context-medium` | `context-dark` |
 |-------|-----------------|-------------------|----------------|
@@ -334,6 +334,21 @@ The following table shows how each semantic token resolves in each context. Thes
 | `--secondary-border` | neutral-300 | neutral-300 | neutral-600 |
 
 Sites can override any of these mappings under the `contexts:` key (see above).
+
+### Readable text
+
+A palette places your color at shade 500 and spreads the other shades around it, so how light shade 600 is depends on the color you chose: a sky blue's 600 is much lighter than a navy's. No shade fixed in advance reads on every surface for every color, so the theme measures instead. Each text token of each context — `body`, `heading`, `subtle`, `link`, `link-hover` and the status colors — is checked against the surfaces it sits on, `section`, `card` and `muted` (and a status color against its own tint too), and where it doesn't reach the contrast WCAG AA asks of text, 4.5:1, it is mixed toward black or white by the least that reads, keeping its hue:
+
+```css
+/* The dark context's captions, with the default colors: neutral-400 reads at 3.2:1 on `muted` */
+.context-dark {
+  --subtle: color-mix(in oklch, var(--neutral-400) 69%, white);
+}
+```
+
+The token still names its palette shade, so a section with a palette of its own (`theme: { colors }`) takes it along. A button's text is white or near-black, whichever reads on its fill and on its hover, and a fill moves only as far as its text needs. The accent is your exact color wherever it reads at 3:1 on the section, the contrast emphasis at display size needs.
+
+A token that already reads is left as it is, and a token you set under `contexts:` is drawn as you set it. The theme is made when the site is built, and as a page renders on a host, so a site gets the adjustment at its next build or publish.
 
 ### A Section's Theme
 
