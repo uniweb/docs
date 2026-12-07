@@ -1730,7 +1730,7 @@ uniweb login
 uniweb clone <site-uuid> [name|.]
 ```
 
-`clone` scaffolds a full site package whose foundation is loaded by URL (the site carries its own foundation ref), records the site's id in `sync.json`, installs dependencies, and then runs the project-local `uniweb pull` to fill in the content. Like `uniweb create`, it puts a new project under git — unless a repository already holds its folder — and the first commit holds the site as the backend has it, so your first `uniweb pull` merges from it. Sites are private — authenticate with `uniweb login` first.
+`clone` scaffolds a full site package whose foundation is loaded by URL (the site carries its own foundation ref), records the site's id in `sync.json`, installs dependencies, and then runs the project-local `uniweb pull` to fill in the content. Like `uniweb create`, it puts a new project under git — unless a repository already holds its folder — and the first commit holds the site as the backend has it, so your first `uniweb pull` merges from it. A repository with no commits yet, such as a new one cloned from GitHub, gets that first commit too, holding the project's files and nothing else. Sites are private — authenticate with `uniweb login` first.
 
 Preview the clone with [`uniweb dev`](#uniweb-dev), which asks the backend which version of the site's foundation a publish would give it, and where that version is served.
 
