@@ -117,6 +117,13 @@ that is `held` waits for the member to confirm what it holds: draw what it would
 `confirm(turn.id)` or `cancel(turn.id)` with the member's answer. The README lists every turn and
 state.
 
+**A reply that ends early is kept as far as it came.** Whether the member stopped it, the
+connection dropped, or it reached the length a reply may have, what the page shows is what the agent
+will be sent, and the member goes on from it, such as by asking the agent to carry on. Its note says
+why it ended: `stopped`, `interrupted` or `cut-off`. A message that brought nothing back, because
+the model's provider was busy or the engine couldn't be reached, is sent again by itself, twice at
+most, before `actionError` says why, and `retry()` sends it again when the member asks.
+
 **Draw the agent's words as rich text.** What the agent writes can come from what a member gave it,
 a PDF included, so never draw its Markdown as HTML. `richTextOf(turn.text)` from
 `@uniweb/sdk/tools` reads it as your site's rich text, and kit's `<Prose>` draws that as it draws
@@ -134,7 +141,9 @@ screen**: the engine checks every write against the member's own access, whateve
 The owner decides who may talk to the agent; the member's access decides what its tools may change.
 
 - **Answer the agent in words.** What `run` returns is what the agent is told: text, or any other
-  value, sent as JSON. Keep it short, since it goes again with every message after.
+  value, sent as JSON. Keep it short, since it goes again with every message after. An answer is
+  sent whole up to 100,000 characters, and cut there, the agent told how long it was, so a tool that
+  reads a lot answers with a part of it, as `find` answers with a page.
 - **Refuse by throwing.** The agent is told why, the error's message or the engine's refusal, and
   can try another way.
 - **Describe the input fully in `input_schema`.** The SDK checks what the agent writes against it
@@ -276,9 +285,12 @@ copy, and one that size or smaller as it is, without its location and camera dat
 each file's name, so it can give a tool the file.
 
 Each message sends the whole conversation again, files included, so a file costs again with every
-message after it. Send a file once, and keep what the agent made of it rather than the file. A
-conversation that grows larger than the engine takes is refused `too-large`, and the message is left
-out, so the member can send it with less, or start over.
+message after it. Send a file once, and keep what the agent made of it rather than the file. The
+model's provider keeps what each message sent for an hour, so a message within the hour is charged a
+small part of what came before it, and one after it the whole: a long conversation costs most when
+its member comes back to it later, so offer a new conversation for a new task. A conversation that
+grows larger than the engine takes is refused `too-large`, and the message is left out, so the
+member can send it with less, or start over.
 
 The owner limits each month's spending, for the site and for each member, in credits. `credits` from
 `useAgent` is the member's month, `{ period, used, allowance }`. A message past their month or the
