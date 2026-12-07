@@ -286,6 +286,31 @@ site's is refused `spent`, and its `extensions.limit` says whose month ran out, 
 
 ---
 
+## Saved conversations
+
+A member can come back to a conversation another day. With `save: true`, `useAgent` keeps the
+conversation on the engine as it goes, the member's own: after each reply, what was said, and the
+files they gave the agent. `useConversations()` lists their conversations, latest first, each titled
+with their first words until they rename it, and `resume(id)` reopens one where it ended:
+
+```jsx
+const agent = useAgent({ name: 'assistant', save: true, tools })
+const { conversations, rename, remove } = useConversations()
+
+conversations.map(({ id, title }) => <li key={id} onClick={() => agent.resume(id)}>{title}</li>)
+```
+
+A reopened conversation goes to the agent again exactly as it was first sent, its instructions and
+tools included, which keeps what the agent reasoned before: a foundation that has changed its
+instructions or its tools since then starts new conversations with them. The owner's changes work
+the same way, for every conversation: one keeps the owner's instructions as they were when it began,
+and a tool the owner stops offering is taken away from it before its next message. Your page gives
+the tools' `run`s, as it does for a new conversation. `saved` says how the open conversation is
+kept, and `saveError` why its last save failed: a save is tried again with the next reply, and
+saving stops for a conversation that went on elsewhere, such as in another tab.
+
+---
+
 ## See also
 
 - [Building a Solution](./building-a-solution.md) — the parts of a site that is also an app
