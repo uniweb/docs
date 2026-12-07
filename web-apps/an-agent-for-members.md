@@ -85,6 +85,7 @@ export default function CourseDrafting() {
   const agent = useAgent({
     name: 'drafting',
     instructions: 'You help an instructor turn their notes into a course. Draft it with draft_course, then ask what to change.',
+    richText: true,
     tools: {
       draft_course: {
         ...draftCourse,
@@ -123,12 +124,16 @@ connection dropped, or it reached the length a reply may have, what the page sho
 will be sent, and the member goes on from it, such as by asking the agent to carry on. Its note says
 why it ended: `stopped`, `interrupted` or `cut-off`. A message that brought nothing back, because
 the model's provider was busy or the engine couldn't be reached, is sent again by itself, twice at
-most, before `actionError` says why, and `retry()` sends it again when the member asks.
+most, before `actionError` says why. `canRetry` is then true, and `retry()` sends it again when the
+member asks: offer it only then, since a failure a moment doesn't change, such as the month's
+credits spent, comes back the same.
 
 **Draw the agent's words as rich text.** What the agent writes can come from what a member gave it,
-a PDF included, so never draw its Markdown as HTML. `richTextOf(turn.text)` from
-`@uniweb/sdk/tools` reads it as your site's rich text, and kit's `<Prose>` draws that as it draws
-every rich text, any HTML in it staying the text it is.
+a PDF included, so never draw its Markdown as HTML. Ask for `useAgent({ …, richText: true })`, and
+each of the agent's turns also holds its words as your site's rich text, `turn.richText`, which kit's
+`<Prose>` draws as it draws every rich text, any HTML in it staying the text it is. The reader that
+makes it loads as the first message is sent, so until it has, the first time, `richText` is `null`:
+show `turn.text` as it is.
 
 **A conversation lasts the visit.** It is kept under its `name`, so a member who leaves the page and
 comes back finds it, until they sign out. Two pages that use the same name share one conversation.
@@ -322,8 +327,9 @@ instructions or its tools since then starts new conversations with them. The own
 the same way, for every conversation: one keeps the owner's instructions as they were when it began,
 and a tool the owner stops offering is taken away from it before its next message. Your page gives
 the tools' `run`s, as it does for a new conversation. `saved` says how the open conversation is
-kept, and `saveError` why its last save failed: a save is tried again with the next reply, and
-saving stops for a conversation that went on elsewhere, such as in another tab.
+kept, and `saveError` why its last save failed: a save is tried again with the next reply. Saving
+stops for a conversation that went on elsewhere, such as in another tab, and `saveStopped` says so:
+the conversation goes on unsaved, and the member can reopen it to see where it stands.
 
 ---
 
