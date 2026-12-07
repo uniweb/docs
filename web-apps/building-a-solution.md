@@ -52,7 +52,7 @@ Each kind of entry is a Model, written as a data schema: a course, a lesson, a s
 Both are section types that read and write through `@uniweb/sdk`:
 
 - **The session:** `useSession`, sign-in and sign-up (`useSignIn`, `useSignUp`), through a provider the owner offers too (`useSignIn`'s `withProvider`), and the links the engine mails (`useMailedLink`).
-- **Entries:** `useEntities` lists them, `useEntity` reads one, and `useEntityWriter` writes it.
+- **Entries:** `useEntities` lists them, and finds those whose summary holds a member's words (`words`); `useEntity` reads one, and `useEntityWriter` writes it.
 - **Sharing:** `useAccess` grants a person `read`, `edit` or `admin` on an entry, such as an instructor enrolling a student, and `useUnits` says where a new entry lands.
 - **Units:** a unit's administrator staffs it, says who reads or edits a type's entries in it, and archives it when its use ends, a course at the end of its term (`useUnitStaff`, `useUnitEntryGrants`). The people they invite answer in `useInvitations`.
 - **Acting for the solution:** an administrator acts through their role only after confirming it is them (`useElevation`). Draw your admin area's controls from what each entry says the viewer may do, since the engine decides.
