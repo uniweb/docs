@@ -690,6 +690,8 @@ Resolution order, on every page load:
 
 `respectSystemPreference` defaults to **true**. That makes `default: light` a fallback rather than a guarantee: a dark-OS visitor gets dark on first visit. `default: dark` is dark on any OS. Set `respectSystemPreference: false` to pin a light default.
 
+A page prints in its light scheme, whichever one the visitor reads it in: browsers print without backgrounds unless asked to, so the dark scheme's light text would be faint on white paper. The runtime switches the page to light while it prints and back afterwards, and stores nothing. Anything you key to `.scheme-dark`, such as a picture's dark version, prints as it shows in light.
+
 ### Rendering a toggle
 
 The runtime resolves the scheme and writes `scheme-dark` / `scheme-light` onto `<html>` **before the page paints**. There is no flash of the wrong scheme, and no work for you to do:
