@@ -114,8 +114,9 @@ agent's words as they stream, each tool it asks for with its `status`, and a not
 other than by answering, such as at the length a reply may have. `send(text, { files })` sends the
 member's words, `stop()` stops the reply or the tool running, and `reset()` starts over. A tool turn
 that is `held` waits for the member to confirm what it holds: draw what it would do, and call
-`confirm(turn.id)` or `cancel(turn.id)` with the member's answer. The README lists every turn and
-state.
+`confirm(turn.id)` or `cancel(turn.id)` with the member's answer. Leave the member's input open
+while it waits: a message they send then is their answer, as a person says "no, make it…", the work
+cancelled and their words sent after the tool's answer. The README lists every turn and state.
 
 **A reply that ends early is kept as far as it came.** Whether the member stopped it, the
 connection dropped, or it reached the length a reply may have, what the page shows is what the agent
@@ -159,8 +160,8 @@ The owner decides who may talk to the agent; the member's access decides what it
   its own name, or where an earlier one has it, takes a number (`photo (2).jpg`).
 - **Leave a change for the member to confirm.** `run(input, { confirm })`: `await confirm(held)`
   holds the tool's work, its turn showing `held`, what you gave, until the member confirms or
-  cancels it in your page, and answers whether they confirmed. A member who stops the agent has
-  confirmed nothing. A tool can also prepare a change and leave saving it to the member's own click,
+  cancels it in your page, and answers whether they confirmed. A member who stops the agent, or
+  writes instead, has confirmed nothing. A tool can also prepare a change and leave saving it to the member's own click,
   as `draft_course` does above.
 - **Let a long tool stop.** `run(input, { signal })` is given a signal that aborts when the member
   stops. Once they do, the conversation goes on without waiting for the tool's answer.
