@@ -134,6 +134,17 @@ Authors choose a section type from a foundation's own `sections/`, so a type sta
 
 - **The same component, offered differently:** another title, other params or presets in each `meta.js`. The library holds the component (`index.jsx`, and the files it imports); each foundation keeps its own `meta.js` and passes on only `index.jsx`.
 
+- **The same type, drawing more in one foundation,** such as a diagram written in a text, which only one foundation's authors write: the library's component takes what a foundation draws its own way as a prop, kit's `components` for a text, and draws as before without it. That foundation keeps a front desk of its own that renders the library's component with the prop, and carries over what the runtime reads on it, the `className` of its wrapper and the tag it is drawn in (`as`). Its `meta.js` passes the library's on. The other foundations keep their two lines, and carry none of what it adds.
+
+  ```jsx
+  // foundations/technical/sections/Article/index.jsx
+  import Article from 'ui/sections/Article/index.jsx'
+  import Diagram from '../../components/Diagram.jsx'
+
+  const parts = { codeBlock: Diagram }
+  export default Object.assign((props) => <Article {...props} parts={parts} />, Article)
+  ```
+
 - **Different components:** the type stays each foundation's, even when its `meta.js` is the same file. Sharing the `meta.js` alone would tie two editor interfaces to code that doesn't share them: a param one foundation's component adds would show in the other's editor, unread.
 
 ---
