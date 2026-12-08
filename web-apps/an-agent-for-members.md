@@ -287,6 +287,33 @@ const draft_course = {
 }
 ```
 
+
+### Pictures the agent draws
+
+`pictureTool` from `@uniweb/sdk/tools` is a whole tool, `run` included: the agent describes a
+picture, the site's backend draws it on the owner's key for pictures, and the tool uploads it as the
+member and answers the agent its address, which the agent can put in an image field or in Markdown.
+Offer it with a file of its own, whose name is the tool's:
+
+```js
+// src/tools/draw_picture.js
+export { pictureTool as default } from '@uniweb/sdk/tools'
+```
+
+and give it to the conversation as it is:
+
+```js
+import drawPicture from '../../tools/draw_picture.js'
+useAgent('drafting', { tools: { draft_course, draw_picture: drawPicture } })
+```
+
+It carries `uses: 'pictures'`, so registering the foundation tells the site's backend that its agent
+draws, and the owner is asked for a key for pictures beside the model's. The foundation names what
+its agent does, never a key or a vendor. A conversation sends the tool only to a member whose agent
+may draw, where the owner holds that key and offers the tool. A drawing counts against the member's
+month, as a message does. For words of your own, spread it: `export default { ...pictureTool,
+label: 'Draw a picture' }`.
+
 ---
 
 ## Files, and what a conversation costs
