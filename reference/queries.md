@@ -262,7 +262,14 @@ posts:
 
 **A variable with no value drops its clause.** On a page with no URL parameter, and on a URL with
 no directory, `scope: :dir` reads the whole folder — so one query serves a query page and its
-parametric page alike. Only `:path`, `:dir` and `:slug` are variables. See
+parametric page alike. Inside `where`, what drops is the condition holding the variable, and then
+whatever that leaves empty: an operator, an `and` or `or` with no condition left, a `not`. So an
+`or` keeps its other conditions, and `{ not: { author: :slug } }` with no value is no condition at
+all, never one that matches nothing. In a list, the variable drops alone: `{ section: { in: [:slug,
+news] } }` with no value asks for `news`, and a list left empty drops its condition. An empty value,
+such as `:dir` under a one-segment folder, counts as no value.
+
+Only `:path`, `:dir` and `:slug` are variables, and only as a whole value: `news-:slug` is text. See
 [Parametric Pages → Multi-segment routes](./dynamic-routes.md#multi-segment-routes--path).
 
 ---

@@ -624,7 +624,8 @@ its clause too: on `/blog/my-post` there is no directory, and `scope: :dir` read
 whole folder. That is what lets one query serve both pages. Only `:path`, `:dir` and
 `:slug` are variables — anything else, a misspelling included, is an ordinary value
 that matches only a record holding it literally. A variable fills a value, never a
-key, an operator or `schema:`.
+key, an operator or `schema:`. What drops inside `and`, `or`, `not` or a list is in
+[Queries → Route variables](./queries.md#route-variables).
 
 This works the same on a static site and on a host that answers queries: the build
 compiles the query's file without the clauses the route binds, and each page
