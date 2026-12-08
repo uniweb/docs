@@ -365,6 +365,41 @@ kept, and `saveError` why its last save failed: a save is tried again with the n
 stops for a conversation that went on elsewhere, such as in another tab, and `saveStopped` says so:
 the conversation goes on unsaved, and the member can reopen it to see where it stands.
 
+## Several agents
+
+A solution may offer more than one agent, such as one that helps instructors build courses and one
+that helps students study. The owner turns each on, admits its members, chooses its tools, gives it
+instructions and sets its monthly limit separately. The model key and the site's monthly limit are
+shared by all of them. Declare each agent in a file of its own in `src/agents/`, named for the
+agent, with the tools it may use:
+
+```js
+// src/agents/tutor.js
+export default {
+  label: 'Study helper',
+  description: 'Helps a student understand a lesson.',
+  tools: ['explain_lesson'],
+}
+```
+
+- Names and files follow the rules of `src/tools/`. `label` and `description` are optional and are
+  what the owner sees.
+- `tools` names tools from `src/tools/`, and a tool may belong to several agents. The build refuses
+  an agent that names a tool the foundation doesn't declare, and warns about a tool no agent lists.
+
+A page names the agent it talks to, and each agent keeps its own saved conversations:
+
+```jsx
+const agent = useAgent({ agent: 'tutor', save: true, tools })
+const { conversations } = useConversations({ agent: 'tutor' })
+```
+
+A foundation with no `src/agents/` has one agent, `default`, offering every tool, and a page that
+names no agent talks to it. Once a foundation declares agents, it has those alone: a page that names
+no agent talks to the one named `default`, if there is one, and an agent the foundation doesn't
+declare reads as `absent`. A tool's `run` is told the agent it works for, `run(input, { agent })`,
+`null` for `default`.
+
 ---
 
 ## A ready-made panel
