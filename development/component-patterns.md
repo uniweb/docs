@@ -787,22 +787,24 @@ export default {
 
 **Why `sticky top-0` on your header's own markup does nothing.** `position: sticky` moves an element only within its parent's box, and your component's outermost element sits in boxes as tall as itself — the section's wrapper, and the area's. It has no room to move, so it scrolls away with the page. `uniweb dev` warns in the console when a page has a sticky element that cannot move, once the page's data is in, and says which box holds it. `Component.className` doesn't help: it styles the section's wrapper, which is as tall as the header too. An element *inside* your component is different: a form beside a long list sticks within the row the two share, a box you draw, taller than the form.
 
-**A header that floats over the page** — transparent over a hero, say — is not in the flow at all. Use `fixed` inside the component, which positions against the viewport whatever wraps it, and hold the header's place only where the design needs it:
+**A header that lies over the page's opening section** — see-through over a hero's picture, say — is a setting of that section, not something the header does to itself. The section's type declares `underHeader: true`, and on a page that opens with it the runtime lays the header over it, keeps the header's own height, and pads the section's content by `--uw-header-height`. The header reads `block.getNextBlockInfo()?.underHeader` to paint itself see-through there, and declares `background: 'self'` so the theme leaves its bar unpainted:
+
+```js
+// sections/Hero/meta.js
+export default { underHeader: true }
+
+// sections/Header/meta.js
+export default { sticky: true, height: '4rem', background: 'self' }
+```
 
 ```jsx
-function Header({ content, params }) {
-  return (
-    <>
-      <div className="fixed inset-x-0 top-0 z-50 bg-section/80 backdrop-blur">
-        <nav className="max-w-6xl mx-auto px-4 h-16">...</nav>
-      </div>
-      {!params.floating && <div aria-hidden="true" className="h-16" />}
-    </>
-  )
+function Header({ block }) {
+  const over = block.getNextBlockInfo()?.underHeader
+  return <nav className={over ? 'bg-transparent' : 'bg-section'}>...</nav>
 }
 ```
 
-The spacer has to match the header's height exactly, border included, and follow it when the header wraps on a narrow screen — which is why a header that is meant to sit in the flow should be sticky instead.
+Keep the bar in the flow: one the header makes `fixed` or `absolute` itself leaves the runtime nothing to measure, so `--uw-sticky-top` and links to a section no longer clear it ([Component Metadata § Under the header](../reference/component-metadata.md#under-the-header)).
 
 **Custom layouts** decide where their areas go. An area placed directly in the layout's page column sticks with nothing more; a layout that wraps an area in an element of its own makes that element sticky when `page.isSticky('header')`. See [Custom Layouts](custom-layouts.md#a-sticky-area).
 
