@@ -1677,7 +1677,7 @@ import { LuHouse } from '@uniweb/icons/lu'
 | `name` | string | — | Icon name within the library |
 | `url` | string | — | URL to fetch SVG from |
 | `svg` | string | — | SVG content, such as an icon imported from `@uniweb/icons` |
-| `size` | string | `'24'` | Icon size in pixels |
+| `size` | string \| number | — | Icon size: pixels, or any CSS length, over any class. Without it the icon is 24 pixels, and a class (`w-8 h-8`) or a stylesheet sizes it |
 | `color` | string | — | Icon color (defaults to `currentColor`) |
 | `preserveColors` | boolean | `false` | Keep original SVG colors instead of using `currentColor` |
 | `className` | string | — | Additional CSS classes |
