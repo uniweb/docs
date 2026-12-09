@@ -1212,6 +1212,7 @@ uniweb i18n <command> [options]
 | `--missing` | List every untranslated string (status) |
 | `--write` | Write a type's words into each section that holds none of them (words) |
 | `--all` | Also list a section whose block leaves some of its type's words out (words) |
+| `--records-only` | Your records' strings, in `locales/records/`, instead of the pages' (extract, generate, status, audit) |
 
 ### Workflow
 

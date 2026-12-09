@@ -399,6 +399,7 @@ Creates starter language files pre-populated with all manifest keys. By default,
 **Options:**
 - `--empty` — Use empty strings instead of source text as placeholder values
 - `--force` — Overwrite existing files entirely
+- `--records-only` — Start your records' language files instead, beside their manifest in `locales/records/`
 
 If no locale codes are specified, initializes all languages configured in `site.yml`.
 

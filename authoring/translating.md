@@ -369,7 +369,12 @@ If your site has records (blog posts, team members, product listings), their tex
 uniweb i18n extract
 ```
 
-Record strings get their own manifest at `locales/records/manifest.json` and follow the same translate-and-build workflow.
+Record strings get their own manifest at `locales/records/manifest.json` and follow the same translate-and-build workflow, with `--records-only` on each command: start a file for each language beside that manifest, translate it, and check what is left.
+
+```bash
+uniweb i18n init es fr --records-only     # locales/records/es.json and fr.json
+uniweb i18n status --records-only
+```
 
 To extract only record strings (skipping pages):
 
@@ -415,6 +420,7 @@ German and Finnish text is often much longer than English. French and Spanish ar
 |---------------------|---------|
 | Extract strings from your site | `uniweb i18n extract` |
 | Create or update language files | `uniweb i18n init es fr` |
+| The same, for your records' strings | `uniweb i18n init es fr --records-only` |
 | Check translation progress | `uniweb i18n status` |
 | See untranslated strings | `uniweb i18n status --missing` |
 | Update manifest after content changes | `uniweb i18n sync` |
