@@ -21,7 +21,7 @@ You don't write the server. Accounts, sign-in, roles, each member's entries and 
 | **Your admin area** | the people who run the solution: its instructors, its sales team, its staff | your section types too, branded, in the solution's own words |
 | **The Solution Owner Console** | the site's owner | the engine's own administration, the same for every solution |
 
-**Your admin area is the solution's; the Solution Owner Console is every solution's.** Build an admin area that speaks your solution's language and does its work: a course's roster and grading, a dealership's inventory and requests. Leave to the console what every solution has, done the same way for all of them: the site's payment account, the teams and who is in them, roles, an integration's address and keys, the store's offerings and coupons. A member the console admits reaches it from your site through its Admin link (`adminHref` from `useSession()`).
+**Your admin area is the solution's; the Solution Owner Console is every solution's.** Build an admin area that speaks your solution's language and does its work: a course's roster and grading, a dealership's inventory and requests. Leave to the console what every solution has, done the same way for all of them: the site's payment account, the teams and who is in them, roles, an integration's address and keys, the store's offerings and coupons, with the types your solution sells listed first (`store.sells` in [`blueprint.yml`](../reference/blueprint.md#what-the-solution-sells)). A member the console admits reaches it from your site through its Admin link (`adminHref` from `useSession()`).
 
 ---
 

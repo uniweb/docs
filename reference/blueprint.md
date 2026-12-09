@@ -1,5 +1,5 @@
 ---
-description: "blueprint.yml says how a site's Application Engine starts: who may sign up, its teams, who reads and writes each type, its integrations and its members' agents."
+description: "blueprint.yml says how a site's Application Engine starts: who may sign up, its teams, who reads and writes each type, what it sells, its integrations and its members' agents."
 ---
 
 # Blueprint
@@ -57,6 +57,7 @@ The blueprint says who may *add* entries of a type, and who reads or edits *ever
 | `teams` | `<id>: { label, joins? }` | the teams the backend begins with, each one empty. The id is how `access` names the team: lowercase letters, digits and dashes, never `members`. `label` is the team's name, the id when absent, and no two teams share one. `joins` is who the engine keeps in the team ([below](#a-team-the-engine-keeps-by-condition)) |
 | `access` | `<type>: { add?, all? }` | `add`: `open` lets every signed-in account add entries of the type; a list of teams lets those teams add them; `[]` lets nobody but the account that runs the site. `all`: `<team or members>: read` or `edit`, over every entry of the type, not only one's own. A type not listed, or an `add` not given, stays closed |
 | `publicQueries` | `<type>: { whole, where?, sort?, limit? }` | visitors who aren't signed in may read the type's entries. `whole` is required: `true` for whole entries, `false` for their briefs. `where`, `sort` and `limit` narrow them, in the language of [queries](./queries.md) |
+| `store` | `{ sells: [<type>, …] }` | the types the solution sells. Where the owner picks what to put in the store, these types are listed first, and every other type stays a choice. Nothing refuses a sale of a type it doesn't name. See [What the solution sells](#what-the-solution-sells) |
 | `integrations` | `<id>: { mapping, channel, trigger, label?, filter?, settings?, enabled?, reply?, reply_about?, requires_role?, vendor? }` | what the backend starts connected to; see [Integrations](#integrations) |
 | `agent` | `{ enabled?, limits?: { site_month }, agents?: { <name>: { enabled?, who?, tools?, instructions?, model?, limits?: { member_month, member_month_by_team, agent_month } } } }` | how the [members' agents](../web-apps/an-agent-for-members.md#several-agents) begin: the site's switch and monthly limit, then each agent's settings by its name. `who.teams` names teams the file founds, and so do the keys of `member_month_by_team`, each team's monthly credits per member: a member's month is the highest amount among their teams that have one, and `member_month` otherwise. An amount never admits anyone. An agent left without `enabled` starts off, and one the site's foundations don't declare is left out and named |
 
@@ -100,6 +101,23 @@ access:
   the owner's own words, such as "Members only").
 
 `joins` takes `holds` alone for now. A uuid in it, or any other key, is refused.
+
+## What the solution sells
+
+A solution's types are not all products. A course or a membership is, and a learner's grade or
+submission never is. Only the solution's author knows which is which, so `store.sells` says it:
+
+```yaml
+store:
+  sells: ['@/course', '@/program', '@/tutor-plan']
+```
+
+When the owner adds an offering in the Solution Owner Console, the types listed here come first,
+and every other type a store can sell is still there. It is a hint for that choice, never a rule:
+a type the list doesn't name can still be sold, and nothing already sold changes. It names types
+only, since no record exists when an engine starts. Which records are offered, at what price and
+to whom, is the owner's, in the console. Like the rest of the file, it applies once, when the
+engine starts, and the owner changes it in the console after that.
 
 ## Integrations
 
