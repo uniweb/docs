@@ -910,7 +910,7 @@ For each section with a file-based data input, it resolves the schema bound to t
 - Missing **required** fields
 - **Type** mismatches against the field's declared type
 - Values outside an **enum**
-- **Format** violations (`url`, `email`, and a `date` that is not a real `YYYY-MM-DD` day or a `datetime` that is not a day and a time)
+- **Format** violations (`url`, `email`, and a `date` that is not a real `YYYY-MM-DD` day or a `datetime` that is not a time to the second with its offset from UTC, such as `2027-02-28T17:00:00-05:00`)
 - Nested object and array fields, recursively
 - What a push cannot carry: a field the record's schema does not declare, at any depth, and a markdown body with no field in the schema to hold it. The next pull would write the file without it, so a push refuses the record. For a type your foundation defines, declare the field or remove it. A standard type (`@std/…`) can't be given a field, so the finding names the fields it has: use one of them, remove the field, or give the records a type of your own. `uniweb build` and `uniweb dev` note such a record too, and leave what the schema has no place for out of what the site delivers. A hosted site never holds it, so a component receives the same record on any host.
 

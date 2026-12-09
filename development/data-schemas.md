@@ -290,7 +290,7 @@ The friendly type you write folds to a small set of **canonical kinds** the fram
 | `number` | `decimal` | A number |
 | `integer` | `int` | A whole number |
 | `boolean` | `bool` | `true` / `false` |
-| `date`, `datetime` | `date`, `datetime` | An ISO-8601 date — a day, or a month or a year with [`format`](#a-fields-rules) — / a timestamp |
+| `date`, `datetime` | `date`, `datetime` | An ISO-8601 date — a day, or a month or a year with [`format`](#a-fields-rules) — / an instant, as RFC 3339 writes one: `2027-02-28T17:00:00-05:00` |
 | `image` | `file` | A path or URL to a file |
 | `url`, `email` | `string` (+ `format`) | A validated string |
 | `markdown` | `text` (+ `format`) | A rich-content body (a source string) |
@@ -552,7 +552,7 @@ modules:
 
 The records a query compiles are checked against their schema too, each section where the schema puts it. A component receives each one as its brief, or whole ([Entity Content → What a component receives](../reference/entity-content.md#what-a-component-receives)).
 
-Values are checked by their type and their field's rules as well — a `date` must be a real `YYYY-MM-DD` day, or a month `YYYY-MM` or a year `YYYY` when its `format` says so, written as text; a `datetime` a day and a time; a `url` a web address; and a value over its `max_length`, outside its `min`/`max`, not matching its `pattern`, a currency that is not a three-letter code, or a file of a type or size its `mime_types`/`max_size` exclude, is reported ([A field's rules](#a-fields-rules)).
+Values are checked by their type and their field's rules as well — a `date` must be a real `YYYY-MM-DD` day, or a month `YYYY-MM` or a year `YYYY` when its `format` says so, written as text; a `datetime` an instant, its time to the second and its offset from UTC included (`2027-02-28T17:00:00-05:00`, or `2027-02-28T22:00:00Z` in UTC), the same rule wherever the site is hosted; a `url` a web address; and a value over its `max_length`, outside its `min`/`max`, not matching its `pattern`, a currency that is not a three-letter code, or a file of a type or size its `mime_types`/`max_size` exclude, is reported ([A field's rules](#a-fields-rules)).
 
 One thing is reported as **deferred** rather than checked, for an honest reason — the data isn't there to look at: an **external query** (`url:`), which isn't fetched at build time. A schema whose root is a list is checked as the list: the records a query delivers, or the list a record file holds under its section's key.
 

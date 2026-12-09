@@ -128,7 +128,7 @@ no wrappers, no encoding:
 |---|---|
 | `string`, `text`, `int`, `decimal`, `bool` | The raw value |
 | `text` with `format: markdown` | The raw source string (a rich-content body) |
-| `date`, `datetime` | ISO-8601 string (e.g. `2026-05-01`, `2026-05-01T12:00:00Z`) |
+| `date`, `datetime` | ISO-8601 string: a day (`2026-05-01`), or an instant as RFC 3339 writes one, its seconds and offset included (`2026-05-01T12:00:00Z`, `2026-05-01T08:00:00-04:00`) |
 | `file` | A path or URL to the file |
 | `array` (of scalars) | The native array (`[a, b, c]`) |
 | `ref` | The name of the record it points at ([Names](#names)); a list of names for a `many` reference |
