@@ -21,7 +21,7 @@ the page as the member. The model's work runs on the site's
 
 | | decides |
 |---|---|
-| **The site's owner**, in the Solution Owner Console | whether there is an agent, on their own key; which members may use it, by team or by role; which of your tools it offers; instructions of their own; the model; how much it may spend each month, for the site and for each member, and more for a team, such as the members who bought a higher plan |
+| **The site's owner**, in the Solution Owner Console | whether there is an agent, on their own key; which members may use it, by team or by role; which of your tools it offers; instructions of their own; the model; how much it may spend each month, for the site and for each member, and a member's amount by team, such as more for those who bought a higher plan |
 | **Your foundation** | the tools it can offer and what each does, the instructions for your app's work, and the pages where members meet the agent |
 | **The member** | what they ask, and the files they give it |
 
@@ -351,8 +351,8 @@ grows larger than the engine takes is refused `too-large`, and the message is le
 member can send it with less, or start over.
 
 The owner limits each month's spending, for the site and for each member, in credits, and may give
-a team's members more each, such as those on a higher plan. A member's month is the highest amount
-among their teams, or the member's limit where none of their teams has one. `credits` from
+a team's members an amount of their own, more for a higher plan or less for a free one. A member's
+month is the highest amount among their teams that have one, and the member's limit otherwise. `credits` from
 `useAgent` is the member's month, `{ period, used, allowance }`. A message past their month or the
 site's is refused `spent`, and its `extensions.limit` says whose month ran out, `member` or `site`.
 With the member's month spent, `agent.offerings` names what would give them more.
