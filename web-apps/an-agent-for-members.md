@@ -21,7 +21,7 @@ the page as the member. The model's work runs on the site's
 
 | | decides |
 |---|---|
-| **The site's owner**, in the Solution Owner Console | whether there is an agent, on their own key; which members may use it, by team or by role; which of your tools it offers; instructions of their own; the model; how much it may spend each month, for the site and for each member |
+| **The site's owner**, in the Solution Owner Console | whether there is an agent, on their own key; which members may use it, by team or by role; which of your tools it offers; instructions of their own; the model; how much it may spend each month, for the site and for each member, and more for a team, such as the members who bought a higher plan |
 | **Your foundation** | the tools it can offer and what each does, the instructions for your app's work, and the pages where members meet the agent |
 | **The member** | what they ask, and the files they give it |
 
@@ -108,7 +108,25 @@ export default function CourseDrafting() {
 
 **Show the agent only where it is `ready`.** `status` is `ready` for a member the owner admitted,
 `forbidden` for one they didn't, `none` while the owner has it off, and `absent` with no one signed
-in or no engine. As with every feature of the engine, when the answer is no, draw nothing.
+in or no engine. As with every feature of the engine, when the answer is no, draw nothing, unless
+there is something the member can buy.
+
+**Offer what lets them in, or what gives them more.** Where the owner sells use of the agent, its
+teams filled by what members buy (a [team the engine keeps by condition](../reference/blueprint.md#a-team-the-engine-keeps-by-condition)),
+`agent.offerings` names the store's offerings the member could buy: for `forbidden`, those that would
+let them in, and for `ready`, those that would raise their month. It lists only what they may buy
+and don't hold yet, by the ids `useStore()` lists, and is absent when there is nothing. So the page
+shows the store's own offering and its Buy, and names nothing of the owner's store:
+
+```jsx
+const agent = useAgent({ agent: 'tutor', tools })
+const { offerings, stateOf, buy } = useStore()
+const unlock = offerings.filter((o) => agent.agent?.offerings?.includes(o.id))
+
+if (agent.status === 'forbidden') return unlock.map((o) => <BuyButton key={o.id} offering={o} state={stateOf(o)} onClick={() => buy(o)} />)
+```
+
+After a purchase, read the agent again with `refresh()`.
 
 **Draw the conversation from `turns`.** Each turn has a `kind`: the member's words and files, the
 agent's words as they stream, each tool it asks for with its `status`, and a note where it stopped
@@ -332,9 +350,12 @@ its member comes back to it later, so offer a new conversation for a new task. A
 grows larger than the engine takes is refused `too-large`, and the message is left out, so the
 member can send it with less, or start over.
 
-The owner limits each month's spending, for the site and for each member, in credits. `credits` from
+The owner limits each month's spending, for the site and for each member, in credits, and may give
+a team's members more each, such as those on a higher plan. A member's month is the highest amount
+among their teams, or the member's limit where none of their teams has one. `credits` from
 `useAgent` is the member's month, `{ period, used, allowance }`. A message past their month or the
 site's is refused `spent`, and its `extensions.limit` says whose month ran out, `member` or `site`.
+With the member's month spent, `agent.offerings` names what would give them more.
 
 ---
 
