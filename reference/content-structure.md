@@ -1033,8 +1033,9 @@ honour it, and any other component ignores it. The element carries it as `attrs.
 block's box, and `@uniweb/kit/prose-tokens.css` lays the four out inside a `.prose` container:
 `left` and `right` at half the column, the whole column on a narrow screen; `wide` past the column
 on both sides; `full` across the nearest size container (`container-type: inline-size`), else the
-viewport. A foundation restyles `[data-placement]`, or sets `--prose-side-width`,
-`--prose-wide-bleed` and `--prose-full-width`.
+viewport. An image placed nowhere that is narrower than the column sits in its middle, with its
+caption under it at the picture's width. A foundation restyles `[data-placement]`, or sets
+`--prose-side-width`, `--prose-wide-bleed` and `--prose-full-width`.
 
 **A section type declares the placements it honours** —
 [`sequence: { placement }`](./component-metadata.md#sequence--content-rendered-as-written) in its

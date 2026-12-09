@@ -1337,6 +1337,14 @@ it rather than the viewport, or set `--prose-full-width`. A component built on t
 `sequence: { placement: true }` in its `meta.js`, so a visual editor offers its authors all four
 ([Sequence](./component-metadata.md#sequence--content-rendered-as-written)).
 
+A block placed nowhere sits in the column, and a picture narrower than the column sits in its
+middle. An image's figure is as wide as its picture, and never narrower than 12em, so its caption
+starts under the picture's edge and wraps at its width, as in a book. A diagram's figure keeps the
+column's width to draw in, with its picture in the middle, and a video fills the column. Each figure
+kit draws says its kind in `data-kind` — `image`, `video`, `diagram`, `document` or `code` — and
+`prose-tokens.css` lays out those kinds alone, so a figure your own component draws in the text keeps
+its own layout. To restyle one kind, select `figure[data-kind="image"]` and the like.
+
 ### Mermaid
 
 Draws a diagram from its [Mermaid](https://mermaid.js.org/) source. It's your foundation's choice: nothing in kit draws one on its own, so a ` ```mermaid ` fence is a code block until you pass it here. For a fence among the prose, use [`components`](#drawing-an-element-your-own-way):
