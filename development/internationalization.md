@@ -571,6 +571,7 @@ locales/
 │   └── es/
 │       ├── .manifest.json                  # Staleness tracking (auto-managed)
 │       ├── pages/about/hero.md             # By page route
+│       ├── pages/blog/[slug]/article.md    # A parameter, as its directory is named
 │       ├── page-ids/installation/intro.md  # By page ID
 │       └── records/article/getting-started.md
 ```
