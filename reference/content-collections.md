@@ -229,12 +229,12 @@ A record that leaves the folder keeps living on the backend until it is deleted.
 
 | File type | What it is | A compiled record holds |
 |-----------|---------------|--------|
-| `.md` | a content record (article-like) | `slug`, the frontmatter fields, `content`, `excerpt`, `image` |
-| `.yml`/`.yaml` | a data record | `slug` and the fields you write |
-| `.json` | a data record, or many | an object: `slug` and its fields. An array: each entry, as written |
-| `.bib` | bibliographic references | one record per `@entry`, its cite key as `slug` |
+| `.md` | a content record (article-like) | the frontmatter fields, `content`, `excerpt`, `image` |
+| `.yml`/`.yaml` | a data record | the fields you write |
+| `.json` | a data record | the object's fields |
+| `.bib` | bibliographic references | one record per `@entry`, named by its cite key |
 
-Every record also carries `path`, its folder in `records/folder.yml`, and `$name`, its handle. A single schema folder can hold all of them: some team members with a markdown bio, others as plain YAML.
+Every record also carries `$name`, its handle: its file's name, or a BibTeX entry's cite key. A file holds one record, so the name is always its own: a `slug:` key, or a YAML or JSON file holding a list, stops the build and a push, naming the file. A single schema folder can hold all of them: some team members with a markdown bio, others as plain YAML.
 
 ### Markdown
 
@@ -264,11 +264,11 @@ room: Main Hall
 track: general
 ```
 
-A YAML record skips ProseMirror conversion, excerpt generation and image detection: it compiles to `slug`, `path`, `$name` and the fields you wrote.
+A YAML record skips ProseMirror conversion, excerpt generation and image detection: it compiles to `$name` and the fields you wrote.
 
 ### JSON
 
-A `.json` file holding an object is one record, its `slug` taken from the filename:
+A `.json` file holds one record, an object, named by the file:
 
 ```json
 // records/person/alice.json
@@ -279,15 +279,7 @@ A `.json` file holding an object is one record, its `slug` taken from the filena
 }
 ```
 
-A `.json` file holding an array contributes each entry as a record — useful for importing an existing dataset. Array entries should carry their own `slug`, since there is no filename to infer one from:
-
-```json
-// records/product/catalog.json
-[
-  { "slug": "widget-a", "name": "Widget A", "price": 29 },
-  { "slug": "widget-b", "name": "Widget B", "price": 49 }
-]
-```
+To bring in a dataset, write each entry to a file of its own, named as the record is (`records/product/widget-a.json`, `records/product/widget-b.json`): a file holding an array stops the build, naming the file.
 
 ### `draft: true`
 
@@ -301,9 +293,8 @@ A record with `draft: true` is still a record — it stays in `records/` and in 
 
 | Field | Source | Notes |
 |-------|--------|-------|
-| `$name` | Filename | `getting-started.md` → `"getting-started"`. A `slug:` key in the file stops the build — rename the file instead |
-| `$name` | `slug` | The record's handle — the same value as its final `slug`. A `[slug]` or `[...path]` page matches it, on every site |
-| `path` | `records/folder.yml` | The folder the record is placed in — `""` at the root, `"archive"` inside a `folder: archive`. A query reads a branch with [`scope:`](./queries.md#scope--a-branch-of-the-folder) |
+| `$name` | Filename | The record's handle: `getting-started.md` → `"getting-started"`, or a BibTeX entry's cite key. A `[slug]` or `[...path]` page matches it, on every site. A `slug:` key in the file stops the build — rename the file instead |
+| `$branch` | `records/folder.yml` | The folder the record is placed in — `""` at the root, `"archive"` inside a `folder: archive`. The compiled file holds it for a query's [`scope:`](./queries.md#scope--a-branch-of-the-folder) to read; a component never receives it |
 | `content` | Markdown body | ProseMirror JSON. When the query's schema declares a content field, the body is that field's value instead, where the schema puts it |
 | `excerpt` | Frontmatter or body | Markdown records — see [Excerpts](#excerpts) |
 | `image` | Frontmatter or body | Markdown records — see [Images](#images) |
@@ -318,15 +309,14 @@ Once a query delivers a record to a component, it also carries `$route`, the URL
 ```json
 [
   {
-    "slug": "getting-started",
+    "$name": "getting-started",
+    "$branch": "",
     "title": "Getting Started with Uniweb",
     "date": "2025-01-15",
     "author": "Sarah Chen",
     "tags": ["tutorial", "beginner"],
     "excerpt": "Learn how to build your first site with Uniweb.",
-    "content": { "type": "doc", "content": [...] },
-    "path": "",
-    "$name": "getting-started"
+    "content": { "type": "doc", "content": [...] }
   }
 ]
 ```
@@ -396,7 +386,7 @@ public/
 
 ```json
 {
-  "slug": "getting-started",
+  "$name": "getting-started",
   "content": {
     "type": "doc",
     "content": [
@@ -518,7 +508,7 @@ A `records/<query>.schema.js` file beside the records is no longer read: the bui
 
 ### Record identification
 
-Records are identified by `slug`, `id`, or `name` (checked in that order). If none is found, the record is labeled `unknown` in the manifest. Make sure your records have at least one of these fields for clear translation context.
+A record is identified in the manifest by its name, `$name`: its file's name, or a BibTeX entry's cite key, so every record has one.
 
 ---
 
