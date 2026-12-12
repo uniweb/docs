@@ -489,6 +489,7 @@ fields:
   fee:     { type: string, format: currency }                       # an ISO 4217 code, like CAD
   started: { type: date, format: year-month }                       # holds '2024-05'
   year:    { type: date, format: year }                             # holds '2024'
+  issued:  { type: date, format: partial }                          # '2024', '2024-05' or '2024-05-14'
   code:    { type: string, pattern: '[A-Z]{2}[0-9]{4}' }            # the whole value, like AB1234
   summary: { type: richtext, max_length: 1000 }                     # characters a reader sees
 ```
@@ -499,6 +500,7 @@ fields:
 | `min`, `max` | `integer`, `number` | that range |
 | `mime_types`, `max_size` | `image`, `file` | those types (`image/*`, `application/pdf`) and that many bytes |
 | `format: year-month`, `format: year` | `date` | a month or a year instead of a day |
+| `format: partial` | `date` | whichever of a year, a month or a day the author knows: a book is often known by its year, an article by its month |
 | `format: email`, `url`, `currency` | `string` — `email` and `url` on `text` too | a valid value of that kind |
 | `pattern` | `string` | a regular expression the whole value matches |
 
