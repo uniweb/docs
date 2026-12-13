@@ -1510,7 +1510,9 @@ const items = fromStructuredData(blocks, { base: 'https://stories.example/walks'
 //    record: { days: ['sat'], time: '19:30-21:30', location: '_:1', … }, url: … }]
 ```
 
-A field with no counterpart in schema.org doesn't come back. A node that lacks what its type
+A node with no `@id` gets an id made for it (`_:1`), which holds within one result only: to keep
+such an item from one read to the next, key it by what you know of it, such as the page that states
+it. A field with no counterpart in schema.org doesn't come back. A node that lacks what its type
 requires, such as an event's date, gives nothing.
 
 ### LabeledImage
