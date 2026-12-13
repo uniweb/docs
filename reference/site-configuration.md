@@ -222,6 +222,7 @@ seo:
     type: LocalBusiness              # a schema.org type; Organization when left out
     logo: /logo.png
     profiles: [https://www.instagram.com/acme]
+    memberOf: [https://network.example]  # networks and associations it belongs to
   noindex: false                     # Set true to keep the whole site out of search
   robots:                            # robots.txt contents
     disallow: [/private]
@@ -237,7 +238,7 @@ seo:
 | `seo.ogDescription` | string | Default social description; a page's description or `seo.ogDescription` wins |
 | `seo.twitterHandle` | string | The site's X (Twitter) account, written as `twitter:site` |
 | `seo.noindex` | boolean | Keep the entire site out of search engines (cascades to every page) |
-| `seo.publisher` | object | Who the site is for, stated in every page's structured data: `type`, a schema.org type such as `Organization` (the default), `LocalBusiness`, `Dentist` or `Person`; `name`, the site's name when left out; `logo`; and `profiles`, the addresses of its accounts elsewhere |
+| `seo.publisher` | object | Who the site is for, stated in every page's structured data: `type`, a schema.org type such as `Organization` (the default), `LocalBusiness`, `Dentist` or `Person`; `name`, the site's name when left out; `logo`; `profiles`, the addresses of its accounts elsewhere; and `memberOf`, the organizations it belongs to, such as an association or a network whose site lists its members: each by its address, its name, or `{ name, url }` |
 
 **Cascade:** site-level `seo` and `keywords` are *defaults*. Each page overrides any field it sets — the page wins, the site fills the gaps. The social image is the field most worth setting once at the site level. The site's `description` is its home page's: other pages carry their own or none, since one description on every page would describe none of them.
 
