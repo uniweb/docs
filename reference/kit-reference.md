@@ -1491,6 +1491,28 @@ page's subject), `url` (its own page, when it isn't this one), `type` (a more sp
 type) and `currency` (an ISO code, for a price). What the record leaves empty is left out, and a type
 with no mapping gives `null`, which `StructuredData` draws as nothing.
 
+#### Reading it back
+
+`fromStructuredData`, from `@uniweb/schemas/structured-data`, reads what a page states back as standard
+records, for whatever reads a site: a network that lists its members, an import, an assistant. It
+reads any site's JSON-LD, not only a Uniweb site's. Each node is read by its type: an `Offer` as an
+offer, an event held every week as a session, a `Review` as a testimonial. A place is known by its
+type or by its shape (an address, a point on a map or opening hours), and its own type is kept as
+`schemaType`. Each record comes in the shape it is stored in, and a reference holds the `id` of the
+item it names:
+
+```js
+import { fromStructuredData } from '@uniweb/schemas/structured-data'
+
+const items = fromStructuredData(blocks, { base: 'https://stories.example/walks' })
+// [{ id: '_:1', type: '@std/location', record: { brief: { name: 'Museum of History', … } }, schemaType: 'Place', url: null },
+//  { id: 'https://stories.example/walks#night', type: '@std/session', schemaType: 'Event',
+//    record: { days: ['sat'], time: '19:30-21:30', location: '_:1', … }, url: … }]
+```
+
+A field with no counterpart in schema.org doesn't come back. A node that lacks what its type
+requires, such as an event's date, gives nothing.
+
 ### LabeledImage
 
 A picture with its words drawn over it as text, so it reads in the page's language. A diagram, a screenshot or a map often holds words, and a version of it for each language is a lot to keep. Drawn over it instead, the words are content: a section gives them in a block of the standard type `@std/overlay`, and `uniweb i18n` translates each label's words with the rest of the page. [A Picture in Every Language](../development/words-over-a-picture.md) works through a real case.
