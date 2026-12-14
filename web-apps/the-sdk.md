@@ -134,7 +134,8 @@ organization's entry goes only to its members, so an address nobody there has ve
 with a reason your page words, `ACCESS_REASON.emailReachesNoAccount`: their handle still reaches a
 member. Given access to an entry of no organization, an address that has no account yet is
 emailed an offer instead, which waits among the entry's pending offers until someone signs in to
-claim it or it is withdrawn.
+claim it or it is withdrawn. Once it is claimed, withdrawing it changes nothing: whoever claimed it
+holds a grant, revoked like any other.
 
 **Let members keep an entry off the public pages.** A draft is left out of every public query,
 whatever the blueprint opens of its type, while the members who may read it still do:
