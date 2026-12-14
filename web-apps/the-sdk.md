@@ -130,12 +130,13 @@ it. An instructor enrols students in a course this way; you name it as your solu
 does — "enrolled", "course staff". `useAccess({ schema, uuid })` lists who holds what and grants
 and revokes it; for everyone else it answers `forbidden`, the ordinary answer, so draw nothing.
 A person is named by their handle or by an email address they have verified on the site. An
-organization's entry goes only to its members, so an address nobody there has verified is refused
-with a reason your page words, `ACCESS_REASON.emailReachesNoAccount`: their handle still reaches a
-member. Given access to an entry of no organization, an address that has no account yet is
-emailed an offer instead, which waits among the entry's pending offers until someone signs in to
-claim it or it is withdrawn. Once it is claimed, withdrawing it changes nothing: whoever claimed it
-holds a grant, revoked like any other.
+organization's entry goes only to its members, so each refusal comes with a reason your page words:
+an address nobody there has verified, `ACCESS_REASON.emailReachesNoAccount` (their handle still
+reaches a member), and someone outside the organization, `ACCESS_REASON.notAnOrgMember`. Given
+access to an entry of no organization, an address that has no account yet is emailed an offer
+instead, which waits among the entry's pending offers until someone signs in to claim it or it is
+withdrawn. Withdrawing one that was claimed meanwhile is refused, `ACCESS_REASON.offerClaimed`:
+whoever claimed it holds a grant now, revoked like any other.
 
 **Let members keep an entry off the public pages.** A draft is left out of every public query,
 whatever the blueprint opens of its type, while the members who may read it still do:
