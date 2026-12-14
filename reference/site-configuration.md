@@ -223,6 +223,9 @@ seo:
     logo: /logo.png
     profiles: [https://www.instagram.com/acme]
     memberOf: [https://network.example]  # networks and associations it belongs to
+  verification:                      # Codes that show you control the site, on its home page
+    google-site-verification: 6Hx9kQ…
+    msvalidate.01: 3B1F7C…
   noindex: false                     # Set true to keep the whole site out of search
   robots:                            # robots.txt contents
     disallow: [/private]
@@ -238,6 +241,7 @@ seo:
 | `seo.ogDescription` | string | Default social description; a page's description or `seo.ogDescription` wins |
 | `seo.twitterHandle` | string | The site's X (Twitter) account, written as `twitter:site` |
 | `seo.noindex` | boolean | Keep the entire site out of search engines (cascades to every page) |
+| `seo.verification` | object | Verification tags, for a search engine's webmaster tools, an ad network, or any service that asks a site's owner to show they control it by a tag on the home page: each tag's name as the service gives it, with its code, or a list of codes when several accounts verify the same site. They are written into the home page's prerendered `<head>`, in each language and on every host, as `<meta name="…" content="…">`, and on no other page. A name the framework's own tags use, such as `description`, is left out |
 | `seo.publisher` | object | Who the site is for, stated in every page's structured data: `type`, a schema.org type such as `Organization` (the default), `LocalBusiness`, `Dentist` or `Person`; `name`, the site's name when left out; `logo`; `profiles`, the addresses of its accounts elsewhere; and `memberOf`, the organizations it belongs to, such as an association or a network whose site lists its members: each by its address, its name, or `{ name, url }` |
 
 **Cascade:** site-level `seo` and `keywords` are *defaults*. Each page overrides any field it sets — the page wins, the site fills the gaps. The social image is the field most worth setting once at the site level. The site's `description` is its home page's: other pages carry their own or none, since one description on every page would describe none of them.
@@ -1628,7 +1632,7 @@ site/
 
 > **And separately, on what to measure with.** A vendor's script sets its own cookies, which is what lets it report sessions and unique users; it counts page loads, so in-app navigation needs its own handling. [`services.tracking`](#tracking) loads no script and stores nothing on the visitor's device, reports every route change, and sends to an endpoint you provide — so it counts page views and events but not users or sessions. Different numbers, not better ones; many sites run both.
 
-> For social/SEO meta (Open Graph image, title, description, canonical, robots, hreflang), use the structured [`seo:` block](#seo--social-sharing) instead — the runtime renders those into every page's `<head>`, and replaces a `head.html` tag of the same name. Reserve `head.html` for everything else.
+> For social/SEO meta (Open Graph image, title, description, canonical, robots, hreflang) and verification tags, use the structured [`seo:` block](#seo--social-sharing) instead — the runtime renders those into the pages' `<head>` on every host, a verification tag (`seo.verification`) on the home page alone, and replaces a `head.html` tag of the same name. Reserve `head.html` for everything else.
 
 ### Example: Google Analytics
 

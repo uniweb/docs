@@ -192,12 +192,11 @@ What you've seen above. Plugins run during the Vite build and can generate files
 
 ### head.html — external scripts and tags
 
-A `head.html` file in your site root injects raw HTML into every page's `<head>`. No bundling, no build step — the content is inserted as-is. Use this for third-party scripts that provide their own loading mechanism: analytics, chat widgets, consent banners, custom fonts, verification meta tags.
+A `head.html` file in your site root injects raw HTML into every page's `<head>`. No bundling, no build step — the content is inserted as-is. Use this for third-party scripts that provide their own loading mechanism: analytics, chat widgets, consent banners, custom fonts. A verification tag, such as Google Search Console's, goes in [`seo.verification`](../reference/site-configuration.md#seo--social-sharing) instead, which works on every host.
 
 ```html
 <!-- site/head.html -->
 <script defer data-domain="example.com" src="https://plausible.io/js/script.js"></script>
-<meta name="google-site-verification" content="..." />
 ```
 
 **Installed to:** nothing — just a file
@@ -267,7 +266,7 @@ export default function AnimatedHero({ content }) {
 | Report page views and usage events         | `services.tracking` (site.yml) |
 | Load a vendor's tracking script (a `<script src>`) | `services.tracking.scripts` (site.yml) — works on every host |
 | Run a snippet with inline config, or a chat widget | head.html — only where the framework builds your pages |
-| Add a verification meta tag                | head.html — only where the framework builds your pages |
+| Add a verification meta tag                | `seo.verification` (site.yml) — works on every host |
 | Use a third-party component pack           | Extension (site.yml)          |
 | Use an animation library in components     | npm package (foundation)      |
 | Use a data visualization library           | npm package (foundation)      |
