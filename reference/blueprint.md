@@ -55,7 +55,7 @@ The blueprint says who may *add* entries of a type, and who reads or edits *ever
 |---|---|---|
 | `signup` | `open` · `invite_only` | who may create an account: anyone, or only someone invited. Absent: `open` |
 | `teams` | `<id>: { label, joins? }` | the teams the backend begins with, each one empty. The id is how `access` names the team: lowercase letters, digits and dashes, never `members`. `label` is the team's name, the id when absent, and no two teams share one. `joins` is who the engine keeps in the team ([below](#a-team-the-engine-keeps-by-condition)) |
-| `access` | `<type>: { add?, all? }` | `add`: `open` lets every signed-in account add entries of the type; a list of teams lets those teams add them; `[]` lets nobody but the account that runs the site. `all`: `<team or members>: read` or `edit`, over every entry of the type, not only one's own. A type not listed, or an `add` not given, stays closed |
+| `access` | `<type>: { add?, all? }` | `add`: `open` lets every signed-in account add entries of the type; a list of teams lets those teams add them; `[]` lets nobody but the account that runs the site. `all`: `<team or members>: read` or `edit`, or `<team>: admin`, over every entry of the type, not only one's own. A type not listed, or an `add` not given, stays closed |
 | `publicQueries` | `<type>: { whole, where?, sort?, limit? }` | visitors who aren't signed in may read the type's entries, except its drafts ([the SDK](../web-apps/the-sdk.md)). `whole` is required: `true` for whole entries, `false` for their briefs. `where`, `sort` and `limit` narrow them, in the language of [queries](./queries.md) |
 | `store` | `{ sells: [<type>, …] }` | the types the solution sells. Where the owner picks what to put in the store, these types are listed first, and every other type stays a choice. Nothing refuses a sale of a type it doesn't name. See [What the solution sells](#what-the-solution-sells) |
 | `integrations` | `<id>: { mapping, channel, trigger, label?, filter?, settings?, enabled?, reply?, reply_about?, requires_role?, vendor? }` | what the backend starts connected to; see [Integrations](#integrations) |
@@ -67,6 +67,10 @@ foundation has no scope yet, a push sends `@/vehicle` as written, and says so.
 
 A team's `edit` reaches every entry once its member confirms it is them: until then, a session
 holds what a team gives it as a reader. `members: edit`, and a team's `add`, need no confirming.
+
+A team's `admin` administers every entry of the type, also once its member confirms it is them:
+it edits, deletes and makes an entry a draft, and reads the entry's holders and writes to them. It never
+shares an entry. `members` takes no `admin`, since every member would hold it.
 
 Who is put in a team is never the file's, and neither are roles. They belong to people, and when a
 backend starts, no one is there but the site's owner.
@@ -217,7 +221,7 @@ started, `uniweb push` and `uniweb publish` say so when they send a changed file
 ## What is checked, and where
 
 - **A build, a push and `uniweb doctor` refuse a file that isn't a blueprint**, naming the key.
-  That includes an unknown key, a level other than `read` or `edit`, a team the file doesn't found
+  That includes an unknown key, a level other than `read` or `edit` (or a team's `admin`), a team the file doesn't found
   and a public query without `whole`. A push carrying one is refused whole, content included.
 - **A type or a mapping none of the site's foundations declares only warns.** A backend started
   for the site leaves that line out, and the publish that started it says so.
