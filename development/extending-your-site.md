@@ -267,7 +267,7 @@ export default function AnimatedHero({ content }) {
 | Report page views and usage events         | `services.tracking` (site.yml) |
 | Load a vendor's tracking script (a `<script src>`) | `services.tracking.scripts` (site.yml) — works on every host |
 | Run a snippet with inline config, or a chat widget | head.html — only where the framework builds your pages |
-| Add a verification meta tag                | head.html                     |
+| Add a verification meta tag                | head.html — only where the framework builds your pages |
 | Use a third-party component pack           | Extension (site.yml)          |
 | Use an animation library in components     | npm package (foundation)      |
 | Use a data visualization library           | npm package (foundation)      |
