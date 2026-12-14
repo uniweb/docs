@@ -130,12 +130,13 @@ it. An instructor enrols students in a course this way; you name it as your solu
 does — "enrolled", "course staff". `useAccess({ schema, uuid })` lists who holds what and grants
 and revokes it; for everyone else it answers `forbidden`, the ordinary answer, so draw nothing.
 
-**Let members keep an entry off the public pages.** An entry its owner makes a draft is left
-out of every public query, whatever the blueprint opens of its type, while the members who may
-read it still do: `setDraft(true)` on `useEntityWriter`, and `setDraft(false)` to show it again.
-Its row says `disabled: true`. One switch serves every type, so no type needs a field of its own
-saying who may see an entry: members read what the engine's access gives them, and visitors read
-the blueprint's public queries, less the drafts.
+**Let members keep an entry off the public pages.** A draft is left out of every public query,
+whatever the blueprint opens of its type, while the members who may read it still do:
+`setDraft(true)` on `useEntityWriter`, and `setDraft(false)` to show it again. Its row says
+`disabled: true`. Whoever may delete an entry may make it a draft, its owner or someone given
+`admin` on it, and `mayDo(entry, 'draft')` says whether the viewer may. One switch serves every
+type, so no type needs a field of its own saying who may see an entry: members read what the
+engine's access gives them, and visitors read the blueprint's public queries, less the drafts.
 
 **Land what a member creates where it belongs.** Everything a member creates lands at the
 root of the organization the site's engine is founded with, unless the create names one of
