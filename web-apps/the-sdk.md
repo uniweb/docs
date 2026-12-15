@@ -146,6 +146,14 @@ whatever the blueprint opens of its type, while the members who may read it stil
 type, so no type needs a field of its own saying who may see an entry: members read what the
 engine's access gives them, and visitors read the blueprint's public queries, less the drafts.
 
+**Ask questions of what a member may read.** A list shows a type's entries newest first; a
+question chooses them by what they hold. `useEntityQuery({ schema, where, sort })` answers the
+entries the viewer may read that match it, in the language of a site's queries, a page at a time,
+and `useItemQuery({ schema, section, where })` answers one section's items across them, such as the
+lessons of every course a member may read, each saying the entry it is in. An answer is the
+member's alone, so it is the way to a member's own reports; what visitors read is the site's public
+queries.
+
 **Land what a member creates where it belongs.** Everything a member creates lands at the
 root of the organization the site's engine is founded with, unless the create names one of
 its units — a department, a course. `useUnits()` lists the ones the viewer is placed in, and
