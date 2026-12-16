@@ -58,7 +58,8 @@ compiled records, or a host that answers queries.
 | `exists` | `true`: the field has a value — not missing, empty text or an empty list (`0` and `false` are values). `false`: it has none | `{ author: { exists: true } }` |
 
 **Text** — plain text, no wildcards, compared regardless of case and accents, so `dali` finds
-*Dalí* and `strasse` finds *Straße*. An item of a list is matched whole and exactly:
+*Dalí* and `strasse` finds *Straße*. A typographic apostrophe, quote or dash matches the one
+typed: `d'orsay` finds *Musée d’Orsay*. An item of a list is matched whole and exactly:
 
 | Operator | Meaning | Example |
 |---|---|---|
