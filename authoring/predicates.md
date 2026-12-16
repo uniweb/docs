@@ -59,7 +59,8 @@ compiled records, or a host that answers queries.
 
 **Text** — plain text, no wildcards, compared regardless of case and accents, so `dali` finds
 *Dalí* and `strasse` finds *Straße*. A typographic apostrophe, quote or dash matches the one
-typed: `d'orsay` finds *Musée d’Orsay*. An item of a list is matched whole and exactly:
+typed, as does an acute accent typed for an apostrophe: `d'orsay` finds *Musée d’Orsay*, and
+`d'aro` finds *Platja d´Aro*. An item of a list is matched whole and exactly:
 
 | Operator | Meaning | Example |
 |---|---|---|

@@ -195,7 +195,8 @@ where:
 
 - **Text operators** take plain text, no wildcards, and ignore case and accents: `dali` finds
   *Dalí*, and `strasse` finds *Straße*. A typographic apostrophe, quote or dash matches the one
-  typed: `d'orsay` finds *Musée d’Orsay*. An item of a list is matched whole and exactly.
+  typed, as does an acute accent typed for an apostrophe: `d'orsay` finds *Musée d’Orsay*, and
+  `d'aro` finds *Platja d´Aro*. An item of a list is matched whole and exactly.
 - **Values keep their type:** `'3'` does not equal `3`.
 - **A list field** meets a condition when any member does: `tags: featured` holds for
   `[featured, sale]`; `tags: { ne: featured }` holds when no member is `featured`.
