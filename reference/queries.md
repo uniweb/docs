@@ -168,7 +168,7 @@ where:
   department: biology                   # equality
   start_year: { gte: 2010 }             # comparison
   rank: { in: [associate, full] }       # one of a list
-  title: { starts_with: 'origin' }      # text, case-insensitive
+  title: { starts_with: 'origin' }      # text, case and accents aside
   or:
     - { tenured: true }
     - { years_in_role: { gte: 10 } }
@@ -193,7 +193,8 @@ where:
 | `or: [ … ]` | at least one holds |
 | `not: { … }` | the condition does not hold |
 
-- **Text operators** take plain text, no wildcards, and ignore case.
+- **Text operators** take plain text, no wildcards, and ignore case and accents: `dali` finds
+  *Dalí*, and `strasse` finds *Straße*. An item of a list is matched whole and exactly.
 - **Values keep their type:** `'3'` does not equal `3`.
 - **A list field** meets a condition when any member does: `tags: featured` holds for
   `[featured, sale]`; `tags: { ne: featured }` holds when no member is `featured`.
@@ -201,8 +202,8 @@ where:
 - **A dotted key** descends into nested values: `tenure.start: { gte: 2015 }`. A step that reaches a
   list descends into each item, so `education.degree: PhD` holds when any entry has that degree.
 - **A condition outside the language** — an unknown operator, an empty `and:` or `or:`, a text
-  operator with empty text — stops the build. `like` and `nin` are retired: write `starts_with`,
-  `ends_with` or `contains`, and `not_in`.
+  operator with empty text or text that is nothing but accents — stops the build. `like` and
+  `nin` are retired: write `starts_with`, `ends_with` or `contains`, and `not_in`.
 
 The same language is evaluated wherever the records come from: by the framework over a generated
 file or an endpoint's response, and by a host that answers queries at the source. A

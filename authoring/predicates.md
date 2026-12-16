@@ -39,7 +39,7 @@ where:
   start_year: { gte: 2010 }               # ≥ comparison
   status: { not_in: [draft, archived] }   # value is none of the list
   email: { exists: true }                 # field has a value
-  title: { starts_with: 'the' }           # text, case-insensitive
+  title: { starts_with: 'the' }           # text, case and accents aside
 ```
 
 Every operator means the same thing wherever the records come from — the site's own
@@ -57,7 +57,8 @@ compiled records, or a host that answers queries.
 | `not_in` | Equal to none of the listed values | `{ status: { not_in: [draft, archived] } }` |
 | `exists` | `true`: the field has a value — not missing, empty text or an empty list (`0` and `false` are values). `false`: it has none | `{ author: { exists: true } }` |
 
-**Text** — plain text, no wildcards, compared regardless of case:
+**Text** — plain text, no wildcards, compared regardless of case and accents, so `dali` finds
+*Dalí* and `strasse` finds *Straße*. An item of a list is matched whole and exactly:
 
 | Operator | Meaning | Example |
 |---|---|---|
@@ -79,7 +80,8 @@ and a comparison holds when some member satisfies it.
 *different* fields (*featured or pinned*); alternatives on one field are an `in` list.
 
 A predicate the language does not contain stops the build with a message naming the
-problem: an unknown operator, an empty `and:` or `or:`, a text operator with empty text.
+problem: an unknown operator, an empty `and:` or `or:`, a text operator with empty text or
+text that is nothing but accents.
 `like` and `nin` are retired — write `starts_with`, `ends_with` or `contains`, and `not_in`.
 
 Dotted field names (`tenure.start`) descend into a nested record — see
