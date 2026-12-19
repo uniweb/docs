@@ -293,6 +293,10 @@ Sites reference the foundation by URL in `site.yml`:
 foundation: 'https://cdn.example.com/foundation/1.4.7/entry.js'
 ```
 
+Its stylesheet is read from beside it, at `assets/style.css`, where a foundation build writes it. One kept elsewhere is named too: `foundation: { url: 'https://…/entry.js', cssUrl: 'https://…/marketing.css' }`.
+
+A site that loads its foundation by URL draws its pages in the browser, so its build writes the home page of each language and no other page. Deploy it to a host that answers an unknown address with that home page. On a host that can't, keep the foundation in the project, and every page is written to `dist/`.
+
 **Publishing a foundation to GitHub Pages — one command.**
 
 ```bash
