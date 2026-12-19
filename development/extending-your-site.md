@@ -4,7 +4,7 @@ description: "A site is a Vite app: add Vite plugins, with PWA support as a work
 
 # Extending Your Site
 
-Your site is a Vite app. That means the entire Vite plugin ecosystem is available to you — PWA support, sitemaps, image optimization, bundle analysis, and anything else the community has built. You don't need Uniweb to support these features specifically. You install a plugin, register it in your `vite.config.js`, and it works.
+Your site is a Vite app. That means the entire Vite plugin ecosystem is available to you — PWA support, bundle analysis, and anything else the community has built. You don't need Uniweb to support these features specifically. You install a plugin, register it in your `vite.config.js`, and it works.
 
 This guide covers how to add Vite plugins to a site, walks through PWA as a worked example, and maps out the different extensibility layers so you know which one fits what you're trying to do.
 
@@ -20,7 +20,7 @@ import { defineSiteConfig } from '@uniweb/build/site'
 export default defineSiteConfig()
 ```
 
-`defineSiteConfig()` returns a full Vite config with everything Uniweb needs — React, Tailwind, reading your pages and records, routing. It also accepts standard Vite options, including a `plugins` array. Your plugins run alongside the built-in ones:
+`defineSiteConfig()` returns a full Vite config with everything Uniweb needs — React, Tailwind, reading your pages and records, routing. It also accepts standard Vite options, including a `plugins` array. Your plugins run after the built-in ones:
 
 ```js
 import { defineSiteConfig } from '@uniweb/build/site'
@@ -39,6 +39,11 @@ pnpm add -D some-vite-plugin
 ```
 
 Then import and register it in `vite.config.js`. That's the full pattern. The rest of this guide applies it to specific cases.
+
+Two things to know:
+
+- **Uniweb builds with Vite 8**, so a plugin has to support it. The Vite versions a plugin supports are in its `peerDependencies`, which `npm view some-vite-plugin peerDependencies` prints.
+- **Your options are merged into Uniweb's the way Vite merges two configs**: a list you name is added to the list already there, and a value you name replaces the one there. So `optimizeDeps: { exclude: ['some-package'] }` adds one package, and `server: { port: 4000 }` sets the port.
 
 ---
 
@@ -141,41 +146,32 @@ If you've already deployed without this setting, returning visitors may have a c
 
 The same install-and-register pattern works for any Vite plugin. A few that site authors commonly reach for:
 
-**Sitemap generation:**
+**A map of what the site's JavaScript holds:**
 
 ```bash
 cd site
-pnpm add -D vite-plugin-sitemap
+pnpm add -D rollup-plugin-visualizer
 ```
 
 ```js
 import { defineSiteConfig } from '@uniweb/build/site'
-import sitemap from 'vite-plugin-sitemap'
+import { visualizer } from 'rollup-plugin-visualizer'
 
 export default defineSiteConfig({
-  plugins: [
-    sitemap({ hostname: 'https://example.com' }),
-  ],
+  plugins: [visualizer()],
 })
 ```
 
-**Compression (gzip/brotli):**
-
-```bash
-cd site
-pnpm add -D vite-plugin-compression
-```
-
-```js
-import { defineSiteConfig } from '@uniweb/build/site'
-import compression from 'vite-plugin-compression'
-
-export default defineSiteConfig({
-  plugins: [compression()],
-})
-```
+`uniweb build` then writes `site/stats.html`, which shows the size of each package in the bundle.
 
 Each plugin's npm page or GitHub README explains its options. Install it, register it, done.
+
+### Where a plugin's work ends
+
+A plugin works on what Vite builds. Uniweb writes each page's HTML after that, so a plugin that reads the finished pages finds only the home page, before its content is in it. Two common ones need no plugin:
+
+- **A sitemap.** Uniweb writes `sitemap.xml` from the site's pages, every language included: see [where the site lives](../reference/site-configuration.md#where-the-site-lives).
+- **Compressed copies** (gzip, Brotli). Most static hosts compress what they serve. Where one doesn't, or on a server of your own, turn compression on there, or compress `dist/` after `uniweb build` is done.
 
 ---
 
@@ -185,10 +181,12 @@ Vite plugins are one of several ways to extend a Uniweb site. Each layer solves 
 
 ### Vite plugins — build-time site features
 
-What you've seen above. Plugins run during the Vite build and can generate files, transform assets, inject HTML, and hook into the dev server. Use this for anything that's a build concern: PWA, sitemaps, compression, image optimization, bundle analysis, environment variable handling.
+What you've seen above. Plugins run during the Vite build and can generate files, transform assets, inject HTML, and hook into the dev server. Use this for anything that's a build concern: PWA, bundle analysis, environment variable handling.
 
 **Installed to:** site's `devDependencies`
 **Configured in:** `site/vite.config.js`
+
+**Applies when the framework builds your site** (`uniweb export`, `uniweb deploy --host=<adapter>`). Uniweb Cloud (`uniweb publish`) serves a site from its synced content and its foundation, with no build of the site, so nothing a plugin here does reaches it.
 
 ### head.html — external scripts and tags
 
@@ -261,8 +259,8 @@ export default function AnimatedHero({ content }) {
 
 | You want to...                             | Use                           |
 | ------------------------------------------ | ----------------------------- |
-| Add offline support, generate sitemaps     | Vite plugin (site)            |
-| Optimize images at build time              | Vite plugin (site)            |
+| Add offline support, see what the bundle holds | Vite plugin (site) — only where the framework builds your site |
+| Optimize images, write a sitemap           | Nothing: Uniweb does both     |
 | Report page views and usage events         | `services.tracking` (site.yml) |
 | Load a vendor's tracking script (a `<script src>`) | `services.tracking.scripts` (site.yml) — works on every host |
 | Run a snippet with inline config, or a chat widget | head.html — only where the framework builds your pages |

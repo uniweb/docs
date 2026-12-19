@@ -14,7 +14,7 @@ How Uniweb's own packages are numbered — the `uniweb` CLI and the `@uniweb/*` 
 | Minor — 1.**1**.0 | Changes you may need to act on | Arrives through `uniweb update`, which lists it |
 | Major — **2**.0.0 | Something really big | Rare |
 
-A breaking change is one your project may need to act on: a renamed option, a removed export, a `site.yml` key spelled differently. Uniweb releases them as **minor** versions — below 1.0 and above it — so a new minor version is the one to read before shipping. Most of them ask nothing of most projects, and when one does, the build or the CLI says what to change.
+A breaking change is one your project may need to act on: a renamed option, a removed export, a `site.yml` key spelled differently, a new major version of Vite. Uniweb releases them as **minor** versions — below 1.0 and above it — so a new minor version is the one to read before shipping. Most of them ask nothing of most projects, and when one does, the build or the CLI says what to change.
 
 ## What 1.x means
 
@@ -45,7 +45,7 @@ npx uniweb@latest update --dry-run   # what would change
 npx uniweb@latest update             # change it
 ```
 
-`@latest` is the part that matters: it runs the newest CLI, which aligns every `@uniweb/*` package — and `uniweb` itself — to the versions released with it, lists each package that crosses a minor version, and refreshes `AGENTS.md`. A bare `uniweb update` runs the copy in your project, which aligns to what it already knows. See [`uniweb update`](./cli-commands.md#uniweb-update) for every option.
+`@latest` is the part that matters: it runs the newest CLI, which aligns every `@uniweb/*` package — and `uniweb` itself — to the versions released with it, lists each package that crosses a minor version, and refreshes `AGENTS.md`. It also moves the tools your project builds with, Vite, its plugins and Tailwind CSS, to the versions that release needs. A bare `uniweb update` runs the copy in your project, which aligns to what it already knows. See [`uniweb update`](./cli-commands.md#uniweb-update) for every option.
 
 Keep the `@uniweb/*` packages at the versions `update` sets. They are released together, so moving one on its own — `pnpm add @uniweb/kit@latest`, say — can pair it with a version of another package it was not released with.
 

@@ -543,7 +543,7 @@ paths:
 
 This mounts the `docs/` directory as if it were `pages/docs/` inside the site. Pages and library files in the external directory are discovered normally.
 
-The path is relative to the site directory. `defineSiteConfig()` in the site's `vite.config.js` reads `paths:` and auto-computes `server.fs.allow` so Vite can serve files from outside the project root — no manual `server.fs.allow` configuration needed.
+The path is relative to the site directory, and may lead outside the project. `uniweb dev` serves the files those pages name, such as a picture beside a page's markdown, and nothing else from that directory.
 
 **When to use it:** Documentation content shared across sites, content maintained by a separate team, or submodule-based content repositories. The Uniweb site itself uses this pattern to mount `packages/docs/` into its page tree.
 
