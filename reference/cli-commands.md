@@ -534,11 +534,13 @@ The CLI auto-detects the project type:
 
 | Indicator | Type |
 |-----------|------|
-| `src/sections/`, `src/components/`, or `src/main.js` | Foundation |
+| `package.json` whose `main` is `_entry.generated.js` | Foundation |
 | `site.yml` or `pages/` | Site |
 | `pnpm-workspace.yaml` | Workspace (builds all) |
 
 When run at workspace root, builds all foundations first, then extensions, then sites.
+
+Builds of one project take turns. Two sites that share a foundation can be built side by side: the first brings the foundation up to date, and the second waits for it and goes on.
 
 ### Options
 
@@ -548,13 +550,13 @@ When run at workspace root, builds all foundations first, then extensions, then 
 | `--prerender` | Force static HTML generation (overrides site.yml) |
 | `--no-prerender` | Skip static HTML generation (overrides site.yml) |
 | `--foundation-dir <path>` | Path to foundation (for site prerendering) |
-| `--platform <name>` | Deployment platform (e.g., `vercel`) |
+| `--host <name>` | The host the output is for, such as `vercel`, `netlify` or `github-pages`: it decides the host's own files, such as redirects |
 
 ### Foundation Build
 
 When run in a foundation directory:
 
-1. Discovers section types from `src/sections/` and `src/components/` (with `meta.js`)
+1. Discovers section types from the foundation's `sections/` folder
 2. Generates entry point (`_entry.generated.js`)
 3. Runs Vite build
 4. Processes preview images (converts to WebP)
@@ -564,8 +566,9 @@ When run in a foundation directory:
 
 ```
 dist/
-├── entry.js            # Bundled components
-├── entry.js.map        # Source map
+├── entry.js            # The foundation's code; larger parts load from files beside it
+├── entry-ssr.js        # The same code as one file, for a host that renders pages
+├── runtime-pin.json    # The runtime version it was built with
 ├── meta/
 │   ├── schema.json     # Component metadata
 │   └── previews/       # Preview images
@@ -613,9 +616,11 @@ uniweb build --prerender
 ```
 dist/
 ├── index.html          # Homepage
-├── about.html          # /about page
+├── about/
+│   └── index.html      # /about
 ├── docs/
-│   └── getting-started.html
+│   └── getting-started/
+│       └── index.html  # /docs/getting-started
 └── assets/
 ```
 
@@ -631,8 +636,8 @@ cd foundation && uniweb build
 # Build site with prerendering
 cd site && uniweb build --prerender
 
-# Build for Vercel deployment
-uniweb build --platform vercel
+# Build for Vercel
+uniweb build --host vercel
 ```
 
 ---
@@ -2138,7 +2143,7 @@ The CLI auto-detects context:
 
 | Directory Contains | Detected As |
 |-------------------|-------------|
-| `src/sections/`, `src/components/`, or `src/main.js` | Foundation |
+| `package.json` whose `main` is `_entry.generated.js` | Foundation |
 | `site.yml` or `pages/` | Site |
 | `pnpm-workspace.yaml` | Workspace (builds all) |
 
