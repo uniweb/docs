@@ -295,7 +295,7 @@ foundation: 'https://cdn.example.com/foundation/1.4.7/entry.js'
 
 Its stylesheet is read from beside it, at `assets/style.css`, where a foundation build writes it. One kept elsewhere is named too: `foundation: { url: 'https://…/entry.js', cssUrl: 'https://…/marketing.css' }`.
 
-A site that loads its foundation by URL draws its pages in the browser, so its build writes the home page of each language and no other page. Deploy it to a host that answers an unknown address with that home page. On a host that can't, keep the foundation in the project, and every page is written to `dist/`.
+A site that loads its foundation by URL is drawn in the browser from its first page, as with [`prerender: false`](../authoring/site-setup.md#build-options): the foundation's code isn't there when the site is built, so no page is rendered ahead, and the build writes only the home page of each language. The site is complete, but its host has to answer an address it has no file for with that home page, so that a visit can start on any page. To have pages rendered ahead, keep the foundation in the project.
 
 **Publishing a foundation to GitHub Pages — one command.**
 
