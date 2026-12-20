@@ -361,7 +361,7 @@ aws cloudfront create-invalidation \
 
 ### CloudFront error responses
 
-Configure CloudFront's custom error responses to map 404 → `/404.html` (status 404). The build always emits a `404.html` — generated automatically with a designed 404 page if you have `pages/404.md`, or a generic fallback if not.
+Configure CloudFront's custom error responses to map 404 → `/404.html` (status 404). A prerendered build always has a `404.html` — generated automatically with a designed 404 page if you have `pages/404.md`, or a generic fallback if not.
 
 Do **not** map 404 → `/index.html` with status 200. Pre-rendered Uniweb sites have real files at every known route; legitimate 404s should return a real 404, not silently render the home page.
 
@@ -383,9 +383,10 @@ server {
     listen 80;
     root /usr/share/nginx/html;
     index index.html;
+    error_page 404 /404.html;
 
     location / {
-        try_files $uri $uri.html $uri/ /index.html;
+        try_files $uri $uri/ =404;
     }
 
     # Cache static assets
@@ -414,13 +415,17 @@ const dist = resolve('site/dist')
 
 app.use(express.static(dist))
 
-// SPA fallback
-app.get('*', (req, res) => {
-  res.sendFile(resolve(dist, 'index.html'))
+// Every page has a file, so any other address is a 404
+app.use((req, res) => {
+  res.status(404).sendFile(resolve(dist, '404.html'))
 })
 
 app.listen(3000)
 ```
+
+### A site with no pages rendered ahead
+
+A site built with `prerender: false`, or one that [loads its foundation by URL](../development/deploying.md#foundation-on-a-third-party-url--github-pages-s3-anywhere), is drawn in the browser from its first page. Answer every address that has no file with the home page instead: `try_files $uri $uri/ /index.html;` in nginx, and `res.sendFile(resolve(dist, 'index.html'))` in Express.
 
 ---
 
