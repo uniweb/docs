@@ -70,7 +70,8 @@ expects, per `content.data` key, in its `meta.js`
 Both carry `$name`, the record's name ([below](#names)); `$tags` and `$label` when its
 entry in `records/folder.yml` gives them ([Folders](./content-collections.md#folders-recordsfolderyml));
 and a reference as the record it points at, reduced to its brief: `{ entity, brief }`,
-`entity` being that record's id where it has one.
+`entity` being that record's id where it has one. A reference to a
+[draft](./content-collections.md#draft-true) is left out.
 
 ```js
 // records/std/article/hello.md as a brief — '@std/article'

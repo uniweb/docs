@@ -523,6 +523,8 @@ This article won't appear on the site until it's no longer a draft.
 
 A draft is still a record — it stays in `records/` — but it's left out wherever the site is shown: a build for hosting leaves it out of every query, and so does `uniweb dev`. To preview it where it will appear, start the dev server with `uniweb dev --hidden`. Records without `draft:` are delivered.
 
+Where another record points at a draft, such as a talk whose speaker isn't announced yet, the site shows that record without it, and shows it again once the draft is out.
+
 This is useful for:
 
 - **Drafts** you're still writing
