@@ -586,6 +586,8 @@ uniweb i18n init-freeform es records/article getting-started
 
 Creates a markdown file pre-populated with the source content, ready for translation. Also records a source hash for staleness detection.
 
+The file holds the content alone, with no frontmatter. A section keeps its settings from its source file, and a record's other text, such as its title, is translated in `locales/records/es.json` ([Records i18n](#records-i18n)).
+
 ### Staleness Detection
 
 When the source content changes, free-form translations become stale. Check status with:
@@ -594,12 +596,13 @@ When the source content changes, free-form translations become stale. Check stat
 uniweb i18n status --freeform
 ```
 
-The free-form commands read your site's source files, so there's no need to build first. A record's translation is listed as *not checked*: nothing compares it with its record yet.
+The free-form commands read your site's source files, so there's no need to build first. A section's translation is compared with the section, and a record's with the record's body. One whose record is gone is listed as *not checked*.
 
 After reviewing changes, update the recorded hash:
 
 ```bash
 uniweb i18n update-hash es pages/about hero       # Specific section
+uniweb i18n update-hash es records/article getting-started   # Specific record
 uniweb i18n update-hash es --all-stale             # All stale at once
 ```
 

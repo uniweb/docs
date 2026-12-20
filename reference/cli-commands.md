@@ -1196,7 +1196,7 @@ uniweb i18n <command> [options]
 | `status [locale]` | What is left per locale: strings, and free-form translations |
 | `audit` | Find stale and missing string translations (`--clean` removes the stale ones) |
 | `status --freeform` | Each free-form translation: up to date, stale or orphaned |
-| `init-freeform <locale> <path> <id>` | Start a free-form translation from its source section |
+| `init-freeform <locale> <path> <id>` | Start a free-form translation from its source: a section, or a record's body |
 | `update-hash <locale> [<path> <id>]` | Mark a reviewed free-form translation current (`--all-stale` for every one) |
 | `move <old-path> <new-path>` | Move free-form translations when pages move |
 | `rename <path> <old-id> <new-id>` | Rename a free-form translation when its section is renamed |
@@ -1240,7 +1240,7 @@ Create `locales/{locale}.json` with translations:
 uniweb i18n status
 ```
 
-Shows which strings are translated per locale. A site with free-form translations also gets each locale's count of them, naming any that are stale (their source section changed) or orphaned (their section is gone); `uniweb i18n status --freeform` lists each one.
+Shows which strings are translated per locale. A site with free-form translations also gets each locale's count of them, naming any that are stale (their source changed) or orphaned (their section is gone); `uniweb i18n status --freeform` lists each one.
 
 **4. After content changes:**
 ```bash

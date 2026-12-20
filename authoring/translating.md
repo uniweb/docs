@@ -328,7 +328,9 @@ For those cases, use free-form translations. Instead of translating individual s
 uniweb i18n init-freeform es pages/about hero
 ```
 
-This creates `locales/freeform/es/pages/about/hero.md` with a copy of the original content. Edit it however you like — change the structure, swap images, rewrite completely.
+This creates `locales/freeform/es/pages/about/hero.md` with a copy of the original content. Edit it however you like — change the structure, swap images, rewrite completely. The file holds the content only: the section's settings, between the `---` lines at the top of the original, stay where they are and apply to both languages.
+
+The text of an article or any other record can be rewritten the same way, with `uniweb i18n init-freeform es records/article getting-started`. Its title and other fields are still translated with the [records' strings](#translating-records).
 
 ### Keep it up to date
 
