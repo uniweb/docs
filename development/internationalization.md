@@ -529,13 +529,13 @@ uniweb i18n status es         # Spanish only
 uniweb i18n status --json     # Machine-readable output
 ```
 
-When the site has free-form translations, the summary also gives each language's count of them and names any that are stale or orphaned; `--json` carries them under `freeform`.
+When the site has free-form translations, the summary also gives each language's count of them and names any that are stale, orphaned or read by no page; `--json` carries them under `freeform`.
 
 **Additional options:**
 - `--missing` — List all untranslated strings instead of just a summary
 - `--missing --by-page` — Group missing strings by page
 - `--missing --json` — Export missing strings as JSON (useful for translation tools or AI translation)
-- `--freeform` — Show free-form translation status (staleness, orphans)
+- `--freeform` — Show free-form translation status (staleness, orphans, files no page reads)
 
 ### Audit
 
@@ -571,6 +571,7 @@ locales/
 │   └── es/
 │       ├── .manifest.json                  # Staleness tracking (auto-managed)
 │       ├── pages/about/hero.md             # By page route
+│       ├── pages/hero.md                   # The homepage's: its route is /
 │       ├── pages/blog/[slug]/article.md    # A parameter, as its directory is named
 │       ├── page-ids/installation/intro.md  # By page ID
 │       └── records/article/getting-started.md
@@ -580,11 +581,14 @@ locales/
 
 ```bash
 uniweb i18n init-freeform es pages/about hero
+uniweb i18n init-freeform es pages hero              # A section of the homepage
 uniweb i18n init-freeform es page-ids/installation intro
 uniweb i18n init-freeform es records/article getting-started
 ```
 
 Creates a markdown file pre-populated with the source content, ready for translation. Also records a source hash for staleness detection.
+
+A page's translations sit at its route, not where its own files are: the homepage's directly under `pages/`, whatever its directory is called, and with no number that orders a directory or a section. A file anywhere else is read by no page, and `status --freeform` and the build name it with where it goes.
 
 A record is named by its directory under `records/`: one in `records/std/article/` is `records/std/article <name>`.
 
@@ -628,7 +632,7 @@ uniweb i18n prune --freeform --dry-run   # Preview what would be removed
 uniweb i18n prune --freeform             # Remove orphaned files
 ```
 
-Record translations (`records/…`) are never pruned. Neither are the translations of a page or section marked `hidden: true`: it's a draft, left out of the published site but still there.
+Record translations (`records/…`) are never pruned. Neither are the translations of a page or section marked `hidden: true`: it's a draft, left out of the published site but still there. Nor is a file no page has ever read, such as one kept under the homepage's directory: `status --freeform` names it, with where it goes.
 
 ---
 
