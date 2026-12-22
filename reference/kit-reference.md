@@ -1277,7 +1277,7 @@ It fills the nearest positioned ancestor, so place it inside an element with `po
 
 ### Render vs Prose
 
-`<Prose>` is `<Render>` inside a typography container: one walk over the same content, plus the `prose` classes that style what it emits. Both read the parsed sequence (`content.sequence`) — or parse the ProseMirror document they are given, or the block's — and both render every kind of element a section holds, tables, callouts, insets, icons and math included. Tagged data blocks are left out of both: a component reads them from `content.data`, or [draws them in place](#drawing-an-element-your-own-way).
+`<Prose>` is `<Render>` inside a typography container: one walk over the same content, plus the `prose` classes that style what it emits. Give either one the `content` a section receives, whole, and it draws what the author wrote in order (`content.sequence`); or a ProseMirror document, which it parses; or only the `block`, for the block's own content. Both render every kind of element a section holds, tables, callouts, insets, icons and math included. Tagged data blocks are left out of both: a component reads them from `content.data`, or [draws them in place](#drawing-an-element-your-own-way).
 
 | | `<Render>` | `<Prose>` |
 |---|---|---|
