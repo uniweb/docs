@@ -128,6 +128,59 @@ Use `isActiveOrAncestor` for parent nav items that should highlight when child p
 
 **Why `useActiveRoute` instead of `website.activePage`:** The hook reads from React Router's location, which updates synchronously during navigation. `website.activePage` is a property on a vanilla JS singleton — it's always correct but isn't reactive in the React sense, so it won't trigger re-renders on its own. The hook also delegates route comparison to `Website.isRouteActive()`, which handles normalization and base path, and accepts both page objects and strings without branching.
 
+### useSubroute, Subroutes and SubrouteLink
+
+A page's own addresses below it, on a page that says `subroutes: true`
+([Page Configuration](page-configuration.md#a-pages-own-addresses-subroutes)): every address below
+it that reaches no page below it is that page, and the rest of the address, its subroute, names a
+state its section draws.
+
+```jsx
+import { Subroutes, SubrouteLink, Text, useSubroute } from '@uniweb/kit'
+
+export default function Board({ content }) {
+  return (
+    <>
+      <nav>
+        <SubrouteLink to="/"><Text as="span" text={content.title} /></SubrouteLink>
+        <SubrouteLink to="/members"><Text as="span" text={content.items[0]?.title} /></SubrouteLink>
+      </nav>
+      <Subroutes
+        routes={{
+          '/': <Overview />,
+          '/members': Members,
+          '/members/:id': <Member words={content} />,
+        }}
+        notFound={<NoSuchScreen words={content} />}
+      />
+    </>
+  )
+}
+
+function Members() {
+  const { navigate } = useSubroute()
+  // …a list whose rows open a member: navigate(`/members/${member.uuid}`)
+}
+```
+
+- **`Subroutes`** draws the state whose pattern matches the subroute. A pattern is written in the
+  site's route syntax, from the page's own address: `:id` takes one segment, and a final `:path*`
+  takes the rest. A static pattern wins over one with a parameter, then the order you write them
+  in. What a pattern captures reaches the state as props (`<Member id="42" words={content} />`).
+  `notFound` shows for a subroute no pattern names, and a host that renders the visit's first view
+  answers that address as not found. The page's own address, `/`, never is.
+- **`useSubroute()`** gives `path`, the subroute (`/members/42`, decoded, without a trailing slash;
+  `/` at the page itself, and on a page that owns no path below it), `navigate(to, { replace })`,
+  and `href(to)`, the whole address with the site's base, for a copied link or `window.open`.
+- **`SubrouteLink`** is the site's own [`Link`](#link-component) to a subroute, marked
+  `aria-current="page"` on the one shown. It takes `Link`'s props.
+
+Write every `to` from the page's own address, a query or a fragment included. The page's route is
+added for you, in the reader's language, so the code works wherever the site puts the page; a
+subroute is never translated. The current query and fragment are `useRouting().useLocation()`'s.
+Add no router of your own: the site's router owns the address, and these give the page its part of
+it.
+
 ### usePageState / useWebsiteState
 
 Bridge observable state on `page` and `website` into React. `page.state` is scoped to the current page; `website.state` is site-wide. Both persist across SPA navigation and are readable from outside React (sibling components, non-React helpers).

@@ -51,12 +51,12 @@ Each kind of entry is a Model, written as a data schema: a course, a lesson, a s
 
 ### 4. Build the app
 
-The members' area and your admin area are one app: a section type that declares `app: true` in its `meta.js`, on a page that says `app: true` in its `page.yml`. That page answers every address below it, and the app shows each as one of its screens, which `AppRoutes` chooses ([The SDK § The app](./the-sdk.md#the-app-on-addresses-of-its-own)):
+The members' area and your admin area are one app: a section type that declares `subroutes: true` in its `meta.js`, on a page that says `subroutes: true` in its `page.yml` and so owns the path below it. Every address below that page is one of the app's screens, which kit's `Subroutes` chooses ([The SDK § The app](./the-sdk.md#the-app-on-its-pages-addresses)):
 
 ```jsx
-<AppRoutes
+<Subroutes
   routes={{ '/': <Courses />, '/courses/:id': <Course />, '/grading': <GradingQueue /> }}
-  fallback={<NoSuchScreen />}
+  notFound={<NoSuchScreen />}
 />
 ```
 

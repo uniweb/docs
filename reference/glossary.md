@@ -8,9 +8,6 @@ Quick reference for Uniweb terminology. Each entry links to the page where the c
 
 ---
 
-**App**
-A site's signed-in part: one section type that is a React application, declared `app: true` in its `meta.js`, on a page that says `app: true`. That page answers every address below it that no page below it answers, and the app shows them as its own screens, through the SDK's `AppRoutes`. Its params configure it, its content gives its words, and no author composes its parts. See [Building a Solution](../web-apps/building-a-solution.md).
-
 **Application Engine**
 Uniweb's backend for web apps: accounts and sign-in, roles and teams, entities with their owners and permissions, a store, an inbox and integrations. A site turns it on as its `backend` service (`backend: true` under `services:`), and on Uniweb hosting each one is a dedicated deployment with its own PostgreSQL database. Components reach it through the SDK. See [The Application Engine](../web-apps/the-application-engine.md).
 
@@ -118,6 +115,9 @@ A site that is also a web app: public pages for visitors, and an app with a memb
 
 **Solution Owner Console**
 The generic admin every solution gets with its Application Engine, where its owner sets what every solution has: roles and teams, the Stripe account, coupons, and integrations' addresses and keys. A solution's own admin screens are part of its foundation. See [The Application Engine](../web-apps/the-application-engine.md#going-live).
+
+**Subroute**
+The part of an address below a page that says `subroutes: true`, which names a state of that page rather than another page: on a board at `/board`, `/board/members/42` is the board's page at its subroute `/members/42`. Its section type draws each state with kit's `Subroutes`, and a site's signed-in part is one app on such a page. See [Page Configuration](./page-configuration.md#a-pages-own-addresses-subroutes).
 
 **Uniweb App**
 The browser side of a project, at [uniweb.app](https://uniweb.app): the visual editor and live CMS where authors edit the site, and where a site and its engine are published, managed and paid for. See [Deploying](../development/deploying.md).

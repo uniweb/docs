@@ -67,8 +67,8 @@ fetch:                          # …or the full fetch config (one or the other,
 # Analytics
 trackSections: true             # Override the site's `emit` for this page (true or false)
 
-# App
-app: true                       # The page of a web app: it answers every address below it
+# Its own addresses
+subroutes: true                 # The page owns the path below its address (see below)
 
 # SEO
 seo:
@@ -426,34 +426,46 @@ can instrument the five and leave the rest alone.
 It does nothing unless the site has a [`services.tracking`](site-configuration.md#tracking)
 destination. With none — the default — nothing is collected and nothing is sent.
 
-## A Web App's Page (`app`)
+## A Page's Own Addresses (`subroutes`)
 
-A site's signed-in part is one app: a section type that is a React application, on a page the site
-chooses. That page says so:
+An address has two parts: the site's, which names a page, and the page's, which is a state of that
+page. The query and the fragment are always the page's. A page that says `subroutes: true` owns the
+path below its own address too:
 
 ```yaml
 # pages/board/page.yml
 title: Board
-app: true
+subroutes: true
 ```
 
-The page then answers **every address below it that no page below it answers**, and the app on it
-shows them as its own screens: `/board/members/42` is the board page, whose app shows its
-`/members/42`. The app reads that address, and links to others, with `@uniweb/sdk`
-([The SDK § The app](../web-apps/the-sdk.md#the-app-on-addresses-of-its-own)).
+Every address below it that reaches no page below it is then this page, and the code on it draws
+the state the rest of the address names, its **subroute**: `/board/members/42` is the board's page,
+showing its `/members/42`. A members' area is one use; a document viewer showing a document's path,
+or a map showing a place, are others. Each address is a state of one page, which keeps its title,
+its head and its one entry in the sitemap. A page for each record is a
+[parametric page](dynamic-routes.md) instead.
 
-- A page below it keeps its own address: `pages/board/help/` is a page at `/board/help`.
-- The rest of an address is the app's, and is never translated: in French, with the page's route
-  translated to `/conseil`, the same screen is at `/fr/conseil/members/42`.
-- The page itself is the one prerendered: the app shows its first screen there, and the browser
-  shows the screen an address names.
-- On a static host, a direct visit to an address below the page gets the host's not-found answer,
-  whose page then shows the app, as it does for a [dynamic route](dynamic-routes.md).
-- A page that is one `.md` file says `app: true` in its frontmatter, beside its `type:`.
+- A page below it keeps its own address, and what is below that page is its own to own:
+  `pages/board/help/` is a page at `/board/help`, and `/board/help/x` is not found unless that page
+  says `subroutes: true` too.
+- A parametric page may own the path below it too: `/projects/7/files/a` is project 7's page,
+  showing its `/files/a`. A catch-all page (`[...path]`) owns none, since its parameter already
+  takes the rest.
+- A subroute is never translated: in French, with the page's route translated to `/conseil`, the
+  same state is at `/fr/conseil/members/42`.
+- On Uniweb hosting, the first view of a visit is the page at the address asked, in the state it
+  names. A subroute that names no state of the page is answered as not found; the page's own
+  address never is.
+- A static build writes each page at its own address only. On a static host, a direct visit to an
+  address below the page gets the host's not-found answer, whose page then shows the page in its
+  state, as it does for a [parametric page](dynamic-routes.md).
+- A page that is one `.md` file says `subroutes: true` in its frontmatter, beside its `type:`.
 
-The section type that is the app declares `app: true` in its `meta.js`
-([Component Metadata](component-metadata.md)), and a build notes an app's type on a page that
-doesn't say it.
+The section type that reads the subroute declares `subroutes: true` in its `meta.js`
+([Component Metadata](component-metadata.md)), and draws each state with kit's `Subroutes`
+([Kit Reference](kit-reference.md#usesubroute-subroutes-and-subroutelink)). A build notes such a
+type on a page that doesn't say `subroutes: true`, and a page that says it with no section reading
+it.
 
 
 ## Localized URLs

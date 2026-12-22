@@ -9,6 +9,10 @@ anything where each record needs its own URL. Uniweb calls these **parametric
 pages** (other frameworks call them dynamic routes): a page whose URL carries a
 parameter, and whose data that parameter narrows to one record.
 
+When the addresses below one page are states of that page instead, such as the screens of a
+members' area or the document a viewer shows, the page owns the path below it with
+`subroutes: true` ([A Page's Own Addresses](page-configuration.md#a-pages-own-addresses-subroutes)).
+
 ## Overview
 
 A folder named in brackets — `[slug]` — is a parametric page. It has a URL for each

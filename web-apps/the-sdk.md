@@ -66,80 +66,41 @@ covers both.
 
 ---
 
-## The app, on addresses of its own
+## The app, on its page's addresses
 
 A site's signed-in part is one app: one section type that is a React application, on a page the
-site chooses. Its params configure it, its content gives its name and its words, and its screens
-are your components. No author composes its parts.
-
-The type declares it, and its page says it:
-
-```js
-// src/sections/Board/meta.js
-export default { title: 'Board', app: true }
-```
-
-```yaml
-# pages/board/page.yml
-title: Board
-app: true
-```
-
-That page answers every address below it that no page below it answers, and the app shows them as
-its own screens: `/board/members/42` is the app's `/members/42`
-([Page Configuration](../reference/page-configuration.md#a-web-apps-page-app)). The SDK takes it
-from there:
+site chooses that owns the path below it (`subroutes: true`,
+[Page Configuration](../reference/page-configuration.md#a-pages-own-addresses-subroutes)). Its
+params configure it, its content gives its name and its words, and its screens are its states,
+drawn with kit's `Subroutes`
+([Kit Reference](../reference/kit-reference.md#usesubroute-subroutes-and-subroutelink)). No author
+composes its parts.
 
 ```jsx
-import { Text } from '@uniweb/kit'
-import { AppLink, AppRoutes, SignedIn, SignedOut, useAppRoute } from '@uniweb/sdk'
+import { Subroutes } from '@uniweb/kit'
+import { SignedIn, SignedOut } from '@uniweb/sdk'
 
 export default function Board({ content }) {
   return (
     <>
       <SignedOut><SignInForm words={content} /></SignedOut>
       <SignedIn>
-        <nav>
-          <AppLink to="/"><Text as="span" text={content.title} /></AppLink>
-          <AppLink to="/members"><Text as="span" text={content.items[0]?.title} /></AppLink>
-        </nav>
-        <AppRoutes
+        <Subroutes
           routes={{
             '/': <Overview />,
             '/members': Members,
             '/members/:id': <Member words={content} />,
           }}
-          fallback={<NoSuchScreen />}
         />
       </SignedIn>
     </>
   )
 }
-
-function Members() {
-  const { navigate } = useAppRoute()
-  // …a list whose rows open a member: navigate(`/members/${member.uuid}`)
-}
 ```
 
-- **`AppRoutes`** shows the screen whose pattern matches the app's address. A pattern is written in
-  the site's route syntax, from the app's root: `:id` takes one segment, and a final `:path*` takes
-  the rest. A static pattern wins over one with a parameter, then the order you write them in. What
-  a pattern captures reaches the screen as props (`<Member id="42" words={content} />`), and
-  `fallback` shows for an address no pattern matches.
-- **`useAppRoute()`** gives the app's `path` (`/members/42`, decoded, and `/` at the page itself),
-  `search`, `navigate(to, { replace })`, and `href(to)`, the full address for a copied link.
-- **`AppLink`** is the site's own link to an app address, marked `aria-current="page"` where it
-  names the screen shown.
-
-Write every address from the app's root. The page's own address is added for you, in the reader's
-language, so the app works wherever the site puts its page. The rest of an address is the app's,
-and is never translated. Add no router of your own: the site's router owns the address, and these
-give the app its part of it.
-
-A visit's first view is prerendered at the page's own address, with the signed-in parts loading,
-and the browser then shows the screen the address names. A page below the app's page keeps its own
-address, so a help page at `/board/help` stays a page the site's authors write.
+A visit's first view shows the signed-in parts loading, and the browser then draws them for the
+member. A page below the app's page keeps its own address, so a help page at `/board/help` stays a
+page the site's authors write.
 
 ---
 
