@@ -733,6 +733,8 @@ the mistake survive a first test.
 
 A container control (`type: group` with `children`) nests: its answers appear under its own key in `values` and `formData`, and paths are dotted throughout.
 
+**What a visitor typed stays while the control does.** The definition may be written in the component, or come from another hook as a new object on each render: one that says the same changes nothing. When it does change, a control nobody touched takes its new starting value, and one that went away takes its value with it. To start over for something else, such as another entry in the same form, give the component another `key`.
+
 | Option | |
 |---|---|
 | `block` | supplies section type / id and page id / label as submission context |
