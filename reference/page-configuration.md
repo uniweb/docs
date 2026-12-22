@@ -67,6 +67,9 @@ fetch:                          # …or the full fetch config (one or the other,
 # Analytics
 trackSections: true             # Override the site's `emit` for this page (true or false)
 
+# App
+app: true                       # The page of a web app: it answers every address below it
+
 # SEO
 seo:
   noindex: false
@@ -422,6 +425,35 @@ can instrument the five and leave the rest alone.
 
 It does nothing unless the site has a [`services.tracking`](site-configuration.md#tracking)
 destination. With none — the default — nothing is collected and nothing is sent.
+
+## A Web App's Page (`app`)
+
+A site's signed-in part is one app: a section type that is a React application, on a page the site
+chooses. That page says so:
+
+```yaml
+# pages/board/page.yml
+title: Board
+app: true
+```
+
+The page then answers **every address below it that no page below it answers**, and the app on it
+shows them as its own screens: `/board/members/42` is the board page, whose app shows its
+`/members/42`. The app reads that address, and links to others, with `@uniweb/sdk`
+([The SDK § The app](../web-apps/the-sdk.md#the-app-on-addresses-of-its-own)).
+
+- A page below it keeps its own address: `pages/board/help/` is a page at `/board/help`.
+- The rest of an address is the app's, and is never translated: in French, with the page's route
+  translated to `/conseil`, the same screen is at `/fr/conseil/members/42`.
+- The page itself is the one prerendered: the app shows its first screen there, and the browser
+  shows the screen an address names.
+- On a static host, a direct visit to an address below the page gets the host's not-found answer,
+  whose page then shows the app, as it does for a [dynamic route](dynamic-routes.md).
+- A page that is one `.md` file says `app: true` in its frontmatter, beside its `type:`.
+
+The section type that is the app declares `app: true` in its `meta.js`
+([Component Metadata](component-metadata.md)), and a build notes an app's type on a page that
+doesn't say it.
 
 
 ## Localized URLs

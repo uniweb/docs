@@ -8,6 +8,9 @@ Quick reference for Uniweb terminology. Each entry links to the page where the c
 
 ---
 
+**App**
+A site's signed-in part: one section type that is a React application, declared `app: true` in its `meta.js`, on a page that says `app: true`. That page answers every address below it that no page below it answers, and the app shows them as its own screens, through the SDK's `AppRoutes`. Its params configure it, its content gives its words, and no author composes its parts. See [Building a Solution](../web-apps/building-a-solution.md).
+
 **Application Engine**
 Uniweb's backend for web apps: accounts and sign-in, roles and teams, entities with their owners and permissions, a store, an inbox and integrations. A site turns it on as its `backend` service (`backend: true` under `services:`), and on Uniweb hosting each one is a dedicated deployment with its own PostgreSQL database. Components reach it through the SDK. See [The Application Engine](../web-apps/the-application-engine.md).
 
@@ -111,7 +114,7 @@ CSS variables (`--heading`, `--body`, `--section`, `--primary`, `--border`, etc.
 A Vite app containing markdown content, configuration, and pages. Lives in `site/` (or `sites/*/`, `*/site/`). Has `pages/`, `layout/`, `site.yml`, and `theme.yml`. This is where content authors work. The site's bootstrap is `entry.js` (a 6-line file calling `start()` from `@uniweb/runtime` — never edited by hand). See [Building with Uniweb](../development/building-with-uniweb.md).
 
 **Solution**
-A site that is also a web app: public pages for visitors, a members' area, an admin area of its own for the people who run it, and its Application Engine. See [Building a Solution](../web-apps/building-a-solution.md).
+A site that is also a web app: public pages for visitors, and an app with a members' area and an admin area of its own for the people who run it, on its Application Engine. See [Building a Solution](../web-apps/building-a-solution.md).
 
 **Solution Owner Console**
 The generic admin every solution gets with its Application Engine, where its owner sets what every solution has: roles and teams, the Stripe account, coupons, and integrations' addresses and keys. A solution's own admin screens are part of its foundation. See [The Application Engine](../web-apps/the-application-engine.md#going-live).

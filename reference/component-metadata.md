@@ -53,6 +53,7 @@ When `meta.js` is present:
 | `sticky` | No | `false` |
 | `inset` | No | `false` |
 | `area` | No | `false` |
+| `app` | No | `false` |
 | `children` | No | — |
 | `data` | No | — (the section receives no data of its own) |
 | `content` | No | — |
@@ -202,6 +203,7 @@ function Hero({ content, params, block, website }) {
 | `hidden` | boolean | If true, component is excluded from export entirely (internal helpers, not-yet-ready components) |
 | `inset` | boolean | If true, available for `@ComponentName` references in markdown |
 | `area` | string, string[] or boolean | The layout areas the component is meant for (`'header'`, a list, or `true` for any), so an editor leaves it out of a page's sections. See below |
+| `app` | boolean | If true, the section type is a site's web app, on a page that says `app: true` and answers the addresses below it, which the app shows as its own screens ([Page Configuration](page-configuration.md#a-web-apps-page-app)). A build notes it on a page that doesn't say so |
 
 #### Family
 

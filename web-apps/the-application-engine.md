@@ -37,7 +37,7 @@ A game engine gives a game its rendering, physics and input, so the people makin
 What you build is what makes the app yours:
 
 - **The types of your domain**, as data schemas: a course, a lesson, an enrollment. [The Entity Model](./the-entity-model.md) explains how to model them.
-- **The screens**, as section types in your foundation: the public pages, the members' area, and an admin area of your own for the people who run the app.
+- **The screens**, in your foundation: the public pages' section types, and the app, one section type whose screens are the members' area and an admin area of your own for the people who run it.
 - **The rules that are your domain's**, wherever they fit best ([below](#where-your-logic-runs)).
 
 You create no tables, write no SQL, run no migrations and write no API.

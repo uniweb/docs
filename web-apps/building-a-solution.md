@@ -1,10 +1,10 @@
 ---
-description: "A solution is a site that is also a web app: public pages, members' own pages and an admin area, in one foundation on the Application Engine."
+description: "A solution is a site that is also a web app: public pages, and an app for its members and the people who run it, in one foundation on the Application Engine."
 ---
 
 # Building a Solution
 
-A **solution** is a site that is also a web app. Visitors read its public pages. Its members sign in to pages of their own — a learner's courses, a client's orders — and the people who run it work in an admin area made for what it does. All of it is built in one foundation, on the site's own [Application Engine](./the-application-engine.md): the `backend` service under `services:`.
+A **solution** is a site that is also a web app. Visitors read its public pages. Its members sign in to an app of its own — a learner's courses, a client's orders — where the people who run it also work, in an admin area made for what it does. All of it is built in one foundation, on the site's own [Application Engine](./the-application-engine.md): the `backend` service under `services:`.
 
 You don't write the server. Accounts, sign-in, roles, each member's entries and who may read them, a store, an inbox, and integrations with other systems are already there in the engine. Your foundation declares what the app needs and draws every screen people use.
 
@@ -17,9 +17,11 @@ You don't write the server. Accounts, sign-in, roles, each member's entries and 
 | part | who uses it | what it is |
 |---|---|---|
 | **Public pages** | visitors, signed in or not | section types an author composes, as on any site; records the site shows; forms a visitor fills with no account |
-| **The members' area** | each kind of member: a learner, a client, an attendee | pages of section types no author composes, reading and writing the member's own entries through [`@uniweb/sdk`](https://www.npmjs.com/package/@uniweb/sdk) |
-| **Your admin area** | the people who run the solution: its instructors, its sales team, its staff | your section types too, branded, in the solution's own words |
+| **The members' area** | each kind of member: a learner, a client, an attendee | the screens of the site's app: one section type that is a React application, on a page whose addresses below it are its screens, reading and writing the member's own entries through [`@uniweb/sdk`](https://www.npmjs.com/package/@uniweb/sdk) |
+| **Your admin area** | the people who run the solution: its instructors, its sales team, its staff | the app's screens for them, branded, in the solution's own words |
 | **The Solution Owner Console** | the site's owner | the engine's own administration, the same for every solution |
+
+**The app is one section type, and nobody composes its parts.** Its params configure it, its content gives its name and its words, and its screens are your components, each at an address of its own below the app's page. An author places the app on a page and writes its words; a screen is never a section type or a page of its own.
 
 **Your admin area is the solution's; the Solution Owner Console is every solution's.** Build an admin area that speaks your solution's language and does its work: a course's roster and grading, a dealership's inventory and requests. Leave to the console what every solution has, done the same way for all of them: the site's payment account, the teams and who is in them, roles, an integration's address and keys, the store's offerings and coupons, with the types your solution sells listed first (`store.sells` in [`blueprint.yml`](../reference/blueprint.md#what-the-solution-sells)). A member the console admits reaches it from your site through its Admin link (`adminHref` from `useSession()`).
 
@@ -29,7 +31,7 @@ You don't write the server. Accounts, sign-in, roles, each member's entries and 
 
 ### 1. Name the roles
 
-Start from the people, not the pages. Who comes to the site, and what does each one do? A course platform has visitors, learners, instructors and the owner; a dealership has shoppers, sales and service staff. List the pages each role needs, the ones it grows into included: a member's profile and settings, and the page a mailed link lands on.
+Start from the people, not the pages. Who comes to the site, and what does each one do? A course platform has visitors, learners, instructors and the owner; a dealership has shoppers, sales and service staff. List the screens each role needs, the ones it grows into included: a member's profile and settings, and where a mailed link lands.
 
 ### 2. Model the types, with their rules
 
@@ -47,9 +49,18 @@ Each kind of entry is a Model, written as a data schema: a course, a lesson, a s
 
 **Every type starts closed**: only the account that runs the site adds entries of it. Open the types that need opening — the ones members create, and the ones a team keeps — and leave closed what only the owner writes. The blueprint applies once, when the engine starts; after that, the owner changes these settings in the Solution Owner Console.
 
-### 4. Build the members' area and your admin area
+### 4. Build the app
 
-Both are section types that read and write through `@uniweb/sdk`:
+The members' area and your admin area are one app: a section type that declares `app: true` in its `meta.js`, on a page that says `app: true` in its `page.yml`. That page answers every address below it, and the app shows each as one of its screens, which `AppRoutes` chooses ([The SDK § The app](./the-sdk.md#the-app-on-addresses-of-its-own)):
+
+```jsx
+<AppRoutes
+  routes={{ '/': <Courses />, '/courses/:id': <Course />, '/grading': <GradingQueue /> }}
+  fallback={<NoSuchScreen />}
+/>
+```
+
+Its screens read and write through `@uniweb/sdk`:
 
 - **The session:** `useSession`, sign-in and sign-up (`useSignIn`, `useSignUp`), through a provider the owner offers too (`useSignIn`'s `withProvider`), and the links the engine mails (`useMailedLink`).
 - **Entries:** `useEntities` lists them, and finds those whose summary holds a member's words (`words`); `useEntity` reads one, and `useEntityWriter` writes it.
@@ -82,7 +93,7 @@ An integration moves entries of a type to or from another system, through one of
 
 ### 8. Work on your machine
 
-Build against the real engine from the start. The engine's Developer Edition runs it on your machine: `uniweb create` sets one up for a site that asks for `backend` and has a blueprint, and `uniweb dev` sends it your blueprint and types and serves your site against it, so every type is closed until the blueprint opens it, each entry is its owner's, and `append_only` holds, as in production. Walk each role's pages with an account in that role, and check that each can do what it must. `uniweb dev --published` runs your working copy against a published site ([Testing a Web App Locally](./testing-locally.md)).
+Build against the real engine from the start. The engine's Developer Edition runs it on your machine: `uniweb create` sets one up for a site that asks for `backend` and has a blueprint, and `uniweb dev` sends it your blueprint and types and serves your site against it, so every type is closed until the blueprint opens it, each entry is its owner's, and `append_only` holds, as in production. Walk each role's screens with an account in that role, and check that each can do what it must. `uniweb dev --published` runs your working copy against a published site ([Testing a Web App Locally](./testing-locally.md)).
 
 ### 9. Publish, and hand over
 
