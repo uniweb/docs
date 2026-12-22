@@ -340,23 +340,23 @@ A git submodule or a clone inside the workspace works the same way, as a package
 A library can also be a package someone published for any foundation to use, with section types ready to offer. Install it in the foundation that will offer them, as any dependency, then name each type you want:
 
 ```bash
-pnpm --filter classic add @acme/sections            # with npm: npm install @acme/sections -w classic
-uniweb add section Hero --library @acme/sections
+pnpm --filter classic add @acme/components          # with npm: npm install @acme/components -w classic
+uniweb add section Hero --library @acme/components
 ```
 
-The second command writes the two files that [pass the type on](#section-types), in the foundation's own `sections/Hero/`, and the first time it also adds `@import "@acme/sections/styles.css";` to the foundation's `styles.css`. Authors see the types the foundation passes on, and only those types' code reaches a site. The stylesheet has Tailwind read the whole library, so the foundation's CSS holds the classes of every type in it, offered or not.
+The second command writes the two files that [pass the type on](#section-types), in the foundation's own `sections/Hero/`, and the first time it also adds `@import "@acme/components/styles.css";` to the foundation's `styles.css`. Authors see the types the foundation passes on, and only those types' code reaches a site. The stylesheet has Tailwind read the whole library, so the foundation's CSS holds the classes of every type in it, offered or not.
 
 - **To see what it has**, name a type it doesn't: the command writes nothing, and lists its section types.
 - **To offer a type in another foundation**, add `--foundation docs`. A foundation that doesn't depend on the library yet is given the dependency.
 - **To offer a type differently**, replace the foundation's `meta.js` for it with one of its own, with the title, params and presets you want. Its `index.jsx` goes on passing the component on.
 - **To change its look**, set the theme, and declare the foundation vars its README names in your `main.js`, so that each site can set them too.
-- **To update it**, update the package as any other: `pnpm --filter classic update @acme/sections`. Until then nothing of it changes, and the next build after it rebuilds the foundation. A hosted site gets the update as it gets any change to a library ([above](#how-a-change-reaches-a-site)).
+- **To update it**, update the package as any other: `pnpm --filter classic update @acme/components`. Until then nothing of it changes, and the next build after it rebuilds the foundation. A hosted site gets the update as it gets any change to a library ([above](#how-a-change-reaches-a-site)).
 
 The installed files are the package's, so don't edit them: an update replaces them. When a type needs more than its own `meta.js`, write it in the foundation.
 
 ### Publishing one
 
-A library that `uniweb add library` made is nearly a package anyone can install. In its `package.json`, take out `"private": true` and give it a name you can publish under, such as `@acme/sections`. Then check what a foundation that installs it relies on:
+A library that `uniweb add library` made is nearly a package anyone can install. In its `package.json`, take out `"private": true` and give it a name you can publish under, such as `@acme/components`. Then check what a foundation that installs it relies on:
 
 - **The source, as you wrote it.** Each foundation's build compiles the `.jsx` files with its own. If `package.json` has a `files` list, it includes `styles.css` and every folder the code is in.
 - **`"./styles.css"` in `exports`**, and the `@source` in that file which reads the library's own folder. Its classes reach a foundation through it, and it is how a build knows to say so when a foundation doesn't import it.

@@ -314,7 +314,7 @@ package. Name a type it doesn't have, and the command lists those it does. See
 ```bash
 uniweb add section Banner --library ui                    # in ui, offered by each foundation that uses it
 uniweb add section Banner --library ui --foundation docs  # offered by one more
-uniweb add section Hero --library @acme/sections          # one an installed library has
+uniweb add section Hero --library @acme/components        # one an installed library has
 ```
 
 ### Version Options
