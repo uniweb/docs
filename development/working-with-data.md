@@ -25,7 +25,7 @@ site/
     │   └── 3-from-the-field.md
     └── blog/
         ├── page.yml
-        ├── 1-list.md
+        ├── list.md
         └── [slug]/
             ├── 1-article.md
             └── 2-more.md
@@ -68,7 +68,7 @@ query: articles
 ```
 
 ```markdown
-<!-- pages/blog/1-list.md -->
+<!-- pages/blog/list.md -->
 ---
 type: ArticleList
 ---

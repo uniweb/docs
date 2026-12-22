@@ -430,9 +430,9 @@ site/
 └── pages/
     └── blog/
         ├── page.yml       # query: articles
-        ├── 1-list.md      # type: ArticleList
+        ├── list.md        # type: ArticleList
         └── [slug]/
-            └── 1-article.md  # type: Article
+            └── article.md  # type: Article
 ```
 
 ```yaml

@@ -100,9 +100,9 @@ For each key a section's component declares, the most specific level fills it fi
 ```text
 pages/blog/
 ├── page.yml          # query: articles
-├── 1-list.md         # type: ArticleList — every article
+├── list.md           # type: ArticleList — every article
 └── [slug]/
-    └── 1-article.md  # type: Article — the article the URL names
+    └── article.md    # type: Article — the article the URL names
 ```
 
 A page with no sections of its own passes its fetch to its child pages too, but it has nothing to show: visiting it takes a visitor to its first child with content. Put a list's sections in the page that names the query, as above.

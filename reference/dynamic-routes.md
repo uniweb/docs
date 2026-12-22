@@ -23,7 +23,7 @@ its **parent** page names ([which query the URL names](#which-query-the-url-name
 pages/
 └── articles/
     ├── page.yml              # query: articles
-    ├── 1-list.md             # the list, at /articles
+    ├── list.md               # the list, at /articles
     └── [slug]/               # the parametric page → /articles/getting-started, …
         ├── 1-article.md
         └── 2-related.md
@@ -108,7 +108,7 @@ query: articles       # reaches this page's sections and its child pages', [slug
 ```
 
 ```markdown
-<!-- pages/articles/1-list.md -->
+<!-- pages/articles/list.md -->
 ---
 type: ArticleList
 ---
@@ -317,12 +317,12 @@ and its sections receive that record.
 ```text
 pages/members/
 ├── page.yml              # query: members — the route query of [slug]/ and of cv/
-├── 1-list.md
+├── list.md
 └── [slug]/
-    ├── 1-profile.md      # /members/alice     — the members record is Alice
+    ├── profile.md        # /members/alice     — the members record is Alice
     └── cv/
         ├── page.yml      # query: publications — cv/'s own data, under its own key
-        └── 1-cv.md       # /members/alice/cv  — the members record is Alice again
+        └── cv.md         # /members/alice/cv  — the members record is Alice again
 ```
 
 A query the nested page names itself is delivered under its own key and changes
@@ -583,9 +583,9 @@ is parsed.
 ```text
 pages/blog/
 ├── page.yml          # query: posts
-├── 1-posts.md
+├── posts.md
 └── [...path]/        # → /blog/my-post, /blog/rust/my-post, /blog/rust/2025/my-post
-    └── 1-post.md
+    └── post.md
 ```
 
 The capture is split into three standard variables a query can reference — the
@@ -648,7 +648,7 @@ the first one is used. Bind `:dir` to `scope` when the branch should decide whic
 # Blog
 pages/blog/
 ├── page.yml          # query: articles
-├── 1-list.md         # type: ArticleList → /blog
+├── list.md           # type: ArticleList → /blog
 └── [slug]/
     ├── 1-article.md  # type: Article     → /blog/<slug>
     └── 2-related.md  # type: RelatedArticles, fetch: { query: articles, current: exclude, limit: 3 }
@@ -656,18 +656,18 @@ pages/blog/
 # Team directory
 pages/team/
 ├── page.yml          # query: team
-├── 1-overview.md     # type: TeamGrid
+├── overview.md       # type: TeamGrid
 └── [username]/
-    └── 1-profile.md  # type: PersonProfile
+    └── profile.md    # type: PersonProfile
 
 # A member's page, and a page under it about the same member
 pages/members/
 ├── page.yml          # query: members
-├── 1-list.md
+├── list.md
 └── [slug]/
-    ├── 1-profile.md  # /members/<slug>
+    ├── profile.md    # /members/<slug>
     └── cv/
-        └── 1-cv.md   # /members/<slug>/cv
+        └── cv.md     # /members/<slug>/cv
 ```
 
 ---
