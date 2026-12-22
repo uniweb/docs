@@ -1748,7 +1748,7 @@ Preview the clone with [`uniweb dev`](#uniweb-dev), which asks the backend which
 | Option | Description |
 |--------|-------------|
 | `<name>` / `.` | New workspace named `<name>`, or `.` for in-place / the current workspace |
-| `--path <dir>` | Place the site under `<dir>/` (segregated layout) |
+| `--path <dir>` | A parent folder: the site goes in `<dir>/<name>`, or in `<dir>` itself when no name is given (segregated layout) |
 | `--project <dir>` | Co-locate as `<dir>/site`. Takes no name: with `<name>` as well, clone stops and names `<dir>/sites/<name>` |
 | `--no-records` | Pull pages only; skip records |
 | `--no-git` | Don't start a git repository for the new project |
