@@ -55,7 +55,7 @@ Uniweb keeps the single project and leaves out the server code. The public pages
 | | full-stack framework | Uniweb |
 | --- | --- | --- |
 | Back end | models, migrations, routes and access checks you write | data schemas and a blueprint; the engine does the rest |
-| Front end | server templates, or a front-end framework added on top | React section types, for the public pages and the members' screens alike |
+| Front end | server templates, or a front-end framework added on top | React: section types for the public pages, and an app of your own for the members |
 | Page editing | a CMS you add | Uniweb App, on the section types you built |
 | Servers | yours, or a host's | none of yours: Uniweb hosting and the engine run the site |
 

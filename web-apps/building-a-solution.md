@@ -54,11 +54,14 @@ Each kind of entry is a Model, written as a data schema: a course, a lesson, a s
 The members' area and your admin area are one app: a section type that declares `subroutes: true` in its `meta.js`, on a page that says `subroutes: true` in its `page.yml` and so owns the path below it. Every address below that page is one of the app's screens, which kit's `Subroutes` chooses ([The SDK § The app](./the-sdk.md#the-app-on-its-pages-addresses)):
 
 ```jsx
+// app/App.jsx
 <Subroutes
   routes={{ '/': <Courses />, '/courses/:id': <Course />, '/grading': <GradingQueue /> }}
   notFound={<NoSuchScreen />}
 />
 ```
+
+Keep the section type small. It reads what the author wrote and hands it, as ordinary props, to an `App` component of yours. What is behind that component is a React application in a folder of its own, which knows nothing of sections. The section imports it on demand, so your public pages don't carry it.
 
 Its screens read and write through `@uniweb/sdk`:
 
@@ -68,7 +71,7 @@ Its screens read and write through `@uniweb/sdk`:
 - **Units:** a unit's administrator staffs it, says who reads or edits a type's entries in it, and archives it when its use ends, a course at the end of its term (`useUnitStaff`, `useUnitEntryGrants`). The people they invite answer in `useInvitations`.
 - **Acting for the solution:** an administrator acts through their role only after confirming it is them (`useElevation`). Draw your admin area's controls from what each entry says the viewer may do, since the engine decides.
 
-Ask whether the site has an engine before drawing any of it: `isBackendEnabled()` from `@uniweb/kit`. The same foundation then also serves a site without one, and what needs the engine draws nothing there.
+Ask whether the site has an engine before drawing any of it: `isBackendEnabled()` from `@uniweb/kit`. The same foundation then also serves a site without one, where what needs the engine draws nothing, and the app's own page says that signing in isn't open.
 
 ### 5. If it sells
 
@@ -105,22 +108,25 @@ Then the owner sets up what is theirs, in the Solution Owner Console: their paym
 
 ## Where to start
 
-Start a solution the way you start any site, from the `starter` template, and add the engine when you reach step 3:
+Start from the `app` template, a small solution that works: a repair workshop's site, whose members send in repairs and follow them, and whose staff answer them. It has the roles, the types, the blueprint, the app and an engine on your machine, so you replace its subject with yours one step at a time, with something that runs all along:
 
 ```bash
-uniweb create my-solution
+npx uniweb@latest create my-solution --template app
 ```
 
-To read a working one first, the `conference` template is an event site that is also an app: a programme the organiser keeps, which every member reads, and the attendance each attendee keeps for themselves. It comes with `services.backend` and a blueprint already wired.
+[The App Template](./the-app-template.md) walks through it, and says how to add the app to a site you already have.
+
+The `conference` template is another one to read. Its members have no area of their own: what they do is on the public pages. An attendee marks the sessions they attend on the programme every visitor reads, and the organiser edits it in place.
 
 ```bash
-uniweb create my-event --template conference
+npx uniweb@latest create my-event --template conference
 ```
 
 ---
 
 ## See also
 
+- [The App Template](./the-app-template.md): a small solution to start from, and how its code is put together
 - [The Application Engine](./the-application-engine.md): what the engine gives a site, and where your logic runs
 - [The Entity Model](./the-entity-model.md): how to model a domain with Models and entities
 - [The SDK](./the-sdk.md): `@uniweb/sdk`, and the habits a component needs

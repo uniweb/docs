@@ -59,8 +59,9 @@ under `services:` — and asks your host to leave its own off.
 ## Building before anything is live
 
 You build against a real engine from the first screen. The engine's Developer Edition runs the full
-engine on your machine: `uniweb create --template <a solution template>` sets one up for the
-project, and `uniweb dev` serves your site against it. `uniweb dev --published` runs your working
+engine on your machine: `uniweb create` sets one up for a project made from a web app's template,
+such as [`app`](./the-app-template.md), `uniweb engine setup` for one you have, and `uniweb dev`
+serves your site against it. `uniweb dev --published` runs your working
 copy against a published site's own engine. [Testing a Web App Locally](./testing-locally.md)
 covers both.
 
@@ -76,20 +77,42 @@ drawn with kit's `Subroutes`
 ([Kit Reference](../reference/kit-reference.md#usesubroute-subroutes-and-subroutelink)). No author
 composes its parts.
 
+The section type is what an author sees of it. It reads what they wrote, and hands it to the app as
+ordinary props:
+
 ```jsx
-import { Subroutes } from '@uniweb/kit'
-import { SignedIn, SignedOut } from '@uniweb/sdk'
+// sections/Board/index.jsx
+import { Suspense } from 'react'
+import { onDemand } from '../../app/parts/onDemand.jsx'
+
+const App = onDemand(() => import('../../app/App.jsx'))
 
 export default function Board({ content }) {
   return (
+    <Suspense fallback={<Waiting />}>
+      <App title={content.title} words={content.data.words} />
+    </Suspense>
+  )
+}
+```
+
+The app is a React application, in plain components that know nothing of sections:
+
+```jsx
+// app/App.jsx
+import { Subroutes } from '@uniweb/kit'
+import { SignedIn, SignedOut } from '@uniweb/sdk'
+
+export default function App({ title, words }) {
+  return (
     <>
-      <SignedOut><SignInForm words={content} /></SignedOut>
+      <SignedOut><SignInForm title={title} words={words} /></SignedOut>
       <SignedIn>
         <Subroutes
           routes={{
             '/': <Overview />,
             '/members': Members,
-            '/members/:id': <Member words={content} />,
+            '/members/:id': <Member words={words} />,
           }}
         />
       </SignedIn>
@@ -98,9 +121,14 @@ export default function Board({ content }) {
 }
 ```
 
-A visit's first view shows the signed-in parts loading, and the browser then draws them for the
-member. A page below the app's page keeps its own address, so a help page at `/board/help` stays a
-page the site's authors write.
+`onDemand` is a few lines of yours around React's `lazy`
+([Loading a component on demand](../development/component-patterns.md#loading-a-component-on-demand)).
+It keeps the app out of your public pages: the browser fetches it when someone opens the app's page.
+[The App Template](./the-app-template.md) is a whole app built this way, to start from.
+
+A visit's first view shows the app loading, and the browser then draws it for whoever is there. A
+page below the app's page keeps its own address, so a help page at `/board/help` stays a page the
+site's authors write.
 
 ---
 
@@ -260,6 +288,10 @@ Remove `backend` from `services:` and the site still works. `isBackendEnabled()`
 visitor has no stake in which services the operator set up, and *"sign-in is unavailable"*
 reads like a breakage when it is simply a feature this site does not have.
 
+**The app's own page is the exception.** Nothing else is on it, so whoever follows a link there
+would find it empty. Show the page's title and text, and a line that says signing in isn't open, in
+words the page can change.
+
 This is what lets one foundation serve a marketing site and a members' portal without a flag:
 the components that need a session are simply not rendered on the site that has none.
 
@@ -267,6 +299,7 @@ the components that need a session are simply not rendered on the site that has 
 
 ## See also
 
+- [The App Template](./the-app-template.md) — a working web app to start from, and how its code is put together
 - [The Application Engine](./the-application-engine.md) — what the engine gives a site, and where your logic runs
 - [Building a Solution](./building-a-solution.md) — the parts of a site that is also an app, step by step
 - [An Agent for Your Members](./an-agent-for-members.md) — the site's agent, with your foundation's tools

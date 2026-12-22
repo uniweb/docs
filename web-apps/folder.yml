@@ -2,6 +2,7 @@ title: Web Apps
 description: "Web apps on Uniweb: the Application Engine, its entity model, the SDK, @uniweb/sdk, and building and testing a solution."
 pages:
   - the-application-engine
+  - the-app-template
   - the-entity-model
   - building-a-solution
   - the-sdk

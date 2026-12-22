@@ -34,7 +34,7 @@ A site turns each one on when it needs it, often with a single entry in its sett
 
 When a site needs members, it doesn't become a second project. The same site, on the same domain, serves its public pages to everyone, and their own pages to members who sign in: their orders, their courses, their bookings. The same code draws both, and the Application Engine behind it keeps accounts, data and permissions, so nobody writes a backend.
 
-The two sides are made differently. The public pages, with their static and dynamic content, are composed from the site's section types by whoever edits the site. The members' pages are designed and built by the developer, like the screens of any React app, and nobody composes them; the SDK does the work every web app repeats, from sign-in to reading and writing each member's data. Even so, the words on those screens, such as a heading, can stay content, edited and translated like the rest.
+The two sides are made differently. The public pages, with their static and dynamic content, are composed from the site's section types by whoever edits the site. The members' side is one React application, designed and built by the developer, on a page of the site, and nobody composes its screens; the SDK does the work every web app repeats, from sign-in to reading and writing each member's data. Even so, the words on those screens, such as a heading, can stay content, edited and translated like the rest.
 
 ## One platform, so its parts work together
 

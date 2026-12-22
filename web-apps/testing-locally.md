@@ -22,17 +22,17 @@ The Developer Edition is the Application Engine's edition for your machine: the 
 There are two steps, and the CLI runs them both:
 
 ```bash
-uniweb create my-app --template <a solution template>   # the project, and its engine, started
+uniweb create my-app --template app   # the project, and its engine, started
 cd my-app && npm install
-uniweb dev                                              # registers your data schemas on the engine, and runs the site against it
+uniweb dev                            # registers your data schemas on the engine, and runs the site against it
 ```
 
-`create` sees that the template's site asks for a `backend` service and has a `blueprint.yml`, and gives the project its engine:
+[`app`](./the-app-template.md) is a working web app to start from. `create` sees that the template's site asks for a `backend` service and has a `blueprint.yml`, and gives the project its engine:
 1. It picks what runs the engine: Apple's `container` where it runs, otherwise Docker (`--container docker` or `--container apple` on `uniweb engine setup` chooses). Then it signs you in to Uniweb in your browser if you aren't. The engine is made under your handle. If your account hasn't accepted the engine's licence, the CLI shows it to you and asks. Run by an AI agent, the CLI accepts nothing for you: the agent shows you `uniweb engine licence` and, with your yes, runs `uniweb engine licence --accept <version>`. It also gets the engine's check-in from your account: the engine checks in with Uniweb each time it starts and about once a day, and keeps working offline in between for as long as its lease runs. At each check-in it takes your account's organizations on Uniweb, so your foundation's types register on it under the names they will have live, such as `@acme/course`. `uniweb engine status` lists the ones it holds. A foundation registers there under its own scope, as when you publish: your handle, or an organization your account belongs to on Uniweb. An organization you join later reaches the engine at its next check-in, so restart it with `uniweb engine stop` and `uniweb engine start`.
 2. It starts the engine. The CLI stays signed in to Uniweb, where you publish. On macOS, your machine reaches an engine in Apple's `container` only once Apple's container is allowed in System Settings → Privacy & Security → Local Network; if the engine never answers, allow it there, then run `container system stop` and `container system start`.
 3. It names the engine in your site's `$devBackend` (see below).
 
-The engine prints where its Solution Owner Console is and how to sign in to it as the engine's owner, to set what the owner of a live engine sets. To add the engine to a project you already have, run `uniweb engine setup` in it.
+The engine prints where its Solution Owner Console is and how to sign in to it as the engine's owner, to set what the owner of a live engine sets. That sign-in holds on your site too, at the `localhost` address `uniweb dev` prints, so it is also how you see the app as the people who run it do. To add the engine to a project you already have, run `uniweb engine setup` in it.
 
 While the engine can't serve, say a licence it needs isn't accepted yet or it has been offline past its lease, it serves nothing, and its data is untouched. `uniweb dev`, `uniweb engine start` and `uniweb engine status` say why and what to do. When a newer engine release is offered, they say so too, and nothing changes until you run `uniweb engine update`. It moves the engine to that release, keeping its data when the new release opens it, and asks before wiping the data when it doesn't.
 
@@ -64,7 +64,7 @@ $devBackend:                             # in `uniweb dev`, the engine on your m
 
 **Compute functions.** When an integration calls one of your [compute functions](./compute-functions.md), the engine asks a runner for it, and `uniweb dev` is that runner. The engine was given its address at setup: a port of its own on `127.0.0.1`, which an engine in Docker reaches, or, in Apple's `container`, on its network's gateway address, the only address of your machine a container reaches there. Each call runs the function from your working copy, so an edit answers the next call with nothing registered again. It runs under the same rules as `uniweb compute run`. A call that takes more CPU than the platform allows is refused, as the platform refuses it. The runner checks that each call is signed with the engine's own key, which it reads again after `uniweb engine reset`.
 
-When `$devBackend` names no engine on your machine, as in a project cloned from someone else's, `uniweb dev` says so as it starts: `uniweb engine setup` gives the project an engine of its own.
+When the project has no engine on your machine, as when you cloned it from someone else's or created it with `--no-engine`, `uniweb dev` says so as it starts, and the site runs without what needs one. `uniweb engine setup` gives the project an engine of its own.
 
 ---
 
@@ -89,6 +89,7 @@ Under `--published`, `uniweb dev` sends your foundation's own types in full, `@/
 
 ## See also
 
+- [The App Template](./the-app-template.md): a web app to try all of this on
 - [The Application Engine](./the-application-engine.md): what the engine gives a site
 - [The SDK](./the-sdk.md): `@uniweb/sdk`, and the habits a component needs
 - [Blueprint](../reference/blueprint.md): how a site's engine starts

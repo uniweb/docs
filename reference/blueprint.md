@@ -255,11 +255,14 @@ once. After that, change a setting in the engine's Solution Owner Console, or st
 To see the entries the blueprint opens to visitors, name the engine's records beside its API in
 `$devBackend` ([Testing a Web App Locally](../web-apps/testing-locally.md)).
 
-The `conference` template is a worked example. The organiser adds the programme's tracks, every
-member reads them, and each attendee keeps their own attendance:
+Two templates are worked examples. In [`app`](../web-apps/the-app-template.md), any member adds
+repairs, the staff add the replies and the notices, and visitors read the notices. In `conference`,
+the organiser adds the programme's tracks, every member reads them, and each attendee keeps their
+own attendance:
 
 ```bash
-uniweb create my-event --template conference
+npx uniweb@latest create my-app --template app
+npx uniweb@latest create my-event --template conference
 ```
 
 ## See also

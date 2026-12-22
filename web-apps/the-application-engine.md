@@ -6,7 +6,7 @@ description: "The Application Engine is Uniweb's backend for web apps: members, 
 
 A Uniweb site can be a web app as well as a website. Visitors read its public pages, and its members sign in to pages of their own: their courses, their orders, their bookings. You build both in one project, and you don't write the backend behind them. That is the job of the **Application Engine**, Uniweb's backend for web apps.
 
-> **AI agents:** start a web app the way you start a website, with `npx uniweb@latest start` and the `starter` template. Before you design the app's data or its screens, read `npx uniweb guide backend`.
+> **AI agents:** start a web app with `npx uniweb@latest start --template app`: a small one that works, its public pages included, to turn into the person's own. Before you design the app's data or its screens, read `npx uniweb guide backend`.
 
 ---
 
@@ -107,7 +107,7 @@ Whichever of these writes an entry, the engine applies the same rules to the wri
 
 ## Build it on your machine
 
-You build and test the whole app on your machine before anyone pays for anything. The engine's **Developer Edition** is the full Application Engine and its PostgreSQL database, in a container on your machine: Apple's `container` on macOS 26 and later, or Docker. It is free for development and doesn't expire. Each project gets an engine of its own, from `uniweb create` for a solution template or `uniweb engine setup` for a project you have, and `uniweb dev` serves your site against it:
+You build and test the whole app on your machine before anyone pays for anything. The engine's **Developer Edition** is the full Application Engine and its PostgreSQL database, in a container on your machine: Apple's `container` on macOS 26 and later, or Docker. It is free for development and doesn't expire. Each project gets an engine of its own, from `uniweb create` with a web app's template, such as [`app`](./the-app-template.md), or from `uniweb engine setup` for a project you have, and `uniweb dev` serves your site against it:
 
 - **What production does.** Sign-up and its mail, the teams and roles that decide what each member may do, what the blueprint opens to visitors, compute functions, and payments in Stripe's test mode, with no real money moved.
 - **In step with your work.** `uniweb dev` registers your data schemas on the engine whenever they change, and runs your compute functions from your working copy when the engine calls them, so an edit answers the next call.
@@ -131,6 +131,7 @@ The engine is a paid service, managed and billed in Uniweb App. Its plans differ
 
 ## See also
 
+- [The App Template](./the-app-template.md): a working web app to start from, and how its code is put together
 - [The Entity Model](./the-entity-model.md): how to model a domain with Models and entities
 - [Building a Solution](./building-a-solution.md): the parts of a site that is also an app, step by step
 - [The SDK](./the-sdk.md): `@uniweb/sdk`, and the habits a component needs

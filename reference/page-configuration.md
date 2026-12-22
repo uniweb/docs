@@ -455,7 +455,9 @@ its head and its one entry in the sitemap. A page for each record is a
   same state is at `/fr/conseil/members/42`.
 - On Uniweb hosting, the first view of a visit is the page at the address asked, in the state it
   names. A subroute that names no state of the page is answered as not found; the page's own
-  address never is.
+  address never is. Only a first view that draws the page's states can say so. An app behind a
+  sign-in, or [loaded on demand](../development/component-patterns.md#loading-a-component-on-demand),
+  draws them in the browser, so every address below its page is answered as found.
 - A static build writes each page at its own address only. On a static host, a direct visit to an
   address below the page gets the host's not-found answer, whose page then shows the page in its
   state, as it does for a [parametric page](dynamic-routes.md).

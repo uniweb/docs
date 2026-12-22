@@ -168,7 +168,8 @@ function Members() {
   takes the rest. A static pattern wins over one with a parameter, then the order you write them
   in. What a pattern captures reaches the state as props (`<Member id="42" words={content} />`).
   `notFound` shows for a subroute no pattern names, and a host that renders the visit's first view
-  answers that address as not found. The page's own address, `/`, never is.
+  answers that address as not found. The page's own address, `/`, never is, and neither is any
+  address of a page whose first view doesn't draw its `Subroutes`, such as an app behind a sign-in.
 - **`useSubroute()`** gives `path`, the subroute (`/members/42`, decoded, without a trailing slash;
   `/` at the page itself, and on a page that owns no path below it), `navigate(to, { replace })`,
   and `href(to)`, the whole address with the site's base, for a copied link or `window.open`.

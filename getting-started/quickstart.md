@@ -28,7 +28,7 @@ Start with `npx uniweb@latest start`
 I want to build: [describe your website or web app]
 ```
 
-Describe it as you would to a person: who it is for, what it should say or do, which pages you have in mind, and who signs in, if anyone. Your agent starts from `starter`, the default, for a website and a web app alike, and when what you describe needs members, it turns on the site's [Application Engine](../web-apps/the-application-engine.md) as it builds. To start from one of the [templates](templates.md) instead, name it in the command: `npx uniweb@latest start --template blog`.
+Describe it as you would to a person: who it is for, what it should say or do, which pages you have in mind, and who signs in, if anyone. Your agent starts a website from `starter`, the default, and a web app, where people sign in, from [`app`](../web-apps/the-app-template.md), a small one that works. A website can become a web app later: your agent then turns on the site's [Application Engine](../web-apps/the-application-engine.md) and adds the app to it. To start from another of the [templates](templates.md), name it in the command: `npx uniweb@latest start --template blog`.
 
 ### What happens next
 

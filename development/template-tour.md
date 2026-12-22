@@ -135,6 +135,26 @@ Its section types know how to render data, not where it comes from. Swap the que
 
 ---
 
+## app — A Web App
+
+A repair workshop's site and the app its members sign in to, in one project. Visitors read the public pages, members send in repairs and follow them, and the staff answer them and write the notices everyone reads. It runs on an [Application Engine](../web-apps/the-application-engine.md) of its own, on your machine.
+
+### What to study here
+
+**An app behind one section type.** `MembersArea` is the whole app as an author sees it: a title, a few words and a page to be on. It hands them to `app/App.jsx` as ordinary props, and behind that is a React application with no section types in it. The page says `subroutes: true`, so each of the app's screens has an address below it.
+
+**Code that loads for who needs it.** The app's file is fetched when someone opens its page, and the staff's screens when one of the staff does. See `app/parts/onDemand.jsx`.
+
+**Every word is content.** `labels.js` holds each word the app says, `meta.js` declares them by screen, and a page rewrites any of them in a YAML block. This is how an app is translated with the site.
+
+**Forms made from the types.** `EntityForm` draws the fields a data schema declares, with their labels, choices and rules. The form a member fills and the rule the engine holds come from the same file.
+
+**Records that members of the staff write.** `Notices` on the home page declares `data: { notices: '@/workshop-notice' }` and receives records, some from a file and some written in the app, and draws them alike.
+
+[The App Template](../web-apps/the-app-template.md) walks through all of it.
+
+---
+
 ## Choosing What to Study
 
 Start from what you're trying to learn:
@@ -146,6 +166,8 @@ Start from what you're trying to learn:
 - **"How do I use content.items for repeating content?"** — academic `PublicationList` (complex parsing) or marketing `Features` (simpler pattern)
 - **"How do parametric pages work?"** — international `blog/[slug]` (or the `blog` template); dynamic `blog/[id]` adds an external query's `record:` for fetching one whole record, and `logbook/[...path]` routes records by their folder
 - **"How do loading states work?"** — dynamic
+- **"How do I build an app people sign in to?"** — app (`MembersArea`, then `app/App.jsx`)
+- **"How do I keep code out of the pages that don't need it?"** — app `app/parts/onDemand.jsx`
 - **"How do section backgrounds work?"** — marketing (gradients via frontmatter `background:`) or international
 
 ---

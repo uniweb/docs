@@ -43,9 +43,21 @@ Each official template has a live demo. `npx uniweb@latest template list` prints
 | `academic` | A researcher, a lab or a department | [Demo](https://uniweb.github.io/templates/academic/) |
 | `international` | A business in English, Spanish and French | [Demo](https://uniweb.github.io/templates/international/) |
 | `learning` | Courses, with quizzes and code challenges | [Demo](https://uniweb.github.io/templates/learning/) |
-| `conference` | An event site that is also an app: sign-in, an editable programme, and data for each signed-in visitor | [Demo](https://uniweb.github.io/templates/conference/) |
 
 **[All the demos](https://uniweb.github.io/templates/)**
+
+---
+
+## Web apps
+
+A web app is a site people sign in to. These two work, public pages and all, so your agent replaces their subject with yours.
+
+| Template | For | |
+| --- | --- | --- |
+| `app` | A web app of any kind. The example is a repair workshop: its members send in repairs and follow them, and its staff answer them and write notices for everyone | [Demo](https://uniweb.github.io/templates/app/) |
+| `conference` | An event: attendees mark the sessions they attend on the public programme, and the organiser edits it in place | [Demo](https://uniweb.github.io/templates/conference/) |
+
+Creating one also sets up its backend on your computer, an [Application Engine](../web-apps/the-application-engine.md) of its own, so you can sign in and try it before anything is live. The engine runs in Docker, or in Apple's `container` on a Mac. A demo has no engine, so it shows the pages anyone can read. [The App Template](../web-apps/the-app-template.md) says how `app` is made, and how to add an app to a site you already have.
 
 ---
 
@@ -78,7 +90,7 @@ These templates each show a capability, with a working site around it.
 
 These come with the CLI:
 
-- **`starter`**, the default: one generic section type and two short pages, a working example of each convention, to replace as you build. It is the start for a website and for a web app alike: a web app adds its [Application Engine](../web-apps/the-application-engine.md) to it.
+- **`starter`**, the default: one generic section type and two short pages, a working example of each convention, to replace as you build. A site started from it can become a [web app](#web-apps) at any time.
 - **`none`**: the same project with no section types or pages, for building everything yourself.
 - **`--blank`**: a workspace with no packages, which you grow with `uniweb add`. It is the start for several sites or foundations in one workspace; see [Project Structures](../development/project-structures.md).
 

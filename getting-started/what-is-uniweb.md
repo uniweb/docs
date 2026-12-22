@@ -63,11 +63,11 @@ The foundation's `Hero` decides how that looks. Change the words and the design 
 
 ### The screens of a web app
 
-The members' pages of a web app hold sections too, but their section types are screens of the app, written in React: a member's courses, a lesson player, an editor for the staff. Nobody composes those pages in Uniweb App. What a screen shows comes from the Application Engine, through the SDK, `@uniweb/sdk`, and its section file holds only the screen's own words:
+The members of a web app use one app, on a page of the site. It is a React application, and its screens are a member's courses, a lesson player, an editor for the staff, each at an address below that page. Nobody composes those screens in Uniweb App. The page holds one section, which is the app, with its name and its words:
 
 ```markdown
 ---
-type: MyCourses
+type: MembersArea
 ---
 
 # My courses
@@ -75,9 +75,9 @@ type: MyCourses
 Pick up where you left off, or start something new.
 ```
 
-The heading and the line under it are content, which can be edited and translated like any other. The courses are the member's own, and `MyCourses` reads them from the engine.
+The heading and the line under it are content, which can be edited and translated like any other. The courses are the member's own, and the app reads them from the Application Engine through the SDK, `@uniweb/sdk`.
 
-Besides its screens, a web app turns on its engine with an entry in the site's settings, declares the kinds of thing it holds, such as a course, a lesson and a submission, as data schemas, and says in a short file, `blueprint.yml`, who may sign up and what each person may see. Its own data, such as the courses its instructors write, is created in its own screens and kept in the engine. [Building a Solution](../web-apps/building-a-solution.md) puts the parts together.
+Besides its screens, a web app turns on its engine with an entry in the site's settings, declares the kinds of thing it holds, such as a course, a lesson and a submission, as data schemas, and says in a short file, `blueprint.yml`, who may sign up and what each person may see. Its own data, such as the courses its instructors write, is created in its own screens and kept in the engine. [Building a Solution](../web-apps/building-a-solution.md) puts the parts together, and the [`app` template](../web-apps/the-app-template.md) is a small web app to start from.
 
 ---
 

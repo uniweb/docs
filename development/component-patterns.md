@@ -597,6 +597,38 @@ Static content — title, paragraphs, items from markdown — is available on th
 
 ---
 
+## Loading a Component on Demand
+
+A visit loads your foundation once, whichever page it starts on, so every visitor pays for what is in it. A part most of them never open — the app behind a sign-in, an editor, a map — can wait until someone does. Name it with a dynamic import and React's `lazy`:
+
+```jsx
+import { lazy, Suspense } from 'react'
+
+const RouteMap = lazy(() => import('../../components/RouteMap.jsx').catch(() => ({ default: MapUnavailable })))
+
+export default function Directions({ content }) {
+  return (
+    <>
+      <H2 text={content.title} />
+      <P text={content.paragraphs} />
+      <Suspense fallback={<div className="aspect-video" />}>
+        <RouteMap stops={content.data.stops} />
+      </Suspense>
+    </>
+  )
+}
+```
+
+The build puts the component in a file of its own, with what only it imports, and the browser fetches that file the first time the component is drawn.
+
+**The page's HTML holds the fallback, never the component,** in a static build and on Uniweb hosting alike. So keep outside it what a search engine should read: here, the title and the directions. Give the fallback the size of what replaces it, so the page doesn't move when the component arrives.
+
+**Handle the file that never arrives.** A reader can lose their connection between opening the page and opening the map. Without the `catch`, React throws, and an error takes the place of the whole page. With it, `MapUnavailable`, a component of yours, takes the place of the map.
+
+**Split where the visitors split.** Each split costs a wait the first time someone goes there, so it pays where many never go. A screen that every member opens belongs in the same file as the rest of the app. [The App Template](../web-apps/the-app-template.md#what-loads-and-when) splits twice: the app from the public pages, and the staff's screens from the members'.
+
+---
+
 ## Conditional Properties
 
 When a component has many params, the author's editing UI can become cluttered with options that aren't relevant. Conditional properties hide params based on the current value of other params.
