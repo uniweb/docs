@@ -60,7 +60,7 @@ flowchart LR
 |---|---|
 | `sections/` | the section types an author places on pages. `MembersArea` is the whole app, as an author sees it |
 | `app/` | the app: a React application, in plain components. Its `README.md` is the map |
-| `components/` | what the sections and the app both draw with |
+| `components/` | what the section types and the app both draw with |
 | `schemas/` | the types of what members and staff write |
 
 | in the site, `site/` | |
@@ -85,7 +85,7 @@ Send in something broken, follow its repair, and see when it's ready to collect.
 
 The file is `area.md`. A number at the front of a name, as in `1-hero.md`, orders the sections of a page that has several, so a page with one section has nothing to number.
 
-### The section is the app's front desk
+### The section type is the app's front desk
 
 `MembersArea` does what any [front desk](../development/component-patterns.md#the-front-desk-pattern) does. It reads what the author wrote, turns it into ordinary props, and gives the app the room it has on the page:
 
@@ -117,7 +117,7 @@ export default function MembersArea({ content }) {
 }
 ```
 
-That is all the app has to do with Uniweb's sections. An author places it, names it and words it, and never meets its parts. You get a React application with no section types in it, whose components take the props you give them.
+That is all the app has to do with Uniweb's section types. An author places a section of this type, names it and words it, and never meets the app's parts. You get a React application with no section types in it, whose components take the props you give them.
 
 ### The app says who comes in, and what each address shows
 
@@ -190,7 +190,7 @@ publicQueries:
 
 **A reply is an entry of its own**, not a field of the repair, because someone else writes it. An entry is its owner's to change, so a status kept on the repair would be the member's to set. Where a repair stands is what its latest reply says. The reply's reference to the repair says `readable_with: read`, so whoever may read a repair may read its replies, and no code grants anything.
 
-**Visitors read the notices through a public query.** The home page's `Notices` section asks for the query `notices` and receives records, as it would from files, and draws them the same way. It gets both: what the staff wrote in the app, and the one kept in `records/`. Taking a notice down makes it a draft, which no public query answers, so no type needs a field that says who may see it.
+**Visitors read the notices through a public query.** The home page has a section of type `Notices`, which asks for the query `notices` and receives records, as it would from files: what the staff wrote in the app, and the one kept in `records/`. Its section type draws them all alike. Taking a notice down makes it a draft, which no public query answers, so no type needs a field that says who may see it.
 
 ---
 

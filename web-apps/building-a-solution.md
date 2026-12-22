@@ -61,7 +61,7 @@ The members' area and your admin area are one app: a section type that declares 
 />
 ```
 
-Keep the section type small. It reads what the author wrote and hands it, as ordinary props, to an `App` component of yours. What is behind that component is a React application in a folder of its own, which knows nothing of sections. The section imports it on demand, so your public pages don't carry it.
+Keep the section type small. It reads what the author wrote and hands it, as ordinary props, to an `App` component of yours. What is behind that component is a React application in a folder of its own, which knows nothing of sections. The section type imports it on demand, so your public pages don't carry it.
 
 Its screens read and write through `@uniweb/sdk`:
 
