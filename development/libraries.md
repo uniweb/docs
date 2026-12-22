@@ -1,5 +1,5 @@
 ---
-description: "Share code between foundations in a library: one copy of shared parts, data types, mappings or compute functions, and how a fix reaches each site."
+description: "Share code between foundations in a library: one copy of shared parts, data types, mappings or compute functions, how a fix reaches each site, and using or publishing a library on npm."
 ---
 
 # Libraries: Code Several Foundations Share
@@ -8,7 +8,7 @@ When two foundations need the same pricing card, the same sign-up form or the sa
 
 A section type is a front desk: it faces authors, reads their content and params, and hands ordinary props to the components that do the work. A library is the back office several foundations share: those components, the hooks and logic behind them, and the data types their records follow. It has no section type of its own to offer.
 
-This page covers when a second foundation is worth it, how to make a library, how to move copies you already have into one, how to split shared code between libraries, data types, how a change reaches a site, a library kept outside the workspace, and what the build says when something is off.
+This page covers when a second foundation is worth it, how to make a library, how to move copies you already have into one, how to split shared code between libraries, data types, how a change reaches a site, a library kept outside the workspace, one installed from npm and how to publish one, and what the build says when something is off.
 
 ---
 
@@ -216,7 +216,9 @@ uniweb add library libraries/commerce --foundation store,portal
 uniweb add library libraries/articles --foundation blog,portal
 ```
 
-A library that uses another names it in its own dependencies, `"ui": "file:../ui"` in `libraries/commerce/package.json`, written by hand since `add library` wires foundations, and imports it by name. Each foundation imports the stylesheet of every library it uses, as `add library` wires it, so each foundation's CSS holds what it held when it had the copies.
+A library that uses another names it in its own dependencies, `"ui": "file:../ui"` in `libraries/commerce/package.json`, written by hand since `add library` wires foundations, and imports it by name. Each foundation imports the stylesheet of every library it depends on, as `add library` wires it, so each foundation's CSS holds what it held when it had the copies.
+
+A library that a foundation uses only through another is imported by that other one's stylesheet: `@import "ui/styles.css";` in `libraries/commerce/styles.css`, since a package manager may let only the package that depends on `ui` find it by name. When a line is missing, the build says which file it goes in.
 
 ---
 
@@ -299,7 +301,7 @@ A library may hold `compute/` too, one plain JavaScript file of functions per na
 
 Each foundation's build bundles the library, so the library's code ships inside each foundation that uses it.
 
-- **Building.** A site build rebuilds its foundation when a file of a library it bundles changed, and says which library. So do `uniweb export` and `uniweb deploy --host`, and `uniweb register` before it uploads.
+- **Building.** A site build rebuilds its foundation when a file of a library it bundles changed, or when an install has changed the workspace's packages since, such as an update of kit or of a library from npm. It says which of the two. So do `uniweb export` and `uniweb deploy --host`, and `uniweb register` before it uploads.
 - **Developing.** `uniweb dev` serves the library, and an edit to one of its components updates the open page, as an edit to the foundation's own code does.
 - **Seeing what it reaches.** `uniweb status`, run in a library inside the workspace's folder, names the foundations that bundle it and the sites each one serves; a site's status names the libraries its foundation bundles, one beside the workspace included.
 - **A registered foundation.** A registered foundation version keeps the library as it was when that version was built, the way it keeps kit. A fix in the library reaches a hosted site when the site's foundation releases a new version and the site moves to it, which `uniweb publish` from the site does: it rebuilds the foundation, and releases a new version when the build changed.
@@ -333,12 +335,45 @@ A git submodule or a clone inside the workspace works the same way, as a package
 
 ---
 
+## A library from npm
+
+A library can also be a package someone published for any foundation to use, with section types ready to offer. Install it in the foundation that will offer them, as any dependency, then name each type you want:
+
+```bash
+pnpm --filter classic add @acme/sections            # with npm: npm install @acme/sections -w classic
+uniweb add section Hero --library @acme/sections
+```
+
+The second command writes the two files that [pass the type on](#section-types), in the foundation's own `sections/Hero/`, and the first time it also adds `@import "@acme/sections/styles.css";` to the foundation's `styles.css`. Authors see the types the foundation passes on, and only those types' code reaches a site. The stylesheet has Tailwind read the whole library, so the foundation's CSS holds the classes of every type in it, offered or not.
+
+- **To see what it has**, name a type it doesn't: the command writes nothing, and lists its section types.
+- **To offer a type in another foundation**, add `--foundation docs`. A foundation that doesn't depend on the library yet is given the dependency.
+- **To offer a type differently**, replace the foundation's `meta.js` for it with one of its own, with the title, params and presets you want. Its `index.jsx` goes on passing the component on.
+- **To change its look**, set the theme, and declare the foundation vars its README names in your `main.js`, so that each site can set them too.
+- **To update it**, update the package as any other: `pnpm --filter classic update @acme/sections`. Until then nothing of it changes, and the next build after it rebuilds the foundation. A hosted site gets the update as it gets any change to a library ([above](#how-a-change-reaches-a-site)).
+
+The installed files are the package's, so don't edit them: an update replaces them. When a type needs more than its own `meta.js`, write it in the foundation.
+
+### Publishing one
+
+A library that `uniweb add library` made is nearly a package anyone can install. In its `package.json`, take out `"private": true` and give it a name you can publish under, such as `@acme/sections`. Then check what a foundation that installs it relies on:
+
+- **The source, as you wrote it.** Each foundation's build compiles the `.jsx` files with its own. If `package.json` has a `files` list, it includes `styles.css` and every folder the code is in.
+- **`"./styles.css"` in `exports`**, and the `@source` in that file which reads the library's own folder. Its classes reach a foundation through it, and it is how a build knows to say so when a foundation doesn't import it.
+- **`"./sections/*"` in `exports`**, with each type in its own folder: `sections/Hero/index.jsx` and `sections/Hero/meta.js`. `uniweb add section --library` looks there.
+- **React, `@uniweb/kit` and `@uniweb/core` as peer dependencies**, whichever of them the code imports, so that it uses the foundation's copies. Anything else it imports goes in `dependencies`.
+- **A fallback for every foundation var it reads**, `var(--card-radius, 0.75rem)`. Your own foundations declare those vars, and one that has just installed the library doesn't: with no fallback, that corner, margin or gap is missing. Name the vars in the README.
+- **Its own data types in its `schemas/`**, with its scope in `package.json`, as [in any library](#data-types-in-a-library). A foundation that installs it reads them from there. It never registers them: run `uniweb register` in the library, as a member of that scope, before a site synced with a backend uses one.
+
+---
+
 ## When the build says something
 
 | What you see | What it means | What to do |
 |---|---|---|
-| `[uniweb] The foundation bundles ui, and its styles.css reads no classes from it, so any class only it writes is missing from …` | Tailwind never reads the library's files for this foundation, so classes only the library uses are in no CSS | add the line it names to the foundation's `styles.css`, `@import "ui/styles.css";` |
+| `[uniweb] The foundation bundles ui, and its styles.css reads no classes from it, so any class only it writes is missing from …` | Tailwind never reads the library's files for this foundation, so classes only the library uses are in no CSS | add the line it names, `@import "ui/styles.css";`, to the stylesheet it names: the foundation's, or that of the library that depends on this one |
 | `ui, a library it bundles, changed — rebuilding classic` | a site build found a library file newer than the foundation's build | nothing: the rebuild is the fix |
+| `The installed packages changed — rebuilding classic` | an install has changed the workspace's packages since the foundation's last build: kit, a library from npm or any other | nothing: the rebuild is the fix |
 | `Data schema '@acme/plan' is defined by 2 packages this foundation reads: …` | a type's file is in two packages, a library and a copy in a foundation say | keep one file, and name the type in full elsewhere; `uniweb doctor` lists each such type |
 | `Data schema '@acme/plan' is defined nowhere this foundation can read: …` | no package the foundation reads defines that type under that scope | check the library's `uniweb.scope` and its `schemas/`, and that the foundation depends on it |
 | `@acme/member is defined in foundations/hub/, which has not registered it` | a push or publish names a type another *foundation* defines, and that foundation was never registered on this backend | register that foundation first, with the command the message prints |

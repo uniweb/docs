@@ -133,7 +133,7 @@ A per-schema value is a **file** (the extension is optional — `./schemas/acme-
 
 ### 4. An installed package — `@acme/schemas`
 
-The convention lookup: `@acme/person` → the `@acme/schemas` package, resolved from the **foundation's** `node_modules`. A pnpm workspace package, a private npm package, and a public one all behave identically.
+The convention lookup: `@acme/person` → the `@acme/schemas` package, resolved from the **foundation's** `node_modules`, in its `schemas/` folder or in what its entry exports. A pnpm workspace package, a private npm package, and a public one all behave identically. A [library from npm](./libraries.md#a-library-from-npm) with types of its own is read the same way, when its `package.json` gives the scope (`"uniweb": { "scope": "@acme" }`).
 
 Resolving from the foundation (rather than from the build tool) means each foundation can pin its own version of a shared catalog.
 
@@ -274,7 +274,7 @@ A package holding both registers its `schemas/` folder: that is what a foundatio
 
 | Message | Cause | Fix |
 |---|---|---|
-| `'@acme/schemas' is not installed in this foundation` | ref resolves by the package rule; nothing routed, nothing installed | install the package, or route `@acme` in `schemas.config.js` |
+| `Data schema '@acme/person' is defined nowhere this foundation can read: …` | nothing routed, and no package of the workspace, library or installed package of that scope defines the type | install the package that defines it, or route `@acme` in `schemas.config.js`; the message lists every way |
 | `Data schema '@acme/person' not found in the directory '@acme' is aliased to (…)` | scope routed, file missing there | add the file, fix the path, or override just that one with a `'@acme/person'` key |
 | `Data schema '@acme/person' is aliased to '…', but no schema file exists there` | per-schema key points at a missing file | fix the path; the value is a file, not a directory |
 | `'@uniweb' is reserved and cannot be aliased` | tried to route `@uniweb` in `schemas.config.js` | use `@std` for the standards |

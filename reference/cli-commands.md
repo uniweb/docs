@@ -278,7 +278,7 @@ Adds a section type to a foundation — a component file and a `meta.js` beside 
 | Option | Description |
 |--------|-------------|
 | `--foundation <name>` | Foundation to add the section to (prompted if several exist) |
-| `--library <name>` | Put the section type in this library (its folder, or its package's name), and have each foundation offer it. With it, `--foundation <a,b>` names those foundations; by default, the ones that depend on the library |
+| `--library <name>` | Put the section type in this library (its folder, or its package's name), and have each foundation offer it. With it, `--foundation <a,b>` names those foundations; by default, the ones that depend on the library. A library installed from npm offers the types it has |
 | `--starter` | Generate starter content for the section type from its `content:` declaration — what an author would begin editing |
 | `--preset <name>` | With `--starter`: use that preset's params as the frontmatter |
 | `--write <file>` | With `--starter`: write the markdown to a file instead of printing it |
@@ -307,9 +307,14 @@ build. A foundation named that doesn't depend on the library yet is wired to it 
 is written if a foundation has a section type of that name of its own. See
 [Libraries → Section types](../development/libraries.md#section-types).
 
+A library installed from npm works the same way for the types it has, and nothing is written to the
+package. Name a type it doesn't have, and the command lists those it does. See
+[Libraries → A library from npm](../development/libraries.md#a-library-from-npm).
+
 ```bash
 uniweb add section Banner --library ui                    # in ui, offered by each foundation that uses it
 uniweb add section Banner --library ui --foundation docs  # offered by one more
+uniweb add section Hero --library @acme/sections          # one an installed library has
 ```
 
 ### Version Options
@@ -873,7 +878,7 @@ The doctor command checks your workspace and reports errors (✗), warnings (⚠
 
 **For each foundation:**
 - `styles.css` names what Tailwind has to read: it warns about a `@source` that finds nothing, and about a folder that writes classes no `@source` names, since a site build and `uniweb dev` would miss every class only that folder uses. `@import "tailwindcss" source("./")`, which new projects have, reads the whole foundation and leaves no folder to name
-- Each [library](../development/libraries.md) it bundles is read by its `styles.css` too: a library whose classes neither a `@source` nor an import of its stylesheet reads is a warning, with the line to add (`unread-library`)
+- Each [library](../development/libraries.md) it bundles is read by its `styles.css` too: a library whose classes neither a `@source` nor an import of its stylesheet reads is a warning, with the line to add (`unread-library`). One installed from npm counts when it brings a stylesheet for this
 - Its default section type, the one that renders a section naming no `type:`. That's the `defaultSection` in `main.js`; without one, a section type named `Section` if the foundation has one; otherwise none, where each section names its own and one that doesn't shows "Component not found". Only a `defaultSection` naming no section type is a warning. Where one of the foundation's types stands out as a default, doctor suggests it
 
 **For each extension:**

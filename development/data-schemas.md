@@ -586,7 +586,7 @@ Build more than one foundation — a few brands, a client's product line — and
 
 - **In a package of the workspace** — another foundation of the workspace whose name gives the `@org` scope and that keeps the type in its own `schemas/`, or a schemas package. The build finds it with nothing configured.
 - **In a library the foundations share** — a package they depend on, whose `package.json` gives its scope (`"uniweb": { "scope": "@org" }`), with the types in its `schemas/`. `uniweb add library libraries/data --schemas --scope @org` makes one. See [Libraries](./libraries.md#data-types-in-a-library).
-- **A schema package you install** — an `@org/schemas` package from npm or a private registry, listed as each foundation's dependency, so each can pin its own version.
+- **A package you install** — an `@org/schemas` package from npm or a private registry, or a [library from npm](./libraries.md#a-library-from-npm) with types of its own, listed as each foundation's dependency, so each can pin its own version.
 - **A routed directory** — keep the schemas in a plain folder anywhere on disk and point each foundation's `schemas.config.js` at it. No package, no install:
 
   ```js
