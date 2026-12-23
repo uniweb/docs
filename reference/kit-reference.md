@@ -1539,7 +1539,7 @@ import { StructuredData, recordStructuredData } from '@uniweb/kit'
 <StructuredData data={recordStructuredData(block, '@std/event', content.data.event, { main: true })} />
 
 // a list states each record
-<StructuredData data={content.data.locations.map((place) =>
+<StructuredData data={(content.data.locations ?? []).map((place) =>
   recordStructuredData(block, '@std/location', place, { type: 'Dentist' }))} />
 ```
 

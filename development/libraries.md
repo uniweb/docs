@@ -88,7 +88,7 @@ export { default as PlanCard } from './components/PlanCard.jsx'
 import { PlanCard } from 'ui'
 
 export default function Pricing({ content }) {
-  return <div className="grid gap-6 md:grid-cols-3">{content.data.plans.map((p) => <PlanCard key={p.$name} {...p} />)}</div>
+  return <div className="grid gap-6 md:grid-cols-3">{(content.data.plans ?? []).map((p) => <PlanCard key={p.$name} {...p} />)}</div>
 }
 ```
 

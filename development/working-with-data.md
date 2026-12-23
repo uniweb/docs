@@ -276,6 +276,8 @@ const related = content.data.related ?? []
 if (related.length === 0) return null
 ```
 
+Read a list with `??`, as above, rather than with a default (`const { related = [] } = content.data`): a default stands in for `undefined`, and not for `null`, so the component would work while its records are there and throw the day an answer is slow or fails.
+
 A failure is never delivered as `[]`, because `[]` is an answer. On a parametric page whose URL names no record, the key is `[]`, `page.notFound` is `true` and the page's title is "Not found" — no `useEffect`, no `document.title`.
 
 ---
