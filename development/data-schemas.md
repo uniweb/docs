@@ -506,7 +506,9 @@ fields:
 
 A date's value is text at every precision. YAML reads an unquoted `2024` as a number, so a year is
 written `year: '2024'`; a month, `2024-05`, needs no quotes. A day written short, `2024-5-3`, is a
-day too, and a backend stores it in full, `2024-05-03`.
+day too, and a backend stores it in full, `2024-05-03`. To show a date in the page's language, at
+the precision it has, draw it with kit's
+[`<DateText>`](../reference/kit-reference.md#datetext-formatdate-and-dayof).
 
 A `url` is a web address: `http://` or `https://`, or one written without a scheme that starts with
 a host name — `example.com/cv` — which a backend stores as `https://example.com/cv`. A path

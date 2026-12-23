@@ -158,6 +158,12 @@ theirs to see. A list answers `ready` and empty when the engine answered and the
 Showing *"nothing yet"* for the first tells a visitor their content is missing when it was never
 asked for.
 
+**Leave it to the SDK to keep a list current.** What a member reads is kept for their visit, so a
+screen they go back to is there at once. Other people add entries meanwhile, so a list is read again
+as someone comes back to it, and shows what it had until the answer lands, with `refreshing: true`:
+no timer, and no button to reload it. One entry, `useEntity`, stays as it was read, and its
+`refresh()` reads it again.
+
 **Finish the links the engine mails where they land.** A sign-up's confirmation, a sign-in link
 and a password reset each arrive as a link to the site's home page, a token in the address. A
 component the home page renders — a header or a layout is on every page — calls `useMailedLink()`,
@@ -177,7 +183,10 @@ reads what their role reaches and changes nothing through it until they confirm 
 their password or a code the engine mails them; then, for a while, they act through the role.
 `useElevation()` says whether to offer that, does it, and says until when it lasts — draw the
 controls that remove or change other people's content from it, and ask each entry what the viewer
-may do to it.
+may do to it. Ask for it where they act: `run(() => deleteEntity({ uuid }), 'Delete the course')`
+does it at once for someone who has confirmed, and otherwise keeps it, with `asking` for your dialog
+to open on, until they have. It asks whoever holds a role, whatever they are about to do, so where an
+entry may be their own, ask `mayDo` first, as below, and call `run` only when it says they must confirm.
 
 **Offer each action only to who it will succeed for.** `useMayCreate({ schemas })` says
 whether the viewer may create an entry of each type, and `mayDo(entry, 'edit')` what they
@@ -226,6 +235,10 @@ root of the organization the site's engine is founded with, unless the create na
 its units — a department, a course. `useUnits()` lists the ones the viewer is placed in, and
 `createEntity({ …, unit })` lands an entry in one.
 
+**Call people by the name they gave.** `nameOf(person)` is that name, else their handle, for the
+member signed in, an entry's owner, or anyone else a row names. An account's `username` is what it
+signs in by, and no name to show.
+
 **Let a unit's administrators run it.** Whoever administers a unit — a course's instructor —
 staffs it, says who reads or edits a type's entries in it, and archives it when its use ends:
 `useUnitStaff({ unit })` and `useUnitEntryGrants({ unit, schema })`, once they confirm it is them.
@@ -252,6 +265,9 @@ holds. The owner sets the store's offerings in the Solution Owner Console; `useS
 with whether the viewer holds each, and its `buy` sends the buyer to pay, opens the payment form in
 the page with `inPage: true`, or takes a free offering at once. A purchase lets the buyer read what they bought. `useEntitlements()` lists what a member
 holds, and lets a member cancel a subscription, or take the cancel back, on the site.
+
+An amount is in the currency's smallest unit, a cent or a yen, and `formatMoney(price, currency)`
+writes it in the page's language.
 
 **Give people what you don't sell them.** Whoever administers an entry can give it to someone, for
 good or until a day: a membership to a member who paid by cheque, a course to a colleague.

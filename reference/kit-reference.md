@@ -1701,6 +1701,61 @@ getLocaleLabel({ code: 'xx' })  // 'XX'
 console.log(LOCALE_DISPLAY_NAMES.fr)  // 'Français'
 ```
 
+### DateText, formatDate and dayOf
+
+Dates as a page writes them: in its language, and the day they name wherever they are read.
+
+```jsx
+import { DateText } from '@uniweb/kit'
+
+<DateText value={article.date} className="text-subtle" />
+// <time datetime="2026-05-28" class="text-subtle">May 28, 2026</time>, and "28 mai 2026" on a French page
+```
+
+A record's date is text at the precision its field declares: a day (`2026-05-28`), a month (`2026-05`) or a year (`2017`), and any of them where the field is [`format: partial`](../development/data-schemas.md#a-fields-rules). JavaScript reads each as a moment, midnight in UTC, so `new Date(date).toLocaleDateString()` writes the day before for every reader in the Americas, and `2017` as December 31, 2016. These write what the date says, and nothing it doesn't: a year is only ever a year.
+
+A date and time reads as it was written: an event that starts at `2026-05-28T16:00:00-04:00`, four o'clock where it is held, says 4:00 PM to everyone, and in the page a host makes ahead of time. With `timeZone` it is written on that clock instead. A moment in UTC (`2026-05-28T20:00:00Z`), as a server records when something happened, a `Date` or its milliseconds is written on the reader's own clock.
+
+```jsx
+<DateText value={event.starts} dateStyle="full" timeStyle="short" timeZone={event.timezone} />  // where the event is
+<DateText value={new Date(webinar.starts)} timeStyle="short" />                                 // where the reader is
+<DateText value={trip.first} until={trip.last} />                                                // May 3 – 5, 2026
+<DateText value={role.start} until={role.end} month="short" year="numeric" />                    // Sep 2019 – Jun 2022
+```
+
+`formatDate(value, options)` is the same as text, for a string of your own or an attribute:
+
+```js
+import { formatDate, dayOf } from '@uniweb/kit'
+
+formatDate('2026-05-28', { month: 'short', day: 'numeric' })   // 'May 28'
+formatDate('2026-05', { dateStyle: 'medium' })                 // 'May 2026'
+```
+
+#### Options
+
+`formatDate` takes these as its second argument, and `<DateText>` as props, passing every other prop to its element.
+
+| Option | Description |
+|------|-------------|
+| `dateStyle`, `timeStyle`, `year`, `month`, `day`, `weekday`, `hour`, … | [`Intl.DateTimeFormat`'s own](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/DateTimeFormat#options). With none, `dateStyle: 'long'` |
+| `until` | Where a run of dates ends, written as the language does, saying once what the two share. A run with no end is its first date |
+| `timeZone` | The clock to write a date and time on, such as `America/Toronto`. A record that names none, or names one wrong, has its date written as above, and the console says which name it didn't know. A plain date has no clock, so it is never moved |
+| `locale` | Another language than the page's, or the page's as one country writes it, such as `en-GB` |
+
+No date is nothing at all: an empty string, or no element. What is no date, such as "Spring 2026", is shown as it was written.
+
+#### Today, and comparing dates
+
+`dayOf()` is today on the reader's calendar, as a date field holds it, `2026-05-28`. `new Date().toISOString()` is in UTC, so in Toronto it already says tomorrow at eight in the evening. `dayOf(moment)` is the day a moment falls on, on the clock `formatDate` would write it on, so `dayOf(event.starts)` is the event's own day.
+
+```js
+const upcoming = events.filter((event) => event.date >= dayOf())
+const current = !role.until || role.until >= dayOf().slice(0, role.until.length)   // a month or a year, compared as one
+```
+
+Dates written so compare as text. `dayOf` is `null` for a month or a year, which names no one day, and for a field that holds no date: `dayOf(member.ends_at)` is never today by accident. What follows the visitor's clock, such as what is upcoming, is settled in the browser: a page made ahead of time holds the day it was made.
+
 ### splitContent
 
 Split parsed content at `---` dividers into separate regions. Each region has its own `sequence` slice; grouped fields (title, paragraphs, items) are preserved from the original. Use this when the component needs to route different content regions to different UI.
