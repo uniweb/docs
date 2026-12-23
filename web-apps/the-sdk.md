@@ -253,6 +253,17 @@ with whether the viewer holds each, and its `buy` sends the buyer to pay, opens 
 the page with `inPage: true`, or takes a free offering at once. A purchase lets the buyer read what they bought. `useEntitlements()` lists what a member
 holds, and lets a member cancel a subscription, or take the cancel back, on the site.
 
+**Give people what you don't sell them.** Whoever administers an entry can give it to someone, for
+good or until a day: a membership to a member who paid by cheque, a course to a colleague.
+`useHolders({ schema, uuid })` lists everyone who holds it, bought or given, and its `give` and `end`
+change that. A gift to an address nobody has signed up with waits for whoever signs up with it, in
+`useGiftOffers`. `messageHolders` writes to everyone who holds an entry, in their inbox and by email.
+
+**Show staff what was done, and what was paid.** `useChanges()` reads who added, changed or deleted
+an entry, and who gave one to whom, for whoever administers its type. `usePayments()` reads the
+payments the store took, for the team the blueprint gives them to. Both open once the person confirms
+it is them, so offer `useElevation` where they answer `forbidden`.
+
 **Show the prices to everyone.** A visitor who isn't signed in sees the store's prices
 through a site query on the store's catalog, `@uniweb/catalog`, which the site's
 `blueprint.yml` opens to visitors (`publicQueries`). A section that declares it receives each

@@ -89,9 +89,10 @@ access:
     payments: [treasurer]
 ```
 
-The team's people read the card payments for entries of the type, once they confirm it is them. Each
-team is one the file founds, and `members` is refused. With `payments` absent or `[]`, no team reads
-them, and the site's owner always does.
+The team's people read the card payments for entries of the type, once they confirm it is them, on a
+page your foundation draws with `usePayments` ([The SDK](../web-apps/the-sdk.md)). Each team is one
+the file founds, and `members` is refused. With `payments` absent or `[]`, no team reads them, and the
+site's owner always does.
 
 ## A team the engine keeps by condition
 

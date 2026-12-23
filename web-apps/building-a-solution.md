@@ -81,10 +81,18 @@ What a site sells is an entry of its engine, such as a course or a membership, w
 - Its `stateOf` says what a Buy button draws from that one read (`offeringState` outside React).
 - `useCoupon` previews a code the buyer types, with what it takes off or why it can't apply, and `buy` takes the code it accepted. The owner makes the codes in the Solution Owner Console; the field and its words are your section type's.
 - `buy(offering, { inPage: true })` keeps the buyer on your page: the payment form opens in a frame you draw (kit's `Overlay`), and the store says when the offering is theirs.
-- `useEntitlements` lists what a member holds, for a "My courses" page, and `useHolders` lists who holds an entry, for an instructor's roster.
+- `useEntitlements` lists what a member holds, for a "My courses" page.
 - A member cancels a subscription on the site, or takes the cancel back, through `useEntitlements`; `ends_at` says when their access ends.
 
-A purchase gives the buyer read access to what an offering sells, and, through it, to what its `sold_with` references point to. The [`@uniweb/sdk` README](https://www.npmjs.com/package/@uniweb/sdk) has the details, under *Selling*.
+And your admin area runs it:
+
+- `useHolders` lists who holds an entry, for an instructor's roster or a club's members. Its `give` gives the entry to someone who paid another way, for good or until a day, and `end` takes that back.
+- A gift to an address nobody has signed up with waits until someone does; `useGiftOffers` lists those waiting.
+- `messageHolders` writes to everyone who holds an entry, in their inbox and by email.
+- `usePayments` lists the payments the store took, for the team the blueprint gives them to ([Blueprint § Who reads a type's payments](../reference/blueprint.md#who-reads-a-types-payments)).
+- `useChanges` lists who added, changed, deleted or gave an entry, for whoever administers its type.
+
+A purchase, or a gift, gives read access to what an offering sells, and, through it, to what its `sold_with` references point to. The [`@uniweb/sdk` README](https://www.npmjs.com/package/@uniweb/sdk) has the details, under *Selling* and *Who holds an entry*.
 
 ### 6. Tell people what concerns them
 
