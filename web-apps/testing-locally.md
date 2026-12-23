@@ -40,6 +40,8 @@ While the engine can't serve, say a licence it needs isn't accepted yet or it ha
 
 Each time `uniweb dev` registers your foundation on the engine, it raises `uniweb.engine` in the foundation's `package.json` to that engine's release, such as `"1.6"`, and never lowers it. That is the engine your code was last tested against, and so the oldest it should run on. Commit it with your code. `uniweb publish` sends it with the foundation, and a backend on an older engine refuses the foundation and says so, rather than serving code it may not run.
 
+The engine on your machine keeps to it too. A template for a web app names the release it needs, and a teammate's newer engine raises the one you pull. When yours is older, `uniweb dev` names the release the project needs, and `uniweb engine update` moves your engine to the newest one offered.
+
 You never sign in to the engine. The CLI stays signed in to Uniweb, and registering your data schemas on the engine is a registration, not a publish. When the site is ready, `uniweb publish` takes it live on Uniweb, as any site. Before you do, run `uniweb engine reset --yes` and check that the site still works. Your live site starts from `blueprint.yml` and your types, not from your local engine's test data.
 
 ### Test data
