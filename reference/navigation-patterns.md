@@ -450,12 +450,18 @@ function NavLink({ href, label }) {
   const active = href === '/' ? isActive(href) : isActiveOrAncestor(href)
 
   return (
-    <Link href={href} className={active ? 'text-blue-600 font-semibold' : 'text-gray-600'}>
+    <Link
+      href={href}
+      aria-current={isActive(href) ? 'page' : undefined}
+      className={active ? 'text-blue-600 font-semibold' : 'text-gray-600'}
+    >
       {label}
     </Link>
   )
 }
 ```
+
+A color or a weight reaches the eye only. `aria-current="page"` is how a screen reader says which link is the page being read, so it goes on an exact match.
 
 Both `isActive` and `isActiveOrAncestor` accept page objects or route strings:
 
@@ -475,7 +481,9 @@ const renderNavItem = (item) => {
     ? isActive(href)
     : isActiveOrAncestor(href)
 
-  return <Link href={href} className={active ? 'active' : ''}>{label}</Link>
+  const current = isActive(href) ? 'page' : undefined
+
+  return <Link href={href} aria-current={current} className={active ? 'active' : ''}>{label}</Link>
 }
 ```
 

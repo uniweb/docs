@@ -245,7 +245,7 @@ import { Link, useWebsite, useActiveRoute } from '@uniweb/kit'
 
 function Header({ content }) {
   const { website } = useWebsite()
-  const { isActiveOrAncestor } = useActiveRoute()
+  const { isActive, isActiveOrAncestor } = useActiveRoute()
 
   const pages = website.getPageHierarchy({ for: 'header' })
 
@@ -257,6 +257,7 @@ function Header({ content }) {
           <Link
             key={page.id}
             href={page.navigableRoute}
+            aria-current={isActive(page) ? 'page' : undefined}
             className={isActiveOrAncestor(page) ? 'active' : ''}
           >
             {page.label}

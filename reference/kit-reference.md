@@ -94,11 +94,12 @@ Active route detection for navigation highlighting.
 import { Link, useActiveRoute } from '@uniweb/kit'
 
 function NavItem({ page }) {
-  const { isActiveOrAncestor } = useActiveRoute()
+  const { isActive, isActiveOrAncestor } = useActiveRoute()
 
   return (
     <Link
       href={page.navigableRoute}
+      aria-current={isActive(page) ? 'page' : undefined}
       className={isActiveOrAncestor(page) ? 'active' : ''}
     >
       {page.label}
@@ -124,7 +125,7 @@ isActive('/blog')       // route string — same comparison logic
 isActiveOrAncestor('/research')  // matches /research, /research/papers, etc.
 ```
 
-Use `isActiveOrAncestor` for parent nav items that should highlight when child pages are active.
+Use `isActiveOrAncestor` for parent nav items that should highlight when child pages are active, and `isActive` for `aria-current="page"`: a highlight reaches the eye only, and the attribute is how a screen reader says which link is the page being read.
 
 **Why `useActiveRoute` instead of `website.activePage`:** The hook reads from React Router's location, which updates synchronously during navigation. `website.activePage` is a property on a vanilla JS singleton — it's always correct but isn't reactive in the React sense, so it won't trigger re-renders on its own. The hook also delegates route comparison to `Website.isRouteActive()`, which handles normalization and base path, and accepts both page objects and strings without branching.
 
