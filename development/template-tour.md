@@ -141,7 +141,7 @@ A repair workshop's site and the app its members sign in to, in one project. Vis
 
 ### What to study here
 
-**An app behind one section type.** `MembersArea` is the whole app as an author sees it: a title, a few words and a page to be on. It hands them to `app/App.jsx` as ordinary props, and behind that is a React application with no section types in it. The page says `subroutes: true`, so each of the app's screens has an address below it.
+**An app behind one section type.** `App` is the whole app as an author sees it: a title, a few words and a page to be on. It hands them to `app/App.jsx` as ordinary props, and behind that is a React application with no section types in it. The page says `subroutes: true`, so each of the app's screens has an address below it.
 
 **Code that loads for who needs it.** The app's file is fetched when someone opens its page, and the staff's screens when one of the staff does. See `app/parts/onDemand.jsx`.
 
@@ -166,7 +166,7 @@ Start from what you're trying to learn:
 - **"How do I use content.items for repeating content?"** — academic `PublicationList` (complex parsing) or marketing `Features` (simpler pattern)
 - **"How do parametric pages work?"** — international `blog/[slug]` (or the `blog` template); dynamic `blog/[id]` adds an external query's `record:` for fetching one whole record, and `logbook/[...path]` routes records by their folder
 - **"How do loading states work?"** — dynamic
-- **"How do I build an app people sign in to?"** — app (`MembersArea`, then `app/App.jsx`)
+- **"How do I build an app people sign in to?"** — app (`sections/App`, then `app/App.jsx`)
 - **"How do I keep code out of the pages that don't need it?"** — app `app/parts/onDemand.jsx`
 - **"How do section backgrounds work?"** — marketing (gradients via frontmatter `background:`) or international
 

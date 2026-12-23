@@ -81,13 +81,13 @@ The section type is what an author sees of it. It reads what they wrote, and han
 ordinary props:
 
 ```jsx
-// sections/Board/index.jsx
+// sections/App/index.jsx
 import { Suspense } from 'react'
 import { onDemand } from '../../app/parts/onDemand.jsx'
 
 const App = onDemand(() => import('../../app/App.jsx'))
 
-export default function Board({ content }) {
+export default function AppSection({ content }) {
   return (
     <Suspense fallback={<Waiting />}>
       <App title={content.title} words={content.data.words} />

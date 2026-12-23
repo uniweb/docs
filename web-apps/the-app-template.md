@@ -49,7 +49,7 @@ Go through it once as each of the people it is for:
 
 ```mermaid
 flowchart LR
-  page["pages/members<br/>subroutes: true"] --> section["sections/MembersArea<br/>one section type"]
+  page["pages/members<br/>subroutes: true"] --> section["sections/App<br/>one section type"]
   section -- "title, text, words" --> app["app/App.jsx"]
   app --> signin["app/sign-in/"]
   app --> screens["app/screens/"]
@@ -58,7 +58,7 @@ flowchart LR
 
 | in the foundation, `src/` | |
 |---|---|
-| `sections/` | the section types an author places on pages. `MembersArea` is the whole app, as an author sees it |
+| `sections/` | the section types an author places on pages. `App` is the whole app, as an author sees it |
 | `app/` | the app: a React application, in plain components. Its `README.md` is the map |
 | `components/` | what the section types and the app both draw with |
 | `schemas/` | the types of what members and staff write |
@@ -75,7 +75,7 @@ flowchart LR
 
 ```markdown
 ---
-type: MembersArea
+type: App
 ---
 
 # Your repairs
@@ -83,17 +83,17 @@ type: MembersArea
 Send in something broken, follow its repair, and see when it's ready to collect.
 ```
 
-The file is `area.md`. A number at the front of a name, as in `1-hero.md`, orders the sections of a page that has several, so a page with one section has nothing to number.
+The file is `app.md`. A number at the front of a name, as in `1-hero.md`, orders the sections of a page that has several, so a page with one section has nothing to number.
 
 ### The section type is the app's front desk
 
-`MembersArea` does what any [front desk](../development/component-patterns.md#the-front-desk-pattern) does. It reads what the author wrote, turns it into ordinary props, and gives the app the room it has on the page:
+`App` does what any [front desk](../development/component-patterns.md#the-front-desk-pattern) does. It reads what the author wrote, turns it into ordinary props, and gives the app the room it has on the page:
 
 ```jsx
-// src/sections/MembersArea/index.jsx
+// src/sections/App/index.jsx
 const App = onDemand(() => import('../../app/App.jsx'))
 
-export default function MembersArea({ content }) {
+export default function AppSection({ content }) {
   const { title, paragraphs, data } = content
   const words = Object.fromEntries(
     Object.entries(LABELS).map(([group, labels]) => [group, { ...labels, ...data[group] }]),
@@ -117,7 +117,7 @@ export default function MembersArea({ content }) {
 }
 ```
 
-That is all the app has to do with Uniweb's section types. An author places a section of this type, names it and words it, and never meets the app's parts. You get a React application with no section types in it, whose components take the props you give them.
+A section type takes its name from its directory, `sections/App/`, so the function in it can have another, and `App` is left for the app. That is all the app has to do with Uniweb's section types. An author places a section of this type, names it and words it, and never meets the app's parts. You get a React application with no section types in it, whose components take the props you give them.
 
 ### The app says who comes in, and what each address shows
 
@@ -153,7 +153,7 @@ export default function App({ title, text }) {
 
 ## What loads, and when
 
-Most people who open the site read its public pages and never sign in, so those pages don't carry the app. `MembersArea` names it with a dynamic import, and the browser fetches that file when someone opens the members' page. It is about 32 KB compressed, more than all the code a public page of this site runs from the foundation.
+Most people who open the site read its public pages and never sign in, so those pages don't carry the app. Its section type names it with a dynamic import, and the browser fetches that file when someone opens the members' page. It is about 32 KB compressed, more than all the code a public page of this site runs from the foundation.
 
 `App.jsx` does the same with the staff's screens, which no member downloads. Both go through one small helper, which also covers the file that never arrives:
 
@@ -244,8 +244,8 @@ A website can grow an app at any time, in the same project. Bring the template b
 npx uniweb add project workshop --from app
 ```
 
-1. Install `@uniweb/sdk` in your foundation, and copy `app/`, `sections/MembersArea/`, `schemas/` and the files of `components/` they use.
-2. Add a page with `subroutes: true` in its `page.yml` and one section, `type: MembersArea`.
+1. Install `@uniweb/sdk` in your foundation, and copy `app/`, `sections/App/`, `schemas/` and the files of `components/` they use.
+2. Add a page with `subroutes: true` in its `page.yml` and one section, `type: App`.
 3. Ask for the engine, with `backend: true` under `services:` in `site.yml`, and copy `blueprint.yml` beside it.
 4. Link to the page from your header, which also passes the links the engine mails on to the app, as the template's `Header` does.
 5. Run `npx uniweb engine setup`, then `npx uniweb dev`.

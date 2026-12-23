@@ -67,7 +67,7 @@ The members of a web app use one app, on a page of the site. It is a React appli
 
 ```markdown
 ---
-type: MembersArea
+type: App
 ---
 
 # My courses
