@@ -152,7 +152,7 @@ fetch:
 
   current: exclude            # On a section of a parametric page — see below
   detailPage: page:b7788da4   # Link records to this page instead of their query's own
-  prerender: false            # Leave this fetch to the browser
+  prerender: false            # On a static build, leave this fetch to the browser
 ```
 
 | Option | Default | Description |
@@ -164,7 +164,7 @@ fetch:
 | `limit` | — | Takes the first N of the query's records — never more than the query selects |
 | `current` | `only` | On a section of a parametric page: `only`, `exclude` or `include` — see [below](#on-a-parametric-page-current) |
 | `detailPage` | *the query's page* | A `page:<stable_id>` reference to the page that renders one record. Every record carries `$route`, the URL of the page that shows it — by default the parametric page whose route query is the record's query; this picks another. See [Parametric Pages → Linking to a record](./dynamic-routes.md#linking-to-a-record) |
-| `prerender` | `true` — `false` for an external query | `false` leaves the fetch to the browser; `true` has the build fetch an external query and embed the result |
+| `prerender` | `true` — `false` for an external query | On a static build, `false` leaves the fetch to the browser, and `true` has the build fetch an external query and embed the result |
 
 ### What a fetch cannot say
 
@@ -302,7 +302,7 @@ The same declaration works however the site is served; what changes is who runs 
 - **A host that renders pages on request** runs the page's fetches when a visitor arrives.
 - **In the browser**, anything not embedded is fetched when its section renders. Answers are cached by the question, so a question already answered — or already on its way — is not asked again during the visit.
 
-`prerender: false` on a fetch leaves it to the browser even on a static build.
+`prerender: false` on a fetch leaves it to the browser on a static build. A host that renders pages on request runs it with the page's other fetches, so the page it serves holds the answer.
 
 ---
 
