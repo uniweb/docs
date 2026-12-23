@@ -55,7 +55,7 @@ The blueprint says who may *add* entries of a type, and who reads or edits *ever
 |---|---|---|
 | `signup` | `open` · `invite_only` | who may create an account: anyone, or only someone invited. Absent: `open` |
 | `teams` | `<id>: { label, joins? }` | the teams the backend begins with, each one empty. The id is how `access` names the team: lowercase letters, digits and dashes, never `members`. `label` is the team's name, the id when absent, and no two teams share one. `joins` is who the engine keeps in the team ([below](#a-team-the-engine-keeps-by-condition)) |
-| `access` | `<type>: { add?, all? }` | `add`: `open` lets every signed-in account add entries of the type; a list of teams lets those teams add them; `[]` lets nobody but the account that runs the site. `all`: `<team or members>: read` or `edit`, or `<team>: admin`, over every entry of the type, not only one's own. A type not listed, or an `add` not given, stays closed |
+| `access` | `<type>: { add?, all?, payments? }` | `add`: `open` lets every signed-in account add entries of the type; a list of teams lets those teams add them; `[]` lets nobody but the account that runs the site. `all`: `<team or members>: read` or `edit`, or `<team>: admin`, over every entry of the type, not only one's own. `payments`: a list of teams whose people read the payments for the type's entries ([below](#who-reads-a-types-payments)). A type not listed, or an `add` not given, stays closed |
 | `publicQueries` | `<type>: { whole, where?, sort?, limit?, owners_in? }` | visitors who aren't signed in may read the type's entries, except its drafts ([the SDK](../web-apps/the-sdk.md)). `whole` is required: `true` for whole entries, `false` for their briefs. `where`, `sort` and `limit` narrow them, in the language of [queries](./queries.md). `owners_in` names one team the file founds: only the entries whose owner is in that team now are listed, such as a "find a member" page of current members. An entry whose owner leaves the team is unlisted, not changed, and is listed again when they return |
 | `store` | `{ sells?: [<type>, …], one_of?: [<type>, …] }` | `sells`: the types the solution sells. Where the owner picks what to put in the store, these types are listed first, and every other type stays a choice. Nothing refuses a sale of a type it doesn't name. `one_of`: the types a buyer holds one offering of at a time. See [What the solution sells](#what-the-solution-sells) |
 | `integrations` | `<id>: { mapping, channel, trigger, label?, filter?, settings?, enabled?, reply?, reply_about?, requires_role?, vendor? }` | what the backend starts connected to; see [Integrations](#integrations) |
@@ -74,6 +74,24 @@ shares an entry. `members` takes no `admin`, since every member would hold it.
 
 Who is put in a team is never the file's, and neither are roles. They belong to people, and when a
 backend starts, no one is there but the site's owner.
+
+### Who reads a type's payments
+
+A team's `admin` over a type doesn't include what people paid for its entries. `payments` lists the
+teams that may read that, such as a club's treasurer:
+
+```yaml
+teams:
+  treasurer: { label: Treasurer }
+access:
+  '@/membership':
+    all: { members: read, treasurer: admin }
+    payments: [treasurer]
+```
+
+The team's people read the card payments for entries of the type, once they confirm it is them. Each
+team is one the file founds, and `members` is refused. With `payments` absent or `[]`, no team reads
+them, and the site's owner always does.
 
 ## A team the engine keeps by condition
 
