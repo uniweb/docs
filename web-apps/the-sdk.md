@@ -164,7 +164,8 @@ component the home page renders — a header or a layout is on every page — ca
 which says which step the link came for. A confirmation finishes at once; a sign-in waits for the
 person's click, and a reset for the new password, since whatever opens a link first, a mail
 scanner included, would spend it. An invitation sent to an address with no account comes the same
-way, and is taken up once the person signs in.
+way, and is taken up once the person signs in. The answer's `from` is the page they asked for the
+link on, when they open it in the same browser, so your site can take them back to where they were.
 
 **Let people sign in the way the owner offers.** `useSignInOptions()` says which ways the site
 offers: a password, a code the engine mails, a provider such as Google or Microsoft. For a

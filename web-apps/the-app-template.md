@@ -132,7 +132,7 @@ export default function App({ title, text }) {
 }
 ```
 
-`Entrance` is the one place that deals with whoever isn't signed in. It draws the sign-in at the address they asked for, so a member who follows a link to a repair signs in there and is on that repair. No screen asks who is there, because none is drawn until someone is.
+`Entrance` is the one place that deals with whoever isn't signed in. It draws the sign-in at the address they asked for, so a member who follows a link to a repair signs in there and is on that repair. The mail that brings the code also holds a link that signs them in. It opens the site's home page, and the template's `Header` takes whoever follows it on to the screen they asked for it on. No screen asks who is there, because none is drawn until someone is.
 
 `Screens` maps addresses to screens with kit's `Subroutes`. What an address captures arrives as a prop:
 
