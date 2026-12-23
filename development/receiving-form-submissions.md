@@ -199,6 +199,12 @@ visitor reads belongs in your **content**, where it gets translated with
 everything else. Render nothing, or fall back to contact details the site
 already carries.
 
+**Don't keep the form disabled until your component mounts.** A visitor sees the
+page, its form included, before the page's script has started, and on a slow
+connection they may have filled it in by then. What they typed is kept, and a form
+they sent goes through your `onSubmit` once the page is live. A form with an
+`action` of its own goes there at once, as on any page.
+
 ### Options
 
 ```jsx
