@@ -1185,6 +1185,45 @@ function EventGrid({ content, block }) {
 
 Uses `animate-pulse` and the `--border` CSS variable for styling. Says `role="status"` and `aria-busy="true"` for accessibility.
 
+### onDemand
+
+Makes a component whose code is a file of its own, which the browser fetches the first time the component is drawn: the app behind a sign-in, an editor, a map. [Loading a Component on Demand](../development/component-patterns.md#loading-a-component-on-demand) says when it pays.
+
+```jsx
+import { onDemand } from '@uniweb/kit'
+
+const Board = onDemand(() => import('./board/Board.jsx'), { waiting: Waiting, failed: DidntArrive })
+
+<Board year={2026} words={words} />
+```
+
+The first argument imports the file, whose default export is the component. Write its path out, since the build reads it to make the file.
+
+#### Options
+
+| Option | Type | Description |
+|------|------|-------------|
+| `waiting` | component | Drawn until the file is here |
+| `failed` | component | Drawn when the file doesn't arrive, and given `retry` |
+
+Both are given the props the component was drawn with, so a window keeps its title and its close button while its editor is on its way. With neither, the component's place is empty until its file is here. The console always says why a file didn't arrive.
+
+`retry()` fetches the file again, with the rest of the page as it was. The file is one, however many components are drawn from it, so one `retry` brings all of them back. A failure is forgotten once none of them is on the page, so the next one drawn asks again by itself.
+
+Trying again is no help where the file is gone, as when a site on a static host was deployed again after the reader opened it. Loading the page is, so offer both. Kit brings no words, so they are yours, here from the component's own props:
+
+```jsx
+const DidntArrive = ({ words, retry }) => (
+  <div role="alert">
+    <p>{words.didntArrive}</p>
+    <button type="button" onClick={retry}>{words.tryAgain}</button>
+    <button type="button" onClick={() => window.location.reload()}>{words.loadThePage}</button>
+  </div>
+)
+```
+
+A static build and a host draw `waiting`, and the browser fetches the file. So a page's HTML never holds the component, and what a search engine should read stays outside it.
+
 ### Visual
 
 Renders one visual: an item of the section's [`media` slot](./component-metadata.md#media) by its kind, or the first of the candidates you pass. From `@uniweb/kit`.

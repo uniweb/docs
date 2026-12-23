@@ -599,21 +599,22 @@ Static content — title, paragraphs, items from markdown — is available on th
 
 ## Loading a Component on Demand
 
-A visit loads your foundation once, whichever page it starts on, so every visitor pays for what is in it. A part most of them never open — the app behind a sign-in, an editor, a map — can wait until someone does. Name it with a dynamic import and React's `lazy`:
+A visit loads your foundation once, whichever page it starts on, so every visitor pays for what is in it. A part most of them never open — the app behind a sign-in, an editor, a map — can wait until someone does. Name its file with kit's [`onDemand`](../reference/kit-reference.md#ondemand):
 
 ```jsx
-import { lazy, Suspense } from 'react'
+import { H2, P, onDemand } from '@uniweb/kit'
 
-const RouteMap = lazy(() => import('../../components/RouteMap.jsx').catch(() => ({ default: MapUnavailable })))
+const RouteMap = onDemand(() => import('../../components/RouteMap.jsx'), {
+  waiting: () => <div className="aspect-video" />,
+  failed: MapUnavailable,
+})
 
 export default function Directions({ content }) {
   return (
     <>
       <H2 text={content.title} />
       <P text={content.paragraphs} />
-      <Suspense fallback={<div className="aspect-video" />}>
-        <RouteMap stops={content.data.stops} />
-      </Suspense>
+      <RouteMap stops={content.data.stops} words={content.data.words} />
     </>
   )
 }
@@ -621,9 +622,20 @@ export default function Directions({ content }) {
 
 The build puts the component in a file of its own, with what only it imports, and the browser fetches that file the first time the component is drawn.
 
-**The page's HTML holds the fallback, never the component,** in a static build and on Uniweb hosting alike. So keep outside it what a search engine should read: here, the title and the directions. Give the fallback the size of what replaces it, so the page doesn't move when the component arrives.
+**The page's HTML holds `waiting`, never the component,** in a static build and on Uniweb hosting alike. So keep what a search engine should read outside it: here, the title and the directions. Give `waiting` the size of what replaces it, so the page doesn't move when the component arrives.
 
-**Handle the file that never arrives.** A reader can lose their connection between opening the page and opening the map. Without the `catch`, React throws, and an error takes the place of the whole page. With it, `MapUnavailable`, a component of yours, takes the place of the map.
+**Say so when the file doesn't arrive.** A reader can lose their connection between opening the page and opening the map. `failed` then takes the map's place, and its `retry` fetches the file again with the rest of the page as it was. It is given the component's own props too, so its words can come from the same place:
+
+```jsx
+const MapUnavailable = ({ words, retry }) => (
+  <div role="alert" className="aspect-video">
+    <P text={words.noMap} />
+    <button type="button" onClick={retry}>{words.tryAgain}</button>
+  </div>
+)
+```
+
+React's own `lazy` works too, with more to look after. A file that doesn't arrive is an error, which takes the place of the whole page unless you catch it, and React keeps that failure for the rest of the visit. It also keeps a `<Suspense>` fallback on screen for 300 ms before it shows what replaces it, however soon the file came.
 
 **Split where the visitors split.** Each split costs a wait the first time someone goes there, so it pays where many never go. A screen that every member opens belongs in the same file as the rest of the app. [The App Template](../web-apps/the-app-template.md#what-loads-and-when) splits twice: the app from the public pages, and the staff's screens from the members'.
 

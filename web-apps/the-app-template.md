@@ -91,7 +91,7 @@ The file is `app.md`. A number at the front of a name, as in `1-hero.md`, orders
 
 ```jsx
 // src/sections/App/index.jsx
-const App = onDemand(() => import('../../app/App.jsx'))
+const App = onDemand(() => import('../../app/App.jsx'), { waiting: Waiting, failed: DidntArrive })
 
 export default function AppSection({ content }) {
   const { title, paragraphs, data } = content
@@ -103,9 +103,7 @@ export default function AppSection({ content }) {
     <div className="mx-auto max-w-(--max-content-width) px-6 py-10 lg:py-16">
       {isBackendEnabled() ? (
         <WordsProvider value={words}>
-          <Suspense fallback={<Waiting />}>
-            <App title={title} text={paragraphs} />
-          </Suspense>
+          <App title={title} text={paragraphs} />
         </WordsProvider>
       ) : (
         <Door title={title} text={paragraphs}>
@@ -155,16 +153,19 @@ export default function App({ title, text }) {
 
 Most people who open the site read its public pages and never sign in, so those pages don't carry the app. Its section type names it with a dynamic import, and the browser fetches that file when someone opens the members' page. It is about 32 KB compressed, more than all the code a public page of this site runs from the foundation.
 
-`App.jsx` does the same with the staff's screens, which no member downloads. Both go through one small helper, which also covers the file that never arrives:
+`App.jsx` does the same with the staff's screens, which no member downloads. Both name their files with kit's [`onDemand`](../reference/kit-reference.md#ondemand), which draws `Waiting` until a file is there, and `DidntArrive` when it doesn't come:
 
 ```jsx
-// src/app/parts/onDemand.jsx
-export const onDemand = (load) => lazy(() => load().catch(() => ({ default: DidntArrive })))
+// src/app/App.jsx
+const states = { waiting: Waiting, failed: DidntArrive }
+const Workbench = onDemand(() => import('./staff/Workbench.jsx'), states)
 ```
+
+`DidntArrive`, in `parts/States.jsx`, says so and offers two ways on. Trying again fetches the file where it stands, so what someone typed elsewhere on the page is still there. Loading the page again is for a site that has changed since they opened it, whose old file is gone.
 
 Split where the people split. Each split costs a wait the first time someone goes there, so a screen every member opens belongs in the app's own file.
 
-React's `lazy` has one consequence to plan for. A static build, and a host that renders the first page of a visit, draw a lazy component's `<Suspense>` fallback, and the browser draws the component. For an app behind a sign-in that is right, since nobody is signed in until the browser says so. Never put behind it what a search engine should read.
+There is one consequence to plan for. A static build, and a host that renders the first page of a visit, draw `Waiting`, and the browser draws the app. For an app behind a sign-in that is right, since nobody is signed in until the browser says so. Never put behind it what a search engine should read.
 
 ---
 

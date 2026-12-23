@@ -82,17 +82,12 @@ ordinary props:
 
 ```jsx
 // sections/App/index.jsx
-import { Suspense } from 'react'
-import { onDemand } from '../../app/parts/onDemand.jsx'
+import { onDemand } from '@uniweb/kit'
 
-const App = onDemand(() => import('../../app/App.jsx'))
+const App = onDemand(() => import('../../app/App.jsx'), { waiting: Waiting, failed: DidntArrive })
 
 export default function AppSection({ content }) {
-  return (
-    <Suspense fallback={<Waiting />}>
-      <App title={content.title} words={content.data.words} />
-    </Suspense>
-  )
+  return <App title={content.title} words={content.data.words} />
 }
 ```
 
@@ -121,9 +116,9 @@ export default function App({ title, words }) {
 }
 ```
 
-`onDemand` is a few lines of yours around React's `lazy`
-([Loading a component on demand](../development/component-patterns.md#loading-a-component-on-demand)).
-It keeps the app out of your public pages: the browser fetches it when someone opens the app's page.
+Kit's `onDemand`
+([Loading a component on demand](../development/component-patterns.md#loading-a-component-on-demand))
+keeps the app out of your public pages: the browser fetches it when someone opens the app's page.
 [The App Template](./the-app-template.md) is a whole app built this way, to start from.
 
 A visit's first view shows the app loading, and the browser then draws it for whoever is there. A
