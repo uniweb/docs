@@ -193,7 +193,8 @@ the teachers and *Grade* to whoever may change a submission. Ask; never guess fr
 rich-text vocabulary, so nothing a member writes is lost on save, and a text written anywhere
 else loads whole. It underlines, raises and lowers text, for CO₂ and m², and `richTextLength(doc)`
 counts a text as a field's `max_length` does, for a counter that says what a save will. Your
-toolbar draws it, in your words.
+toolbar draws it, in your words. Put your editor in a file of its own and load it with kit's
+[`onDemand`](../reference/kit-reference.md#ondemand), since only someone writing needs it.
 
 **Let people give access to what they own.** Whoever administers an entry — its owner, or
 someone given `admin` on it — can grant other people `read`, `edit` or `admin` on it, and revoke
