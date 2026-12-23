@@ -241,7 +241,7 @@ Components use `var(--header-height)` and adapt automatically. The [Thinking in 
 When a component needs site context — navigation, locale, routing — you import hooks from `@uniweb/kit`:
 
 ```jsx
-import { useWebsite, useActiveRoute } from '@uniweb/kit'
+import { Link, useWebsite, useActiveRoute } from '@uniweb/kit'
 
 function Header({ content }) {
   const { website } = useWebsite()
@@ -254,13 +254,13 @@ function Header({ content }) {
       <span>{website.name}</span>
       <nav>
         {pages.map(page => (
-          <a
+          <Link
             key={page.id}
-            href={page.route}
+            href={page.navigableRoute}
             className={isActiveOrAncestor(page) ? 'active' : ''}
           >
             {page.label}
-          </a>
+          </Link>
         ))}
       </nav>
     </header>

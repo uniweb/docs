@@ -17,7 +17,7 @@ The data classes underneath — Website, Page, Block from `@uniweb/core` — are
 Access the current website instance.
 
 ```jsx
-import { useWebsite } from '@uniweb/kit'
+import { Link, useWebsite } from '@uniweb/kit'
 
 function Header() {
   const { website } = useWebsite()
@@ -27,7 +27,7 @@ function Header() {
       <h1>{website.name}</h1>
       <nav>
         {website.getPageHierarchy({ for: 'header' }).map(page => (
-          <a key={page.id} href={page.route}>{page.label}</a>
+          <Link key={page.id} href={page.navigableRoute}>{page.label}</Link>
         ))}
       </nav>
     </header>
@@ -91,18 +91,18 @@ function NavLink({ href, children }) {
 Active route detection for navigation highlighting.
 
 ```jsx
-import { useActiveRoute } from '@uniweb/kit'
+import { Link, useActiveRoute } from '@uniweb/kit'
 
 function NavItem({ page }) {
-  const { isActive, isActiveOrAncestor } = useActiveRoute()
+  const { isActiveOrAncestor } = useActiveRoute()
 
   return (
-    <a
-      href={page.route}
+    <Link
+      href={page.navigableRoute}
       className={isActiveOrAncestor(page) ? 'active' : ''}
     >
       {page.label}
-    </a>
+    </Link>
   )
 }
 ```
@@ -111,8 +111,8 @@ function NavItem({ page }) {
 
 | Property | Type | Description |
 |----------|------|-------------|
-| `route` | string | Current normalized route (e.g., `'docs/getting-started'`) |
-| `rootSegment` | string | First segment of route (e.g., `'docs'`) |
+| `route` | string | The route of the page being read, without its slashes (e.g., `'docs/getting-started'`). It is the page's own, the same in every language |
+| `rootSegment` | string | First segment of that route (e.g., `'docs'`) |
 | `isActive(pageOrRoute)` | function | Check exact match with current route |
 | `isActiveOrAncestor(pageOrRoute)` | function | Check if page or its children are active |
 
@@ -1009,7 +1009,7 @@ function Layout({ block }) {
 
 | Property | Type | Description |
 |----------|------|-------------|
-| `route` | string | Page route path |
+| `route` | string | The page's route, from its folder (`/docs/install`). It is the same in every language, whatever address a language shows the page at: `<Link>` writes that address, and a plain `<a>` doesn't |
 | `title` | string | Page title |
 | `description` | string | Page description |
 | `label` | string | Short nav label |

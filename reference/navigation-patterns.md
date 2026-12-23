@@ -15,7 +15,7 @@ Foundation components have access to the complete page structure of the site. Th
 Use the `useWebsite` hook to access pages:
 
 ```jsx
-import { useWebsite } from '@uniweb/kit'
+import { Link, useWebsite } from '@uniweb/kit'
 
 function Header() {
   const { website } = useWebsite()
@@ -24,9 +24,9 @@ function Header() {
   return (
     <nav>
       {pages.map((page) => (
-        <a key={page.id} href={page.route}>
+        <Link key={page.id} href={page.navigableRoute}>
           {page.label || page.title}
-        </a>
+        </Link>
       ))}
     </nav>
   )
@@ -35,13 +35,18 @@ function Header() {
 
 The `getPageHierarchy()` method returns pages with their nested children, respecting visibility settings. Each page object includes:
 
-| Field      | Description                           |
-| ---------- | ------------------------------------- |
-| `id`       | Page identifier                       |
-| `route`    | URL path                              |
-| `title`    | Page title                            |
-| `label`    | Short nav label (falls back to title) |
-| `children` | Nested child pages                    |
+| Field             | Description                                                                                     |
+| ----------------- | ----------------------------------------------------------------------------------------------- |
+| `id`              | Page identifier                                                                                 |
+| `route`           | The page's route, from its folder: the same in every language                                   |
+| `navigableRoute`  | Where its link goes: the page itself, or its first page with content when it has none of its own |
+| `translatedRoute` | The route the reader's language shows it at: `route`, unless the page has a `slug:` there       |
+| `title`           | Page title                                                                                      |
+| `label`           | Short nav label (falls back to title)                                                           |
+| `children`        | Nested child pages                                                                              |
+
+Give `navigableRoute` to `<Link>`, which writes the address with the reader's language and the
+site's base path. A plain `<a>` writes neither.
 
 ### Page Visibility Control
 

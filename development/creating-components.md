@@ -440,7 +440,7 @@ export default {
 Use hooks from `@uniweb/kit` to access site context — navigation, routing, theming, and locale:
 
 ```jsx
-import { useWebsite, useActiveRoute } from '@uniweb/kit'
+import { Link, useWebsite, useActiveRoute } from '@uniweb/kit'
 
 function Header({ content }) {
   const { website } = useWebsite()
@@ -453,13 +453,13 @@ function Header({ content }) {
       <span>{website.name}</span>
       <nav>
         {pages.map(page => (
-          <a
+          <Link
             key={page.id}
-            href={page.route}
+            href={page.navigableRoute}
             className={isActiveOrAncestor(page) ? 'active' : ''}
           >
             {page.label}
-          </a>
+          </Link>
         ))}
       </nav>
     </header>
