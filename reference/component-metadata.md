@@ -47,7 +47,6 @@ When `meta.js` is present:
 |-------|----------|---------|
 | `title` | No | Inferred from component name (`TeamRoster` → "Team Roster") |
 | `description` | No | — |
-| `whenChanged` | No | — |
 | `family` | No | — (the editor falls back to a generic illustration) |
 | `hidden` | No | `false` |
 | `background` | No | `false` |
@@ -200,36 +199,11 @@ function Hero({ content, params, block, website }) {
 |-------|------|-------------|
 | `title` | string | Display name in the editor. If omitted, inferred from the component name (`TeamRoster` → "Team Roster") |
 | `description` | string | What the component does |
-| `whenChanged` | string | What else has to change once a section of this type has. See below |
 | `family` | string | The standard section family this component belongs to. Picks the editor's illustration, its icon and a label it can translate. Optional — see below |
 | `hidden` | boolean | If true, component is excluded from export entirely (internal helpers, not-yet-ready components) |
 | `inset` | boolean | If true, available for `@ComponentName` references in markdown |
 | `area` | string, string[] or boolean | The layout areas the component is meant for (`'header'`, a list, or `true` for any), so an editor leaves it out of a page's sections. See below |
 | `subroutes` | boolean | If true, the section type reads the path below its page, its subroute, and draws the state it names: it belongs on a page that says `subroutes: true` ([Page Configuration](page-configuration.md#a-pages-own-addresses-subroutes)). A build notes it on a page that doesn't say so |
-
-#### What else has to change
-
-Some sections show facts that are also kept somewhere else. A section that lists membership levels
-says their prices to visitors, while the store in the site's web app is what charges them. Changing
-the section changes nothing in the store. `whenChanged` says so:
-
-```javascript
-// sections/Levels/meta.js
-export default {
-  title: 'Membership levels',
-  description: 'The levels a visitor can join at, each with its price',
-  whenChanged:
-    "The web app's store holds these levels and their prices too, and this section doesn't change it: a level added, removed, renamed or repriced here has to be changed there as well.",
-}
-```
-
-A tool that edits sections, such as an assistant in an editor, can pass it on right after it changes
-a section of this type. `description` is for choosing a section type; this is for once one has
-changed. State it as a fact, true whoever made the change, and say which changes it is about.
-
-It is plain text, at most 500 characters: a string, or an `{ en, fr, … }` object with a text for
-each language. A foundation build stops on anything else. It is a reminder and keeps nothing in
-step by itself, and no published page carries it.
 
 #### Family
 
