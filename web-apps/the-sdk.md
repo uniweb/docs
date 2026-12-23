@@ -280,6 +280,8 @@ it is them, so offer `useElevation` where they answer `forbidden`.
 through a site query on the store's catalog, `@uniweb/catalog`, which the site's
 `blueprint.yml` opens to visitors (`publicQueries`). A section that declares it receives each
 catalog with its offerings and prices, and the first page a visit lands on already shows them.
+Leave out an offering that says `on_sale: false`: the owner has switched it off, and only the
+signed-in store leaves those out itself.
 It needs the site's engine and its live records.
 
 **Run the owner's integrations from a page.** An integration the owner set to run by hand —
