@@ -200,15 +200,15 @@ publicQueries:
 
 ```jsx
 // src/app/staff/useStaff.js
-const { status, types } = useMayCreate({ schemas: [REPLY] })
-return status === 'loading' ? null : types[REPLY] === 'now'
+const asked = useMayCreate({ schemas: [REPLY] })
+return { ...asked, staff: asked.types[REPLY] === 'now' }
 ```
 
 The engine decides on every write, whatever a screen shows. Asking it first means a screen never offers what would be refused, and the day the owner lets another team reply, no code changes.
 
 **Let the type make the form.** `EntityForm` draws a field for each one the type declares, with its label, its choices and its rules. Adding a field to a schema adds it to the form, and the engine holds the same rule the form shows.
 
-**Settle a read before you draw it.** An answer can be on its way, refused or failed, and every screen starts the same way: `if (repair.status !== 'ready') return <Unanswered read={repair} />`. What follows needs no checks.
+**Settle a read before you draw it.** An answer can be on its way, refused or failed, and every screen starts the same way: `if (repair.status !== 'ready') return <Unanswered read={repair} />`. What follows needs no checks. `App.jsx` does the same with `useStaff`, so one of the staff whose connection dropped is told that, and isn't shown the members' screens instead.
 
 **Word every failure.** The SDK gives each one a `kind`, and often a `reason`, and one component turns them into words for the reader. Its `detail` is for you, so no screen shows it.
 
