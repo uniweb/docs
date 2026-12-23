@@ -198,7 +198,7 @@ function Hero({ content, params, block, website }) {
 | Field | Type | Description |
 |-------|------|-------------|
 | `title` | string | Display name in the editor. If omitted, inferred from the component name (`TeamRoster` → "Team Roster") |
-| `description` | string | What the component does |
+| `description` | string | What the section type is for, in plain words for whoever composes a site: an editor shows it to someone choosing a section, and an AI agent reads the same words |
 | `family` | string | The standard section family this component belongs to. Picks the editor's illustration, its icon and a label it can translate. Optional — see below |
 | `hidden` | boolean | If true, component is excluded from export entirely (internal helpers, not-yet-ready components) |
 | `inset` | boolean | If true, available for `@ComponentName` references in markdown |
