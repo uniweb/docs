@@ -146,19 +146,25 @@ Secondary foundations that contribute additional section types. Each entry accep
 ```yaml
 extensions:
   - '@acme/effects@0.3.1'              # catalog ref  — recommended
-  - effects                            # a workspace package name (local development)
+  - effects                            # an extension in this workspace, on a site you publish
+  - /effects/entry.js                  # the same one, where the site serves its own files
   - https://cdn.example.com/e/entry.js # an absolute URL
 ```
 
-> **A site-relative URL (`/effects/entry.js`) only works where the site serves its own
-> files** — `uniweb export` and `uniweb deploy --host=<adapter>`. A site published to
-> Uniweb hosting ships no JS, so nothing serves that path; `uniweb publish` rejects it
-> and points you at the catalog-ref form. Register the extension
-> (`uniweb register` in its directory) and reference it like any other foundation.
+> **An extension in your workspace is written one of two ways, by where the site runs.**
+>
+> - **`/effects/entry.js`, its URL,** where the site serves its own files: `uniweb dev`,
+>   `uniweb export` and `uniweb deploy --host=<adapter>`. It is what `uniweb add extension`
+>   writes. A site published to Uniweb hosting ships no JS, so nothing serves that path
+>   there, and `uniweb publish` rejects it.
+> - **`effects`, its name,** on a site you publish to Uniweb hosting. `uniweb publish` brings
+>   the extension along as it does the primary: it releases the extension if its code changed
+>   or isn't registered yet, and pins the released `@scope/name@version` on the published
+>   site. `uniweb dev` and a static build don't take the name: their pages come without the
+>   extension's sections.
 
-When you reference a **workspace-local** extension, `uniweb publish` brings it along the
-same way it does the primary: it releases the extension if its code changed or isn't
-registered yet, and pins the released `@scope/name@version` on the published site.
+On a published site a catalog ref does as well, once the extension is registered
+(`uniweb register` in its directory).
 
 ---
 
