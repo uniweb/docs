@@ -1,14 +1,34 @@
 ---
-description: "Share code between foundations in a library: one copy of shared parts, data types, mappings or compute functions, how a fix reaches each site, and using or publishing a library on npm."
+description: "What a library is and how it differs from a foundation: section types, components, data types, mappings and compute functions that foundations share, how a fix reaches each site, and using or publishing one on npm."
 ---
 
-# Libraries: Code Several Foundations Share
+# Libraries: Code That Foundations Share
 
-When two foundations need the same pricing card, the same sign-up form or the same footer, a copy in each means every fix is made twice, and the copies drift apart the first time someone forgets. A **library** holds that code once. Each foundation imports it as from any package and keeps its own section types, layouts and look, and a fix in the library reaches every site that uses it at its next build.
+A **library** is a package that foundations share code through: section types, the components behind them, hooks and logic, and the data types their records follow. Each foundation imports what it needs, as from any package. The code it doesn't import never reaches its sites.
 
-A section type is a front desk: it faces authors, reads their content and params, and hands ordinary props to the components that do the work. A library is the back office several foundations share: those components, the hooks and logic behind them, and the data types their records follow. It has no section type of its own to offer.
+Often one begins as two copies. Two foundations need the same pricing card, the same sign-up form or the same footer, and a copy in each means every fix is made twice, and the copies drift apart the first time someone forgets. A library holds that code once, and a fix in it reaches every site that uses it at its next build.
 
-This page covers when a second foundation is worth it, how to make a library, how to move copies you already have into one, how to split shared code between libraries, data types, how a change reaches a site, a library kept outside the workspace, one installed from npm and how to publish one, and what the build says when something is off.
+A library can also be a collection: a place to keep section types and components worth having, whether or not a foundation uses them yet. Since a foundation takes only what it imports, a library can hold far more than any one of them needs.
+
+This page covers how a library differs from a foundation, when a second foundation is worth it, how to make a library and what goes in it, how to move copies you already have into one, when to split one, data types, how a change reaches a site, a library kept outside the workspace, one installed from npm and how to publish one, and what the build says when something is off.
+
+---
+
+## A library is not a foundation
+
+A foundation is what a site is made with. A library is what foundations are made with.
+
+| | Foundation | Library |
+|---|---|---|
+| **Named by** | a site, in its `site.yml` | a foundation, in its `package.json` |
+| **Chosen from by** | the site's authors, as they compose pages | developers, as they write a foundation |
+| **Holds** | one vocabulary: what a kind of site needs | whatever is worth sharing, used yet or not |
+| **How it looks** | its own to decide: it declares the settings and their defaults, and each site adjusts them | the foundation's to decide: a component reads its look from the foundation's settings and the site's theme |
+| **What reaches a visitor** | the foundation, loaded once a visit | what the foundation imported, inside it |
+
+So no site starts from a library. It starts from a foundation, which may take much of its code from one, and a section type in a library reaches authors only when a foundation [passes it on](#section-types).
+
+It also means that the same section type is judged differently in each. In a foundation it has to earn its place, since one that no site needs is one more choice for every author and more code for every visitor. In a library it can wait until a foundation has a use for it. Being in the library is no reason for a foundation to offer it.
 
 ---
 
@@ -114,7 +134,7 @@ Import `@uniweb/core` by its bare name only, as kit does. A subpath import bundl
 
 ### Section types
 
-Authors choose a section type from a foundation's own `sections/`, so a type stays each foundation's to offer even when its code is the library's. Which of three cases a type is decides what the library holds:
+Authors choose a section type from a foundation's own `sections/`, so a type stays each foundation's to offer even when its code is the library's. Which of these cases a type is decides what the library holds:
 
 - **The same type in each foundation**, the same component and the same `meta.js`: the library holds it whole, and each foundation keeps two lines that pass it on.
 
@@ -198,11 +218,14 @@ Foundations often begin as copies of one another, and much of their code is stil
 
 ---
 
-## Splitting shared code by who uses it
+## One library, or several
 
-Each foundation bundles only the code it imports, but its `@import "ui/styles.css"` has Tailwind read every file of the library. A library that holds what several foundations share in different combinations therefore gives each foundation the classes of components it never draws. Measured on three foundations sharing 89 files: one library for all of them put 229 more selectors, 3 KB gzipped, into the CSS of a foundation that used none of the components behind them.
+A library's size is no reason to split it: each foundation bundles the code it imports, and leaves the rest. Its styles are the exception. A foundation's `@import "ui/styles.css"` has Tailwind read every file of the library, which gives the foundation the classes of components it never draws.
 
-So split shared files by the foundations that use them, a library per group:
+- **A collection meant for any foundation** stays one library, since you can't know what each foundation will take. The styles are its price. For one of thirty section types and the components behind them, that is about 12 KB gzipped, whether a foundation offers seven of the types or all thirty.
+- **A few foundations of one workspace** can avoid it, since you know what each one uses. Measured on three foundations sharing 89 files, one library for all of them put 229 more selectors, 3 KB gzipped, into the CSS of a foundation that used none of the components behind them.
+
+For the second, split shared files by the foundations that use them, a library per group:
 
 | Used by | Library |
 |---|---|

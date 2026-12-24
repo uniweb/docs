@@ -45,7 +45,7 @@ A secondary foundation loaded at runtime via URL. Contributes section types but 
 A `query:` or `fetch:` declaration on a section, a page or the site. It names a query, may narrow it with its own `where`, `sort` and `limit` — never widening it — and fills a `content.data` key the section's component declares. A page's fetch reaches its own sections and its child pages' sections. See [Data Fetching](./data-fetching.md).
 
 **Foundation**
-A Vite library project containing React components — the site's source code. Lives in `src/` (single-foundation case), or `foundations/*/`, `*/src/` for multi-foundation layouts. Builds to `dist/entry.js` + `dist/meta/schema.json`. Provides section types, layouts, and theme variable declarations. See [Building with Uniweb](../development/building-with-uniweb.md).
+What a site is made with, in React: the section types its authors choose from, its layouts, and the theme variables it declares. It is the site's source code, named in its `site.yml`. Lives in `src/` (single-foundation case), or `foundations/*/`, `*/src/` for multi-foundation layouts. Builds to `dist/entry.js` + `dist/meta/schema.json`. See [Building with Uniweb](../development/building-with-uniweb.md).
 
 **Frontmatter**
 The YAML block between `---` markers at the top of a markdown file. Contains `type:` (which component renders this section), `theme:`, params, and other configuration. This is the binding mechanism between content and code.
@@ -60,7 +60,7 @@ Repeating content groups within a single markdown file, created by headings afte
 A page-level structure component that arranges areas (header, footer, sidebar, body). Lives in `src/layouts/` in the foundation and `layout/` in the site. The configuration cascade determines which layout each page uses. See [Custom Layouts](../development/custom-layouts.md).
 
 **Library**
-A local package several foundations depend on, holding the components, hooks, logic and data types they share. It offers no section type of its own: each foundation keeps its own section types and look, and imports the library's code as from any package. In a folder of the workspace or beside it; `uniweb add library` makes and wires one. See [Libraries](../development/libraries.md).
+What foundations are made with: a package they share code through, holding section types, components, hooks, logic and data types. No site names it and no author sees it. Each foundation imports what it needs, and passes on the section types it chooses to offer. In a folder of the workspace or beside it, which `uniweb add library` makes and wires, or installed from npm. See [Libraries](../development/libraries.md).
 
 **Member**
 Someone who signs in to a site that has an Application Engine: a learner, a client, an attendee. A member has entries of their own, and sees what the engine lets them see. See [Building a Solution](../web-apps/building-a-solution.md).

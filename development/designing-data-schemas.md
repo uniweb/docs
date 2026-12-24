@@ -338,7 +338,7 @@ The pattern: `person` is flat and independent; `course` **namespaces** its own f
 
 ## From schema to a live experience
 
-A schema isn't the destination — it's the contract that lets a **foundation** (the React component library that renders your content) turn records into pages. The last step is wiring data to components, and it reads the same whether or not you have a backend:
+A schema isn't the destination — it's the contract that lets a **foundation** (the React code that renders your content) turn records into pages. The last step is wiring data to components, and it reads the same whether or not you have a backend:
 
 - **Content-driven site.** A page names `query: courses`; a `CourseGrid` whose component declares `courses` receives the query's records as `content.data.courses`; on a `[slug]/` parametric page, a `CoursePage` or `LessonViewer` receives the one course the URL names as `content.data.courses[0]`. No `fetch()`, no cache code — see [Working with Data](./working-with-data.md).
 - **App-based solution.** The same components read the same `content.data.courses` — only now the backend serves it, gated by accounts and purchases. A well-built foundation lights up extra affordances when a backend is present (a price tag, an "enroll" button, a progress bar) and degrades gracefully to read-only content when it isn't.

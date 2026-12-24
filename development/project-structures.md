@@ -355,13 +355,13 @@ packages:
 
 The wiring is the same as the sibling extension recipe, organized for scale. Each site declares the extensions it needs, and finds them by the same rule: a site in `sites/marketing/` looks in `sites/` first, then at the workspace root, where `extensions/effects/` is. Its build copies each one into its own `dist/`.
 
-**When to use it:** Multiple extensions shared across multiple sites — typically a larger project with a team maintaining the extension library.
+**When to use it:** Multiple extensions shared across multiple sites — typically a larger project with a team maintaining the extensions.
 
 **Trade-off:** More folders for the same wiring. For a single extension used by one site, the sibling layout is less ceremony.
 
 ### Libraries
 
-A library is a package several foundations depend on, holding the components, logic and data types they share, while each keeps its own section types and look ([Libraries](./libraries.md)). It goes beside the other kinds, at the workspace root in every layout:
+A library is a package that foundations share code through: section types, components, logic and data types. Each foundation imports what it needs, and keeps its own vocabulary and look ([Libraries](./libraries.md)). It goes beside the other kinds, at the workspace root in every layout:
 
 ```
 my-workspace/
@@ -391,7 +391,7 @@ packages:
 
 In a single layout it is `ui/` beside `src/` and `site/`; with co-located projects it is `libraries/ui/` at the workspace root, which each project's foundation depends on. `uniweb add library libraries/ui --foundation classic,modern` makes it and writes the wiring shown.
 
-**When to use it:** Two foundations need the same component, hook or data type. A library is how co-located projects share code while each keeps its own foundation. When foundations share different parts with different partners, give each group its own library, since each foundation's CSS holds the classes of every library it imports ([Libraries § Splitting shared code by who uses it](./libraries.md#splitting-shared-code-by-who-uses-it)).
+**When to use it:** Two foundations need the same component, hook or data type. A library is how co-located projects share code while each keeps its own foundation. When foundations share different parts with different partners, a library for each group keeps the classes of parts it doesn't use out of a foundation's CSS ([Libraries § One library, or several](./libraries.md#one-library-or-several)).
 
 **Trade-off:** Each foundation bundles the library, so a change in it reaches a site with that site's foundation: at its next build, and on a hosted site with the foundation's next release. A library in another repository can stay in its own folder beside the workspace (`uniweb add library ../acme-shared`), or be kept inside it as a git submodule or a clone: see [Libraries](./libraries.md#a-library-outside-the-workspace).
 

@@ -4,7 +4,7 @@ description: "Foundations range from bundled with one site to portable across ma
 
 # Foundation Categories
 
-Every Uniweb foundation is a Vite library project that builds to `entry.js`. But foundations vary in how much they know about the site they serve. A foundation that hardcodes an API endpoint and a color palette works fine — for one site. A foundation that delegates those decisions to the site works everywhere.
+Every Uniweb foundation is React code that Vite builds into a module its sites load, `entry.js`. But foundations vary in how much they know about the site they serve. A foundation that hardcodes an API endpoint and a color palette works fine — for one site. A foundation that delegates those decisions to the site works everywhere.
 
 This isn't a quality distinction. It's a trade-off between simplicity and reusability, and the right answer depends on what you're building.
 
@@ -72,7 +72,7 @@ A portfolio site, a startup landing page, a weekend project — bundled is fine.
 
 - The foundation might serve more than one site
 - You want content authors to change data sources or theming without code changes
-- You're building a component library that others will use
+- You're making a foundation that others will build sites with
 - You want the runtime to handle data fetching and caching for you
 
 A design system, a multi-brand marketing site, an agency template — portable pays for itself quickly. The upfront learning (fetch configs, semantic tokens, meta.js) removes ongoing work (loading states, theme maps, cache invalidation).

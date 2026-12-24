@@ -16,7 +16,7 @@ A Uniweb project is a workspace with two packages (or more, as it grows):
 
 ```
 my-project/
-├── src/                     # React components (Vite library build) — the foundation
+├── src/                     # React components, built with Vite — the foundation
 │   └── sections/
 │       └── Hero.jsx
 ├── site/                    # Content + routing (Vite app)
@@ -26,7 +26,7 @@ my-project/
 └── pnpm-workspace.yaml
 ```
 
-**Foundation** is a standard Vite library project, living in `src/` (the *site's source code* — that's the framing). It builds to a single `entry.js` bundle plus a `meta/schema.json` that describes what's inside. Your React code lives here — components, hooks, styles, whatever you need.
+**Foundation** is React code built with Vite, living in `src/` (the *site's source code* — that's the framing). It builds to `entry.js`, the module a site loads, plus a `meta/schema.json` that describes what's inside. Your React code lives here — components, hooks, styles, whatever you need.
 
 **Site** is a standard Vite app with file-based routing. Each folder in `pages/` is a route. Markdown files inside a folder define the sections on that page. The runtime loads the foundation and renders the right component for each section.
 
