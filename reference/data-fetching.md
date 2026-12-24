@@ -338,6 +338,7 @@ export default function TeamGrid({ content, block }) {
 If a fetch fails:
 
 - The key it fills is `null` in `content.data` — never `[]`, which means "no records" — and the message is on `block.dataError[key]`
+- When a site's own [backend](../web-apps/the-application-engine.md) doesn't answer, and nothing else had records for the key, that is a failure too, not an empty list: a calendar doesn't say there is nothing on it while the backend is starting
 - A warning is logged during the build
 - The page still renders
 
