@@ -391,7 +391,7 @@ packages:
 
 In a single layout it is `ui/` beside `src/` and `site/`; with co-located projects it is `libraries/ui/` at the workspace root, which each project's foundation depends on. `uniweb add library libraries/ui --foundation classic,modern` makes it and writes the wiring shown.
 
-**When to use it:** Two foundations need the same component, hook or data type. A library is how co-located projects share code while each keeps its own foundation. When foundations share different parts with different partners, a library for each group keeps the classes of parts it doesn't use out of a foundation's CSS ([Libraries § One library, or several](./libraries.md#one-library-or-several)).
+**When to use it:** Two foundations need the same component, hook or data type. A library is how co-located projects share code while each keeps its own foundation. One is enough even when each foundation uses a different part of it, since each gets only what it uses ([Libraries § One library, or several](./libraries.md#one-library-or-several)).
 
 **Trade-off:** Each foundation bundles the library, so a change in it reaches a site with that site's foundation: at its next build, and on a hosted site with the foundation's next release. A library in another repository can stay in its own folder beside the workspace (`uniweb add library ../acme-shared`), or be kept inside it as a git submodule or a clone: see [Libraries](./libraries.md#a-library-outside-the-workspace).
 

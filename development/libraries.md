@@ -4,7 +4,7 @@ description: "What a library is and how it differs from a foundation: section ty
 
 # Libraries: Code That Foundations Share
 
-A **library** is a package that foundations share code through: section types, the components behind them, hooks and logic, and the data types their records follow. Each foundation imports what it needs, as from any package. The code it doesn't import never reaches its sites.
+A **library** is a package that foundations share code through: section types, the components behind them, hooks and logic, and the data types their records follow. Each foundation imports what it needs, as from any package. The rest of the library, its code and its classes alike, never reaches its sites.
 
 Often one begins as two copies. Two foundations need the same pricing card, the same sign-up form or the same footer, and a copy in each means every fix is made twice, and the copies drift apart the first time someone forgets. A library holds that code once, and a fix in it reaches every site that uses it at its next build.
 
@@ -77,7 +77,7 @@ libraries/ui/
 @import "ui/styles.css";
 ```
 
-The library's stylesheet tells Tailwind to read the library's own files, relative to the stylesheet, the way kit's does, so its classes reach each foundation's CSS wherever the package manager installed it. Without that import they are in no CSS at all: not the foundation's, and not a site's. The build says so, and names the line to add.
+The library's stylesheet tells Tailwind to read the library's own files, relative to the stylesheet, the way kit's does, wherever the package manager installed it. Each foundation's CSS then has the classes of the components it uses ([below](#classes)). Without that import they are in no CSS at all: not the foundation's, and not a site's. The build says so, and names the line to add.
 
 Run the command again with another `--foundation` to wire one more; with no `--foundation`, it wires the workspace's foundation when there is only one. The package is named for its folder, as a foundation is.
 
@@ -131,6 +131,29 @@ export default function PlanCard({ name, price }) {
 Each foundation declares the vars in its `main.js` (`classic` with a 2px radius and no shadow, `modern` with 1.25rem and a deep one), and each site can set them again in `theme.yml`. The same component then looks classic in one foundation and modern in the other.
 
 Import `@uniweb/core` by its bare name only, as kit does. A subpath import bundles a second copy of it into the foundation.
+
+`uniweb add library` also writes `"sideEffects": ["*.css"]` in the library's `package.json`, which says that importing one of its files does nothing by itself. That lets a build drop the components a foundation didn't ask for when it takes one from `index.js`, so add it to a library that lacks it. A file that does do something as it's imported, such as a polyfill, goes in that list too, `["*.css", "./polyfill.js"]`: otherwise a build drops it, while `uniweb dev` runs it.
+
+### Classes
+
+Of kit and of a library, a build has Tailwind read only the files the foundation bundles. So a component's classes arrive with the component, and a component the foundation doesn't use adds nothing to its CSS. Tailwind finds a class by its full name, so write each one in full in the component that uses it, or in a file that component imports:
+
+- **A list of classes in a file nothing imports**, a safelist, isn't read. Give them in the library's `styles.css` instead: `@source inline("bg-red-50 bg-green-50");`.
+- **A name put together from parts**, `grid-cols-${n}`, is nowhere for Tailwind to find. A map from each value to a full name is ([Static Class Maps](./component-patterns.md#static-class-maps)).
+- **`uniweb dev` reads the whole library**, so that a component you've just imported is styled at once. A class that only an unused component writes is there under `uniweb dev`, and not in a build.
+
+Rules the library's `styles.css` writes itself are different: each foundation that imports it has all of them. Write one that only some components need as a utility, and it goes only to the foundations whose code uses it:
+
+```css
+/* libraries/ui/styles.css */
+@source "./**/*.{js,jsx}";
+
+@utility plan-ribbon {
+  position: absolute;
+  inset-inline-end: 1rem;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+}
+```
 
 ### Section types
 
@@ -214,32 +237,17 @@ Foundations often begin as copies of one another, and much of their code is stil
    diff -r -x '*.map' /tmp/main-before sites/main/dist && diff -r -x '*.map' /tmp/classic-before foundations/classic/dist && echo "the same"
    ```
 
-   The same files mean the move changed nothing a visitor sees, and nothing a publish sends: each foundation builds to the code it built to before, so the move alone gives a synced site nothing new to release. Sourcemaps are left out because they name each file's source path, which the move changes; no visitor loads one, and a publish doesn't send them.
+   The same files mean the move changed nothing a visitor sees, and nothing a publish sends: each foundation builds to the code it built to before, so the move alone gives a synced site nothing new to release. One difference changes no page: a foundation that kept a copy it never used loses that copy's classes from its CSS. Sourcemaps are left out because they name each file's source path, which the move changes; no visitor loads one, and a publish doesn't send them.
 
 ---
 
 ## One library, or several
 
-A library's size is no reason to split it: each foundation bundles the code it imports, and leaves the rest. Its styles are the exception. A foundation's `@import "ui/styles.css"` has Tailwind read every file of the library, which gives the foundation the classes of components it never draws.
+One is enough for most projects, however large it grows. Each foundation gets the code it imports and that code's classes, so a library of two hundred components costs a foundation that uses three of them what a library of three would. Only the rules its `styles.css` writes itself go to every one ([above](#classes)).
 
-- **A collection meant for any foundation** stays one library, since you can't know what each foundation will take. The styles are its price. For one of thirty section types and the components behind them, that is about 12 KB gzipped, whether a foundation offers seven of the types or all thirty.
-- **A few foundations of one workspace** can avoid it, since you know what each one uses. Measured on three foundations sharing 89 files, one library for all of them put 229 more selectors, 3 KB gzipped, into the CSS of a foundation that used none of the components behind them.
+What calls for a second one is who it's for: a library your company's projects share and one that is this workspace's alone, or the [data types](#data-types-in-a-library) of foundations that share no component. Make each with `uniweb add library`, naming the foundations that use it.
 
-For the second, split shared files by the foundations that use them, a library per group:
-
-| Used by | Library |
-|---|---|
-| `store`, `blog` and `portal` | `libraries/ui`: buttons, form controls, the footer |
-| `store` and `portal` | `libraries/commerce`: the cart, the price table |
-| `blog` and `portal` | `libraries/articles`: the article card, the author page |
-
-```bash
-uniweb add library libraries/ui --foundation store,blog,portal
-uniweb add library libraries/commerce --foundation store,portal
-uniweb add library libraries/articles --foundation blog,portal
-```
-
-A library that uses another names it in its own dependencies, `"ui": "file:../ui"` in `libraries/commerce/package.json`, written by hand since `add library` wires foundations, and imports it by name. Each foundation imports the stylesheet of every library it depends on, as `add library` wires it, so each foundation's CSS holds what it held when it had the copies.
+A library can use another. `libraries/commerce`, say, names `ui` in its own dependencies, `"ui": "file:../ui"`, written by hand since `add library` wires foundations, and imports it by name. Each foundation imports the stylesheet of every library it depends on, as `add library` wires it.
 
 A library that a foundation uses only through another is imported by that other one's stylesheet: `@import "ui/styles.css";` in `libraries/commerce/styles.css`, since a package manager may let only the package that depends on `ui` find it by name. When a line is missing, the build says which file it goes in.
 
@@ -367,7 +375,7 @@ pnpm --filter classic add @acme/components          # with npm: npm install @acm
 uniweb add section Hero --library @acme/components
 ```
 
-The second command writes the two files that [pass the type on](#section-types), in the foundation's own `sections/Hero/`, and the first time it also adds `@import "@acme/components/styles.css";` to the foundation's `styles.css`. Authors see the types the foundation passes on, and only those types' code reaches a site. The stylesheet has Tailwind read the whole library, so the foundation's CSS holds the classes of every type in it, offered or not.
+The second command writes the two files that [pass the type on](#section-types), in the foundation's own `sections/Hero/`, and the first time it also adds `@import "@acme/components/styles.css";` to the foundation's `styles.css`. Authors see the types the foundation passes on, and only those types' code and classes reach a site.
 
 - **To see what it has**, name a type it doesn't: the command writes nothing, and lists its section types.
 - **To offer a type in another foundation**, add `--foundation docs`. A foundation that doesn't depend on the library yet is given the dependency.
@@ -382,7 +390,8 @@ The installed files are the package's, so don't edit them: an update replaces th
 A library that `uniweb add library` made is nearly a package anyone can install. In its `package.json`, take out `"private": true` and give it a name you can publish under, such as `@acme/components`. Then check what a foundation that installs it relies on:
 
 - **The source, as you wrote it.** Each foundation's build compiles the `.jsx` files with its own. If `package.json` has a `files` list, it includes `styles.css` and every folder the code is in.
-- **`"./styles.css"` in `exports`**, and the `@source` in that file which reads the library's own folder. Its classes reach a foundation through it, and it is how a build knows to say so when a foundation doesn't import it.
+- **`"./styles.css"` in `exports`**, and the `@source` in that file which reads the library's own folder. Its classes reach a foundation through it, and it is how a build knows to say so when a foundation doesn't import it. What else the file holds, every foundation has, so [write as a utility](#classes) what only some components need.
+- **`"sideEffects": ["*.css"]`**, as `uniweb add library` writes it, with any file that does something as it's imported.
 - **`"./sections/*"` in `exports`**, with each type in its own folder: `sections/Hero/index.jsx` and `sections/Hero/meta.js`. `uniweb add section --library` looks there.
 - **React, `@uniweb/kit` and `@uniweb/core` as peer dependencies**, whichever of them the code imports, so that it uses the foundation's copies. Write each range with a caret from the version you build with, `^1.8.9`: with a tilde, npm refuses to install the library once a project has kit's next minor. Such a minor can change something your code uses, so try the library on each one. Anything else it imports goes in `dependencies`.
 - **A fallback for every foundation var it reads**, `var(--card-radius, 0.75rem)`. Your own foundations declare those vars, and one that has just installed the library doesn't: with no fallback, that corner, margin or gap is missing. Name the vars in the README.
@@ -395,6 +404,7 @@ A library that `uniweb add library` made is nearly a package anyone can install.
 | What you see | What it means | What to do |
 |---|---|---|
 | `[uniweb] The foundation bundles ui, and its styles.css reads no classes from it, so any class only it writes is missing from …` | Tailwind never reads the library's files for this foundation, so classes only the library uses are in no CSS | add the line it names, `@import "ui/styles.css";`, to the stylesheet it names: the foundation's, or that of the library that depends on this one |
+| `[uniweb] The bundle holds code the build didn't see coming …` | a Vite plugin of the project's own adds an import that the source doesn't show, so Tailwind wasn't told to read that file | add the `@source` line it names to the foundation's `styles.css` |
 | `ui, a library it bundles, changed — rebuilding classic` | a site build found a library file newer than the foundation's build | nothing: the rebuild is the fix |
 | `The installed packages changed — rebuilding classic` | an install has changed the workspace's packages since the foundation's last build: kit, a library from npm or any other | nothing: the rebuild is the fix |
 | `Data schema '@acme/plan' is defined by 2 packages this foundation reads: …` | a type's file is in two packages, a library and a copy in a foundation say | keep one file, and name the type in full elsewhere; `uniweb doctor` lists each such type |
@@ -411,7 +421,7 @@ A library that `uniweb add library` made is nearly a package anyone can install.
 `uniweb add library` writes nothing a developer can't. For a package you make or keep yourself:
 
 1. List its folder in `pnpm-workspace.yaml` and in `package.json` `workspaces`, unless it is outside the workspace.
-2. Give it a `styles.css` holding `@source "./**/*.{js,jsx}";`, and `"./styles.css"` in its `exports` if it has an `exports` map.
+2. Give it a `styles.css` holding `@source "./**/*.{js,jsx}";`, with `"./styles.css"` in its `exports` if it has an `exports` map, and `"sideEffects": ["*.css"]` in its `package.json`.
 3. In each foundation: `"<name>": "file:<path to it>"` in `dependencies`, and `@import "<name>/styles.css";` in `styles.css`.
 4. For data types: `"uniweb": { "scope": "@acme" }` in its `package.json`, and the types in its `schemas/`.
 

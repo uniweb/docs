@@ -2018,7 +2018,7 @@ Kit's styles come as stylesheets a foundation imports in its `styles.css`, after
 
 | Import | What it does |
 |--------|--------------|
-| `@uniweb/kit/theme-tokens.css` | Makes the theme's tokens and palette Tailwind utilities (`text-heading`, `bg-section`, `bg-primary-600`), and has Tailwind read kit's own classes. See [Site Theming → Tailwind Integration](./site-theming.md#tailwind-integration). |
+| `@uniweb/kit/theme-tokens.css` | Makes the theme's tokens and palette Tailwind utilities (`text-heading`, `bg-section`, `bg-primary-600`), and has Tailwind read the classes of the kit components you use. See [Site Theming → Tailwind Integration](./site-theming.md#tailwind-integration). |
 | `@uniweb/kit/prose-tokens.css` | Long-form text, in `Prose` and `Render` ([Both need the prose stylesheet](#both-need-the-prose-stylesheet)), colored by the theme. A site tunes it with `prose-*` variables ([Site Theming → Long-form text](./site-theming.md#long-form-text)). |
 | `@uniweb/kit/math-tokens.css` | Lays out equations. Opt-in: a foundation that renders equations imports it as well as the prose stylesheet. |
 | `@uniweb/kit/callout-tokens.css` | Draws the concept blocks such as `md:warning`, which are otherwise plain prose. Opt-in. |
