@@ -525,6 +525,8 @@ pnpm install
 
 This creates `effects/`, lists it in `pnpm-workspace.yaml`, and wires `/effects/entry.js` — where the site loads it from — into the specified site's `site.yml`. Extensions are placed like foundations: to group them, name the folder (`uniweb add extension extensions/effects`). The extension builds like a foundation — run `uniweb build` from the workspace root to build everything in order.
 
+Its Tailwind classes work only inside an element with its own class, `ext-effects`, so they leave the site's other sections alone. `uniweb add section Chart --foundation effects` writes a section type with the class on its outermost element ([An extension's classes](./extending-your-site.md#an-extensions-classes)).
+
 The URL is written only when the site will find this extension there — the folder has to be one the site looks in (see [Extensions as siblings](#extensions-as-siblings)). For any other folder, the command creates the extension, leaves `site.yml` alone, and says where the site looks.
 
 Extensions are always runtime-loaded (via URL, not `file:` dependency). `uniweb dev` builds the extension when it needs to and serves its build; `uniweb build` copies it into the site's `dist/`. See [Extending Your Site](./extending-your-site.md) for the broader extensibility model.

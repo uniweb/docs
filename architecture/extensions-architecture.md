@@ -36,6 +36,8 @@ Extensions are purely additive. They bring more section types. They don't overri
 
 This constraint is what makes the system predictable. Adding an extension can't break existing pages — it can only make new section types available. Removing one might leave some sections without a matching type, but it won't change how existing types render.
 
+A stylesheet is the one thing that reaches further than the types it comes with, because a page has a single set of class names. So an extension made with `uniweb add extension` keeps its Tailwind classes to its own sections. One that imports Tailwind whole applies them to the whole page, where they can undo the primary foundation's ([An extension's classes](../development/extending-your-site.md#an-extensions-classes)).
+
 The rule also keeps the mental model simple for content authors. There's one theme, one layout system, one set of design tokens. Extensions add capabilities within that system. They don't alter the system itself.
 
 ## Sites without a local foundation

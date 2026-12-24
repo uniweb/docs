@@ -367,6 +367,8 @@ Same shape for `add site` (default folder `site/`, default package `site`, co-lo
 
 The same rule: `add extension effects` creates `effects/`, `add extension extensions/effects` creates `extensions/effects/`, and `--path` is the folder it goes in. An extension needs a name, or a `--path` that names its folder.
 
+The new extension's Tailwind classes work only inside an element with its own class (`ext-effects`), and `add section --foundation effects` puts that class on the outermost element of the section type it writes ([An extension's classes](../development/extending-your-site.md#an-extensions-classes)).
+
 A site loads a workspace extension from its own origin at `/<name>/entry.js`. The build finds it in `<name>/` or `extensions/<name>/`, in the folder the site is in or a folder above it up to the workspace root — the nearest first — and copies it into the site's output; `uniweb dev` serves it from the same folder. `add extension --site` writes that URL into the site's `site.yml` when the new extension is the one the site will find there; otherwise it writes nothing and says why.
 
 ### Package Naming

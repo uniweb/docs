@@ -225,6 +225,41 @@ export default {
 
 The build writes `role: "extension"` to the extension's `schema.json` and warns if the extension declares theme variables or layouts (since those belong to the primary foundation).
 
+#### An extension's classes
+
+A page with an extension has two stylesheets, the primary foundation's and then the extension's. When both are made with Tailwind they name the same classes, and of two rules for one property the browser follows the later one. So an extension whose stylesheet has `hidden`, and not `lg:block`, would hide the desktop menu that the primary foundation writes as `hidden lg:block`.
+
+`uniweb add extension effects` writes a stylesheet where that can't happen: Tailwind's classes work only inside an element with the extension's own class.
+
+```css
+/* effects/styles.css */
+@import "tailwindcss/theme.css" layer(theme);
+@import "@uniweb/kit/theme-tokens.css";
+
+@layer utilities {
+  .ext-effects {
+    @tailwind utilities;
+  }
+}
+```
+
+Each section type gives its outermost element that class, which `uniweb add section` writes for you:
+
+```jsx
+// effects/sections/ParticleHero/ParticleHero.jsx
+return (
+  <div className="ext-effects">
+    <section className="relative overflow-hidden py-24 sm:py-32 px-6">
+      {/* ... */}
+    </section>
+  </div>
+)
+```
+
+The classes work inside that element and not on it, so it takes no others. What a component draws elsewhere on the page, such as a dialog that a portal puts at the end of `<body>`, needs an outer element with the class too.
+
+An extension that imports Tailwind whole, with `@import "tailwindcss"`, still works, and its classes apply to the whole page. Its build says so, with the lines to change.
+
 **Installed to:** nothing — loaded by URL
 **Configured in:** `site/site.yml`
 
