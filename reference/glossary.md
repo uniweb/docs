@@ -36,7 +36,7 @@ The file a Model is written in — the fields a `person` or an `article` has. A 
 The Application Engine's edition for your machine: the full engine and PostgreSQL, licensed for development only and run in a container, with Docker or, on macOS 26 and later, Apple's `container`. It is free and doesn't expire. `uniweb dev` registers your data schemas on it, and the CLI never signs in to it: a site is published to Uniweb. See [Testing a Web App Locally](../web-apps/testing-locally.md#the-developer-edition).
 
 **Entity**
-One thing of a Model, as the Application Engine holds it, with its identity, its owner, who it is shared with and its history: one course, one enrollment. In a site's files the word is [record](#record): a file in `records/`. See [The Entity Model](../web-apps/the-entity-model.md).
+One thing of a Model, as the Application Engine holds it, with its identity, its owner, who it is shared with and its history: one course, one enrollment. In a site's files the word is **record**: a file in `records/`. See [The Entity Model](../web-apps/the-entity-model.md).
 
 **Extension**
 A secondary foundation loaded at runtime via URL. Contributes section types but doesn't provide layouts or theme variables. Declared in `site.yml` under `extensions:`. See [Extending Your Site](../development/extending-your-site.md).
