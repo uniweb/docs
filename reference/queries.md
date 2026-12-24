@@ -355,11 +355,13 @@ team:
   sort: name
 ```
 
-A page names it like any other query. Its records are fetched from the address by the visitor's
-browser — or by the build, when a fetch says `prerender: true` — and never through a host's records
-service; the build generates no file for it. A fetch narrows it like any query, over the records the
-endpoint returned, and its records carry [`$route`](./dynamic-routes.md#linking-to-a-record) like
-any others.
+A page names it like any other query. On a static site, the visitor's browser fetches its records
+from the address, or the build does when a fetch says `prerender: true`. A host that renders pages
+on request, as Uniweb hosting does, fetches them as it renders the page a visit starts on. It keeps
+that page for later visitors, so a page with few visits can show an answer up to a day old. An
+external query's records never come through a host's records service, and the build generates no
+file for it. A fetch narrows it like any query, over the records the endpoint returned, and its
+records carry [`$route`](./dynamic-routes.md#linking-to-a-record) like any others.
 
 ### `transform`
 

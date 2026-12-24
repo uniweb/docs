@@ -23,7 +23,7 @@ This guide says which of four shapes you are in, and what each one asks of you. 
 |---|---|---|
 | **the site itself** — `records/`, compiled to `/data/*.json` | a query, named by a `fetch:` or `query:`; nothing else | the framework, in the browser |
 | **a Uniweb host** that serves records live | the same query and the same `fetch:`; the host stamps where its records are | the host, which answers the query |
-| **a public JSON endpoint** | an **external query** — a query with `url:` — named the same way | the framework, in the browser, over what arrived |
+| **a public JSON endpoint** | an **external query** — a query with `url:` — named the same way | the framework, over what arrived |
 | **an API with its own base, headers, wire or query language** | a **transport** in the foundation, selected by the site | the transport |
 
 The first two rows are one declaration: name a query, develop against the file a local build generates from it, publish, and the page reads the host's live records with nothing changed.
@@ -62,7 +62,7 @@ What an external query declares:
 | `where`, `sort`, `limit` | the query, evaluated by the framework over the records the endpoint returned — they select its records. A page's `fetch:` then takes from those records, as from any query's |
 | `record` | the request for one record in full on a parametric page — `url`, `method`, `body`, `transform`; see [Parametric Pages → Where the record comes from](../reference/dynamic-routes.md#where-the-record-comes-from) |
 
-A fetch of an external query runs in the browser; `prerender: true` on the fetch has the build call it instead. It is never sent to a host's records service, and the build compiles no file for it. Beside `url:`, the keys that describe the site's own records — `schema`, `scope`, `deferred`, `excerpt` — stop the build.
+On a static site, a fetch of an external query runs in the browser; `prerender: true` on the fetch has the build call it instead. A host that renders pages on request calls it as it renders the page a visit starts on. It is never sent to a host's records service, and the build compiles no file for it. Beside `url:`, the keys that describe the site's own records — `schema`, `scope`, `deferred`, `excerpt` — stop the build.
 
 The operators run **after** the response, over the whole set the endpoint returned. That is exactly right for an endpoint that returns everything, and wrong for one that pages or filters on its own — `limit: 20` over a paginated endpoint is twenty of *something*. When the API needs to be asked rather than read, you are in the transport shape.
 

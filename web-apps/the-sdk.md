@@ -216,7 +216,9 @@ whatever the blueprint opens of its type, while the members who may read it stil
 `disabled: true`. Whoever may delete an entry may make it a draft, its owner or someone given
 `admin` on it, and `mayDo(entry, 'draft')` says whether the viewer may. One switch serves every
 type, so no type needs a field of its own saying who may see an entry: members read what the
-engine's access gives them, and visitors read the blueprint's public queries, less the drafts.
+engine's access gives them, and visitors read the blueprint's public queries, less the drafts. A page
+the host had already rendered can still show the entry to its next visitor, up to a day later, so don't
+promise members that it disappears at once.
 
 **Ask questions of what a member may read.** A list shows a type's entries newest first; a
 question chooses them by what they hold. `useEntityQuery({ schema, where, sort })` answers the

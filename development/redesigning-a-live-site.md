@@ -41,7 +41,7 @@ uniweb dev
 
 **Send nothing from the branch to the backend until it's merged:** no `push`, `publish`, `sync` or `register`. The backend holds one version of the site's content, the one Uniweb App edits, and the foundation's released versions:
 
-- A push makes the branch's content the site's: Uniweb App shows it, and the next publish, yours or an author's, takes it live. Records the branch added, changed or removed are live at once on a site that serves them, since a published site reads its records as the backend holds them.
+- A push makes the branch's content the site's: Uniweb App shows it, and the next publish, yours or an author's, takes it live. Records the branch added, changed or removed don't wait for that publish on a site that serves them, since a published site reads its records as the backend holds them. They go live with the push, and [a page already rendered shows them from its second visit](./deploying.md#synced--you-in-files-authors-in-the-app).
 - A push also releases the branch's foundation code as the foundation's next version, the one the app shows the site with and the next publish takes live.
 - A version the branch registers with `uniweb register` stays registered. A release of the major the site names reaches every site on that major at its next publish, and the first release of a new major is what every later release of it must keep.
 

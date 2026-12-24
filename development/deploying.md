@@ -44,7 +44,7 @@ From then on:
 
 **Nobody's work is overwritten without asking.** A push that would overwrite changes made in the app since your last pull is refused before anything is written; merge them in with `uniweb pull` (or `uniweb refresh`) and push again. Edits to different sections never collide, and where the same text changed on both sides you resolve the conflict markers in git, like any merge, then `git commit`. `--force` is the deliberate overwrite in either direction: on `push` it replaces the backend's changes, on `pull` it discards your local ones.
 
-**A pushed site is a draft.** Authors see it in the app as soon as you push; visitors see nothing until the site goes live, with `uniweb publish` or from the app. Records are the exception once it is live: a site that serves its records (`records: true` under `services:`) reads them as the backend holds them, so a record a push adds, changes or removes is live at once, as is one saved in the app.
+**A pushed site is a draft.** Authors see it in the app as soon as you push; visitors see nothing until the site goes live, with `uniweb publish` or from the app. Records are the exception once it is live: a site that serves its records (`records: true` under `services:`) reads them as the backend holds them, so a record a push adds, changes or removes needs no publish, and neither does one saved in the app. Visitors see the change soon after, not at once: a page the host has already rendered is shown to its next visitor as it was, up to a day later, and that visit refreshes it. A page's Markdown, `llms.txt` and the sitemap can be an hour behind.
 
 **Collaboration happens on both sides at once:** teammates through git, authors through the app. `uniweb refresh` takes both kinds of change into your project.
 
