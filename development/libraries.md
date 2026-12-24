@@ -141,6 +141,7 @@ Of kit and of a library, a build has Tailwind read only the files the foundation
 - **A list of classes in a file nothing imports**, a safelist, isn't read. Give them in the library's `styles.css` instead: `@source inline("bg-red-50 bg-green-50");`.
 - **A name put together from parts**, `grid-cols-${n}`, is nowhere for Tailwind to find. A map from each value to a full name is ([Static Class Maps](./component-patterns.md#static-class-maps)).
 - **`uniweb dev` reads the whole library**, so that a component you've just imported is styled at once. A class that only an unused component writes is there under `uniweb dev`, and not in a build.
+- **An extension that imports Tailwind whole** gets every class of kit and of its libraries. Its classes apply to the whole page, after the site's own, and leaving some out would let the rest undo those. Its build says how to keep them to its own sections, and then it gets only what it uses ([An extension's classes](./extending-your-site.md#an-extensions-classes)).
 
 Rules the library's `styles.css` writes itself are different: each foundation that imports it has all of them. Write one that only some components need as a utility, and it goes only to the foundations whose code uses it:
 
