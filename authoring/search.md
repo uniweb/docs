@@ -104,7 +104,7 @@ Every provider returns the same result shape, so a search UI is written once.
 
 `sectionId`, `anchor`, `description`, `component`, `snippetText`, `matches`, `group`, `item`
 
-Whether one of these arrives is a *deployment* fact, not a content fact — the same site yields `item` (a record's fields; `group` names the query it came from) from a server provider and `null` from the local index, while `matches` goes the other way. Render them defensively:
+For a record, `group` names the query it came from and `item` holds its fields: from the built-in index, the short ones a card shows. Whether one of these arrives is a *deployment* fact, not a content fact: a search service of your own may send none of them. Render them defensively:
 
 ```jsx
 {result.item?.image && <img src={result.item.image} alt="" />}
