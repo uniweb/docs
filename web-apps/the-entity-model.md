@@ -204,8 +204,9 @@ and it is exactly what a UI card needs.
 The engine keeps every brief current, and it is what a reference to the entity shows and what a list
 of entities carries. Two consequences:
 
-- **The brief is seen by whoever can reference the entity.** Keep anything private in another
-  section.
+- **The brief is seen by whoever can reference the entity:** whoever may read it, whoever bought
+  something that includes it, and everyone where a [public query](../reference/blueprint.md#the-keys)
+  serves it. Keep anything private in another section.
 - **A Model with no brief can't be referenced.** Content that *is* a list, a menu or a form, has no
   single section to be its card, and needs none.
 
