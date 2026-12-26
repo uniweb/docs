@@ -524,15 +524,31 @@ function SearchBox({ website }) {
 | `clear()` | drop results and reset |
 | `preload()` | warm the index ahead of first use — a no-op for providers with nothing to warm |
 
+**Searching part of a site.** `query` takes options that say where to look:
+
+| Option | |
+|---|---|
+| `schema` | only the records of one type, named as your foundation names it elsewhere: `'@/person'`, `'@std/article'`. A type none of the site's [queries](./queries.md) reads finds nothing |
+| `route` | only one page and what is under it: `'/docs'` |
+| `type` | only one kind of result: `'page'`, `'section'` or `'record'` |
+| `limit` | how many results at most, 10 by default |
+
+```jsx
+// On a page of people, search the people
+<input onChange={(e) => query(e.target.value, { schema: '@/person' })} />
+```
+
+These narrow the search itself, so someone searching for people gets the ten best people, even
+where ten articles match the words better.
+
 **`total` is `null` when unknown, and that is a normal state rather than an error.** A local index
 always knows the count; an endpoint knows it only if it reports one. Whether a count arrives is a
 property of how the site is deployed, not of its content — so render the count conditionally and the
 results unconditionally.
 
-⚠️ `total` is also `null` when a `type:` or `route:` filter narrowed the results locally. A server
-that does not apply those filters counted a different set, and reporting its number beside a
-narrowed list would read as "showing 1 of 47" next to a filter that produced the 1 — consistent and
-wrong.
+⚠️ `total` is also `null` when a search of part of the site was answered by a search server that
+can't look in one part. Such a server answers from the whole site, and `useSearch` leaves out what
+wasn't asked for, so the list can be short, and the server's count is of something else.
 
 Every result carries a guaranteed core — `id`, `type`, `route`, `href`, `title`, `pageTitle`,
 `excerpt`, `snippetHtml` — so a component may render those unconditionally. Everything else

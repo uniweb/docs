@@ -75,6 +75,20 @@ services:
 
 A host that serves your site may offer search itself: `search: true` under `services:` asks for it, and the host supplies the address. A server endpoint of your own is the other way round — it asks your host to leave its own search off, so yours answers.
 
+**What the server is asked.** The visitor's words, the language and how many results to show. A search of part of the site says which part too:
+
+```
+GET /_search?q=ada&lang=en&limit=10&schema=@acme/person
+```
+
+| Parameter | |
+|---|---|
+| `schema` | only the records of one type, spelled as the site's [queries](../reference/queries.md) spell it |
+| `route` | only one page and what is under it, at the address that language shows |
+| `type` | only `page`, `section` or `record` |
+
+A server that looks only there gives the best results of that part, and a `total` of what matches in it. One that ignores these still works: the browser leaves out what wasn't asked for, so there can be fewer results than match. For `schema`, that goes by each result's `group`, the name of the query its record came from.
+
 The response envelope is read leniently — `{ results: [...] }`, `{ hits: [...] }`, `{ items: [...] }`, or a bare array all work — so a self-hosted search backend usually needs no adapter.
 
 ### Graceful degradation
