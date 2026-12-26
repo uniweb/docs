@@ -711,6 +711,16 @@ The shared `@uniweb/schemas` package provides a common vocabulary any foundation
 
 Each one's fields are in [its file](https://github.com/uniweb/schemas/tree/main/src/standard). A foundation installs nothing to use them: the build carries its own copy of `@uniweb/schemas`. A type registered under another scope works the same way, by its full name (`@acme/member`).
 
+**For academic institutions**, the same package has a second set, used the same way, with its records in `records/academic/<name>/`:
+
+| Ref | Description |
+|------|-------------|
+| `@academic/profile` | A person's public profile: who they are, what they work on, and the work they choose to show |
+| `@academic/project` | A research project, with its people, its partners and what came out of it |
+| `@academic/group` | A research group, a lab or a centre, with its people, its partners and its work |
+
+A project's and a group's `members` reference profiles, each with a role. All three have a `publications` and an `articles` section, a list with one reference an item, to `@std/publication` and `@std/article` records. Their fields are in [their files](https://github.com/uniweb/schemas/tree/main/src/academic).
+
 #### Routing a scope with `schemas.config.js`
 
 By default an `@org/name` ref resolves to a *package* — the `@org/schemas` package in the foundation's `node_modules`. A foundation can instead **route a scope to a directory**: a plain folder of schema files anywhere on disk, with no package and no install. Add an optional `schemas.config.js` at the foundation root:
