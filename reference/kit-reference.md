@@ -1568,6 +1568,7 @@ which maps the record's fields to schema.org for you, with the page's `@id`s and
 | `@std/service` | a `Service`, provided by the site's publisher |
 | `@std/testimonial` | a `Review` of the site's publisher, with its rating out of five |
 | `@std/publication` | a `ScholarlyArticle`, `Book`, `Chapter`, `Thesis` or `Report`: authors with affiliation and ORCID, venue, DOI |
+| `@academic/publication` | the same, from its citation: authors by name, where it appeared, DOI |
 | `@std/session` | an `Event` held every week: its days and hours as a `Schedule` on its place's clock, its season and the days it isn't held, its place, who leads it and where to book it |
 | `@std/offer` | an `Offer` of the site's publisher: what is offered, its terms, the days it holds, the place it is offered at and where to take it up |
 
