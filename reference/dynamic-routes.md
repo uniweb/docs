@@ -547,14 +547,15 @@ from the record on a hit. No `useEffect`, no `document.title`.
 
 | record field | page property |
 |---|---|
-| `title`, else `name`, else its folder entry's `label`, else the record's handle | page title (browser tab) |
+| the fields its data schema gives as its [`title:`](../development/data-schemas.md#what-an-entry-is-called-title); else `title`, `name`, its folder entry's `label`, or the record's handle, the first there is | page title (browser tab) |
 | `description` / `excerpt` | meta description |
 
 The title rule is the same everywhere a record is named — the page in the browser, the
 prerendered page, and the record's entry in the search index — so a record with no
-`title` field still titles its own page: a person by its `name`, a
-[link](./content-collections.md#link-records) by its folder entry's `label`. Only text
-counts: a field holding an object is skipped for the next one.
+`title` field still titles its own page: a person by its `name`, or by the first and family
+names its schema gives as its title, and a [link](./content-collections.md#link-records) by
+its folder entry's `label`. Only text counts: a field holding an object is skipped for the
+next one.
 
 ---
 

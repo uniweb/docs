@@ -58,6 +58,7 @@ source_locale: en             # the language the inline text is written in
 linkable: true                # may other schemas reference this one? (default: yes)
 grantable: true               # may an entry be shared, one at a time? (default: yes)
 open_to_members: true         # in an organization, does every member reach its entries? (default: yes)
+title: topic                  # the field an entry is called by, or a list of them (default: `title`, else `name`)
 ```
 
 `label`, `plural` and `description` are plain strings in the source language, so
@@ -276,6 +277,24 @@ fields:
 ```
 
 `sort_date` is a **schema-level** key, and its value is the **name of a date field** — not `true`/`false`, and not something you put on the field itself. With the flat `fields:` form the whole field set is the record's card, so any date field there can be the axis. With the `sections:` form, name a field in the **brief** section; a schema with no brief has no sort axis. It takes effect once the schema is [registered](#registering-schemas). (`sortDate` is accepted as an alias.)
+
+### What an entry is called: `title`
+
+A page about one entry goes by its title: in the browser's tab, in the preview of a link to it, and in search results. By default that is the entry's `title` field, else its `name`. Where neither says it, or it takes several fields, the schema names them:
+
+```yaml
+# foundation/schemas/member.yml
+name: member
+title: [first_name, family_name]     # "Alice Tremblay"
+fields:
+  first_name:  string
+  family_name: { type: string, required: true }
+  role:        string
+```
+
+`title` is a **schema-level** key: the name of one field, or a list of them in order. Their texts are joined by a space, and an empty one is skipped, so a member with a single name goes by that. Each is a plain text, number or date field of the record's card, which with the `sections:` form is the **brief** section. Nobody fills in anything more for it.
+
+It is your foundation's build that reads it, for each type its section types declare in `data:`, so it takes effect the next time you build the foundation. The build also warns about a type that one of your section types shows a single entry of, when nothing says what one is called.
 
 ---
 

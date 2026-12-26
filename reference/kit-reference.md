@@ -538,7 +538,8 @@ Every result carries a guaranteed core — `id`, `type`, `route`, `href`, `title
 `excerpt`, `snippetHtml` — so a component may render those unconditionally. Everything else
 (`matches`, `item`, `group`, `sectionId`, …) is provider-optional and `null` where unavailable,
 for the same reason `total` is. `snippetHtml` contains `<mark>` elements: render it through kit's
-`SafeHtml`, never as text.
+`SafeHtml`, never as text. A result for a record has the title its page has
+([which fields make it](../development/data-schemas.md#what-an-entry-is-called-title)), and its fields in `item`.
 
 For a count outside React, `createSearchClient(website).queryWithTotal(text, options)` returns
 `{ results, total }`; plain `query()` returns the results array.
