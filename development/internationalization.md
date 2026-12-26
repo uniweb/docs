@@ -433,7 +433,7 @@ Edit language files, replacing source text (or empty strings) with translations:
 }
 ```
 
-A plain-text value for such a sentence produces a plain-text paragraph. `page:` references, root-relative paths and full URLs are all carried through verbatim as hrefs.
+A plain-text value for such a sentence produces a plain-text paragraph. `page:` references, root-relative paths and full URLs are all carried through verbatim as hrefs. So is a link to a heading, and a heading's address follows its words in each language: where *Drag and drop* is translated as *Glisser-déposer*, write `#glisser-déposer` for `#drag-and-drop`, or the link leads nowhere on the French page.
 
 **An element made only of links is the exception** — a button, or buttons on consecutive lines (one paragraph, so one string). A value with no link of its own is their labels: the whole value for one link, a line each for several. Each keeps its source link, target and options (`{role=primary icon=…}`) included:
 
