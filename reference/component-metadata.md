@@ -718,8 +718,9 @@ Each one's fields are in [its file](https://github.com/uniweb/schemas/tree/main/
 | `@academic/profile` | A person's public profile: who they are, what they work on, and the work they choose to show |
 | `@academic/project` | A research project, with its people, its partners and what came out of it |
 | `@academic/group` | A research group, a lab or a centre, with its people, its partners and its work |
+| `@academic/unit` | An academic unit, such as a faculty, a school or a department, and the unit it is part of |
 
-A project's and a group's `members` reference profiles, each with a role. All three have a `publications` and an `articles` section, a list with one reference an item, to `@std/publication` and `@std/article` records. Their fields are in [their files](https://github.com/uniweb/schemas/tree/main/src/academic).
+A profile, a project and a group each reference their `unit` in their brief, so a card can show it. Each has a `publications` and an `articles` section, a list with one reference an item, to `@std/publication` and `@std/article` records. A project's and a group's `members` reference profiles, each with a role. Their fields are in [their files](https://github.com/uniweb/schemas/tree/main/src/academic).
 
 #### Routing a scope with `schemas.config.js`
 
