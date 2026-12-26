@@ -276,12 +276,21 @@ The folder's name says what the segment matches:
 | `[username]` | `/users/:username` | the record's own `username` field |
 
 Records compiled from `records/` carry `$name`: the file's name. A host that answers
-queries serves `$name` too, so a `[slug]` page matches the same way on every site. An
-[external query](./queries.md#external-queries)'s records are entries in no folder and
-have no `$name`: its query binds the URL's last segment to one of their fields —
-`where: { slug: :slug }` ([Queries → Which field the URL names](./queries.md#which-field-the-url-names-slug)) —
-and the page matches that field instead. Values compare
-as strings — `/products/42` matches a record whose `id` is the number `42`.
+queries serves `$name` for the site's own records too, so a `[slug]` page matches those the
+same way on every site.
+
+**A record that isn't one of the site's own has no `$name`,** so under `[slug]` it has no page
+and no `$route`, and search and the sitemap leave it out. Which folder to use depends on where
+it comes from:
+
+- **An entry of your web app** that a [public query](./blueprint.md#the-keys) shows, such as a
+  member's profile, carries its identity, `$uuid`. Give its page a `[uuid]` folder.
+- **An [external query](./queries.md#external-queries)'s record** carries only its own fields.
+  The query binds the URL's last segment to one of them — `where: { slug: :slug }`
+  ([Queries → Which field the URL names](./queries.md#which-field-the-url-names-slug)) — and a
+  `[slug]` page matches that field instead.
+
+Values compare as strings — `/products/42` matches a record whose `id` is the number `42`.
 
 A field that holds **several values** matches **any member**: a record with
 `department: ['biology', 'genetics']` is reached at `/depts/biology` *and* at
