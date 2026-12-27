@@ -278,21 +278,35 @@ fields:
 
 `sort_date` is a **schema-level** key, and its value is the **name of a date field** — not `true`/`false`, and not something you put on the field itself. With the flat `fields:` form the whole field set is the record's card, so any date field there can be the axis. With the `sections:` form, name a field in the **brief** section; a schema with no brief has no sort axis. It takes effect once the schema is [registered](#registering-schemas). (`sortDate` is accepted as an alias.)
 
-### What an entry is called: `title`
+### What stands for an entry: `preview`
 
-A page about one entry goes by its title: in the browser's tab, in the preview of a link to it, and in search results. By default that is the entry's `title` field, else its `name`. Where neither says it, or it takes several fields, the schema names them:
+A page about one entry is shown in places none of your components draw: the browser's tab, the preview of a link someone shares, a search engine's results, the site's own search. The schema says which of the entry's fields stand for it there:
 
 ```yaml
 # foundation/schemas/member.yml
 name: member
-title: [first_name, family_name]     # "Alice Tremblay"
+preview:
+  title: [first_name, family_name]   # "Alice Tremblay"
+  description: [motto, role]         # her motto, or her role when she has none
+  thumbnail: photo
 fields:
   first_name:  string
   family_name: { type: string, required: true }
   role:        string
+  motto:       string
+  photo:       image
 ```
 
-`title` is a **schema-level** key: the name of one field, or a list of them in order. Their texts are joined by a space, and an empty one is skipped, so a member with a single name goes by that. Each is a plain text, number or date field of the record's card, which with the `sections:` form is the **brief** section. Nobody fills in anything more for it.
+| Part | What it is | Several fields | Left out |
+|---|---|---|---|
+| `title` | What the entry is called | Joined by a space. An empty one is skipped, so a member with a single name goes by that | its `title` field, else its `name` |
+| `description` | A line about it | The first that isn't empty | its `description` field, else its `excerpt` |
+| `image` | A wide picture, such as a cover photo | The first there is | its `image` field |
+| `thumbnail` | A picture that a wide frame would cut, such as a portrait, a logo or a book's cover. X and Discord then show it beside the text, instead of across the card. An `image` comes first when the entry has one | The first there is | |
+
+Say only what those names don't. An article with a `title`, an `excerpt` and an `image` needs no `preview`, and the [shared standards](#three-namespaces) say theirs: a page about an `@std/person` is shown by their name, their `shortBio` or else their `role`, and their `avatar`. Where an entry has nothing for a part, the page's own stands in, then the site's.
+
+`preview` is a **schema-level** key, and its parts name fields of the record's card, which with the `sections:` form is the **brief** section: plain text, number or date fields for `title` and `description`, and `image` fields for the pictures. Nobody fills in anything more for it.
 
 Your foundation's build reads it, for its own types and for each type its section types declare in `data:`, so it takes effect the next time you build the foundation. The build also warns when a section type of yours shows a single entry of one of your own types and nothing says what that entry is called.
 

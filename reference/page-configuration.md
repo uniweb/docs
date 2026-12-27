@@ -727,7 +727,7 @@ seo:
 | `changefreq` | string | Sitemap hint: `always`, `hourly`, `daily`, `weekly`, `monthly`, `yearly`, `never` |
 | `priority` | number | Sitemap priority (0.0 to 1.0, default 0.5) |
 
-Set site-wide defaults for `image`, `ogTitle`, `ogDescription`, `keywords`, and `noindex` in [site.yml](./site-configuration.md#seo--social-sharing) — a page overrides any field it sets.
+Set site-wide defaults for `image`, `ogTitle`, `ogDescription`, `keywords`, and `noindex` in [site.yml](./site-configuration.md#seo--social-sharing) — a page overrides any field it sets. A page about a record is shown by the record's own title, line and picture first ([Parametric pages](./dynamic-routes.md#what-the-page-is-called-and-how-a-link-to-it-looks)).
 
 ### Noindex Pages
 
