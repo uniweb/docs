@@ -267,8 +267,8 @@ article none, whatever a list elsewhere shows. A `where` or `limit` on a list's
 
 The record gives the page its title, its description and the picture a shared link shows: by default its `title` or
 `name`, its `description` or `excerpt`, and its `image`. A type whose fields have other names says which they are, with
-[`preview` in its data schema](../development/data-schemas.md#what-stands-for-an-entry-preview). What a record lacks
-comes from the page's own `page.yml`, then from the site.
+[`preview` in its data schema](../development/data-schemas.md#what-stands-for-an-entry-preview). A record with no title
+goes by its file's name. A line or a picture it lacks comes from the page's own `page.yml`, then from the site.
 
 ### What the URL segment is matched against
 
