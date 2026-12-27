@@ -711,7 +711,7 @@ The shared `@uniweb/schemas` package provides a common vocabulary any foundation
 
 Each one's fields are in [its file](https://github.com/uniweb/schemas/tree/main/src/standard). A foundation installs nothing to use them: the build carries its own copy of `@uniweb/schemas`. A type registered under another scope works the same way, by its full name (`@acme/member`).
 
-**For academic institutions**, the same package has a second set, used the same way, with its records in `records/academic/<name>/`:
+**For an academic institution's own backend**, the same package has a second set. The institution's people fill these in through an app, and its sites show them: a section type names one like any other (`people: '@academic/profile'`), and the site asks for them with a query (`schema: '@academic/profile'`) and keeps no record files of them. They aren't for the records a site keeps itself: a university's ordinary site describes its people with `@std/person`, as any site does.
 
 | Ref | Description |
 |------|-------------|
@@ -721,7 +721,7 @@ Each one's fields are in [its file](https://github.com/uniweb/schemas/tree/main/
 | `@academic/unit` | An academic unit, such as a faculty, a department or a research centre, and the unit it is part of |
 | `@academic/publication` | An article, a book, a thesis or another research work, whose brief is its whole citation |
 
-A profile, a project and a group each reference their `unit` in their brief, so a card can show it. A profile may reference a `second_unit` there too, for someone who belongs to two, so a query for a unit's people asks for either; its `appointments` list the person's other positions, each with the unit it is in and its title. A profile, a project and a group each have a `publications` and an `articles` section, a list with one reference an item, to `@academic/publication` and `@std/article` records. A reference carries its target's brief, so a list of publications can show each one's full citation. A project's and a group's `members` reference profiles, each with a role. Their fields are in [their files](https://github.com/uniweb/schemas/tree/main/src/academic).
+A profile, a project and a group each reference their `unit` in their brief, so a card can show it. A profile may reference a `second_unit` there too, for someone who belongs to two, so a query for a unit's people asks for either. A person names only units they are placed in. Its `appointments` list the person's other positions, each with the unit it is in and its title. A profile, a project and a group each have a `publications` and an `articles` section, a list with one reference an item, to `@academic/publication` and `@std/article` records. A reference carries its target's brief, so a list of publications can show each one's full citation. A project's and a group's `members` reference profiles, each with a role. Their fields are in [their files](https://github.com/uniweb/schemas/tree/main/src/academic).
 
 #### Routing a scope with `schemas.config.js`
 
