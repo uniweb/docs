@@ -142,7 +142,9 @@ For a localized field you can write the value as a bare string in your source fi
 ## Names
 
 Every record has a **name**, which a component reads as `$name`: the file's name
-without its extension — or, for a BibTeX entry, its cite key. Names may repeat; what
+without its extension — or, for a BibTeX entry, its cite key. A record made in Uniweb
+App has no file until you pull: its name is the one it has among the site's records
+there, and `uniweb pull` names its file by it. Names may repeat; what
 identifies a record is its `$uuid`. By default a `[slug]` [parametric page](./dynamic-routes.md)
 places its URL's `:slug` in its query as a condition on `$name`, and when several records
 match, it takes one of them. A `ref` field can name a record by it. A file holds one

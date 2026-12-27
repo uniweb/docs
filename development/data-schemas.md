@@ -304,7 +304,7 @@ fields:
 | `image` | A wide picture, such as a cover photo | The first there is | its `image` field |
 | `thumbnail` | A picture that a wide frame would cut, such as a portrait, a logo or a book's cover. X and Discord then show it beside the text, instead of across the card. An `image` comes first when the entry has one | The first there is | |
 
-Say only what those names don't. An article with a `title`, an `excerpt` and an `image` needs no `preview`, and the [shared standards](#three-namespaces) say theirs: a page about an `@std/person` is shown by their name, their `shortBio` or else their `role`, and their `avatar`. An entry with no title goes by its file's name. Where it has no line or no picture, the page's own stands in, then the site's.
+Say only what those names don't. An article with a `title`, an `excerpt` and an `image` needs no `preview`, and the [shared standards](#three-namespaces) say theirs: a page about an `@std/person` is shown by their name, their `shortBio` or else their `role`, and their `avatar`. An entry with no title goes by the [label](../reference/content-collections.md#folders-recordsfolderyml) the site gives it, else by its [name](../reference/entity-content.md#names). Where it has no line or no picture, the page's own stands in, then the site's.
 
 `preview` is a **schema-level** key, and its parts name fields of the record's card, which with the `sections:` form is the **brief** section: plain text, number or date fields for `title` and `description`, and `image` fields for the pictures. Nobody fills in anything more for it.
 
