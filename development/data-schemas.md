@@ -294,7 +294,7 @@ fields:
 
 `title` is a **schema-level** key: the name of one field, or a list of them in order. Their texts are joined by a space, and an empty one is skipped, so a member with a single name goes by that. Each is a plain text, number or date field of the record's card, which with the `sections:` form is the **brief** section. Nobody fills in anything more for it.
 
-It is your foundation's build that reads it, for each type its section types declare in `data:`, so it takes effect the next time you build the foundation. The build also warns about a type that one of your section types shows a single entry of, when nothing says what one is called.
+Your foundation's build reads it, for its own types and for each type its section types declare in `data:`, so it takes effect the next time you build the foundation. The build also warns when a section type of yours shows a single entry of one of your own types and nothing says what that entry is called.
 
 ---
 
