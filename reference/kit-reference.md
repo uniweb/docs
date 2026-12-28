@@ -50,29 +50,23 @@ const { website } = useWebsite()
 SSG-safe access to routing functionality. Returns hook functions that you call to get routing data.
 
 ```jsx
-import { useRouting } from '@uniweb/kit'
+import { resolveRoute, useRouting, useWebsite } from '@uniweb/kit'
 
-function NavLink({ href, children }) {
-  const { useLocation, useNavigate } = useRouting()
-  const location = useLocation()
-  const navigate = useNavigate()
+function SearchForm({ page = '/search' }) {
+  const { website } = useWebsite()
+  const navigate = useRouting().useNavigate()
 
-  const isActive = location.pathname === href
+  const submit = (event) => {
+    event.preventDefault()
+    const words = new FormData(event.target).get('q')
+    navigate(resolveRoute(`${page}?q=${encodeURIComponent(words)}`, website))
+  }
 
-  return (
-    <a
-      href={href}
-      className={isActive ? 'active' : ''}
-      onClick={(e) => {
-        e.preventDefault()
-        navigate(href)
-      }}
-    >
-      {children}
-    </a>
-  )
+  return <form onSubmit={submit}><input name="q" type="search" aria-label="Search" /></form>
 }
 ```
+
+`navigate` takes an address as the page's language has it, which `resolveRoute(href, website)` gives: on a French page, `/search?q=ada` becomes `/fr/recherche?q=ada`. For something a visitor clicks, use [`<Link>`](#link-component), which does it for you.
 
 #### Return Value
 
