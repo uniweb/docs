@@ -1193,6 +1193,9 @@ function Hero({ content, params, block }) {
 }
 ```
 
+`<ChildBlocks blocks={…} />` draws the blocks it is given instead, in their order: some of
+`block.childBlocks`, or all of them in another order.
+
 #### Properties
 
 | Property | Type | Description |

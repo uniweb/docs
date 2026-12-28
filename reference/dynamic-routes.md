@@ -501,6 +501,11 @@ record under `articles`. A fetch of **another** query receives that query's reco
 and reads `current:` only when you write one: `{ query: featured, current: exclude }`
 is the featured articles without this one.
 
+Under the query's own name, a section's fetch takes the place of the page's. On a page whose
+query is `rooms`, a section that asks for `{ query: rooms, current: include }` no longer receives
+the room itself. Give the list another key, as above, or ask for the room too:
+`{ query: rooms, as: room }`.
+
 ```jsx
 export default function RelatedArticles({ content, block }) {
   if (block.dataLoading) return <div className="animate-pulse">Loading...</div>
@@ -538,9 +543,38 @@ with it is the section type's decision.
 
 ## What links to the record
 
-An author's page often lists what they wrote, and the author's record doesn't hold it:
-each article names its author. A section of the page asks for the articles that point at
-the author:
+An author's page often lists what they wrote, and a museum room's page the works that hang in it.
+The page's record doesn't hold them: each article names its author, and each work its room. A
+section of the page asks for the records that point at the page's own, by whatever the page's
+address is made of.
+
+**An address people can read.** Name the page's folder after a field that tells the records
+apart, such as a room's `number` or a car model's `code`, and match the same field on the card
+the reference carries:
+
+```markdown
+<!-- pages/rooms/[number]/2-works.md, for /rooms/2 -->
+---
+type: WorkList
+fetch:
+  query: works
+  where: { room.brief.number: :slug }
+---
+```
+
+The condition reads from the work's side. `room` is its field that points at a room, `brief` is
+that room's card, and `:slug` is the last segment of the page's URL. So `content.data.works`
+holds the works of room 2, each with its `$route`. The field has to be:
+
+- **in the room's `brief`,** since the card is what a reference carries;
+- **text,** `number: '2'`: a URL is text, and a condition never matches a text with a number;
+- **different for each room.**
+
+It works on every host, with the reference in the work's own `brief`.
+
+**An address made of the record's identity.** Where no field will do, as for people, who share
+names, the page's folder is `[uuid]`, and the condition takes `entity`, the identity of the record
+that the reference points at:
 
 ```markdown
 <!-- pages/authors/[uuid]/2-articles.md -->
@@ -552,26 +586,23 @@ fetch:
 ---
 ```
 
-The condition reads from the article's side. `author` is its field that points at a person,
-and `entity` is the identity of the person it points at. `:slug` is the last segment of the
-page's URL, and on a `[uuid]` page that is the record's identity. So `content.data.articles`
-holds this author's articles, each with its `$route`.
+This one needs a host that serves records live. To see it as you develop, use
+`uniweb dev --published`. A record has no identity until a backend holds it, and the file a build
+generates leaves out what no list carries, such as a team's members. On a static site, write the
+reference on the record the page is about instead: an author with a
+[field that lists their articles](../development/data-schemas.md#field-types-and-formats)
+receives each one's card.
 
-Any reference can be followed back this way, one inside a list too: a course's lessons with
-`{ course.entity: :slug }`, and the teams a person is in, where each team lists its members,
-with `{ members.person.entity: :slug }`.
+Either way follows a reference inside a list too: a tour's page lists its guides, and a guide's page
+the tours, with `{ guides.brief.code: :slug }` or `{ guides.entity: :slug }`.
 
-- **The page's folder is `[uuid]`.** Under `[slug]` the URL holds the record's name, and a
-  reference holds an identity, so nothing would match.
-- **The condition goes on the section's fetch,** which narrows the site's one `articles`
-  query. A second query, declared only for this, would have no parametric page of its own,
-  and its records no `$route`.
-- **It needs a host that serves records live.** To see it as you develop, use
-  `uniweb dev --published`. A record has no identity until a backend holds it, and the file a
-  build generates leaves out what no list carries, such as a team's members. On a static
-  site, write the reference on the record the page is about instead: an author with a
-  [field that lists their articles](../development/data-schemas.md#field-types-and-formats)
-  receives each one's card.
+- **Not under `[slug]`.** There the URL holds the record's name, which a reference doesn't carry,
+  so nothing would match.
+- **Let the fetch choose, not the component.** A section that takes every work and picks out the
+  room's own looks right, and each room's page then carries the whole collection.
+- **The condition goes on the section's fetch,** which narrows the site's one `works` query. A
+  second query, declared only for this, would have no parametric page of its own, and its records
+  no `$route`.
 
 When the list is long, or visitors filter it, the section type asks for more of it with
 [`useRecords`](./kit-reference.md#userecords), as for any list.
@@ -599,6 +630,27 @@ pages/topics/
 The `topics` query is what makes the URLs name topics. Without it, the page has the one query its
 sections name, `articles`, so its URLs would name articles, and `/topics/design` would be looked
 for among them.
+
+### When one record needs its page different
+
+Every record of the set shares the page and its sections, so what one of them needs different goes
+on the record. A room that should show its tours before its works has a field that says so, and a
+section that holds both as child sections draws them in that order:
+
+```jsx
+// sections/RoomContents/index.jsx. Its meta.js has children: true, and declares
+// data: { room: { schema: '@/room', single: true } }
+import { ChildBlocks } from '@uniweb/kit'
+
+export default function RoomContents({ content, block }) {
+  const first = content.data.room?.tours_first ? 'Tours' : null
+  const parts = [...block.childBlocks].sort((a, b) => (b.type === first) - (a.type === first))
+  return <ChildBlocks blocks={parts} />
+}
+```
+
+For a record whose page has little in common with the others, write a page at its address, which
+[wins over the parametric page](#static-siblings-win-over-the-parametric-page).
 
 ---
 
