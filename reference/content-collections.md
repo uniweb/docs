@@ -327,7 +327,7 @@ Once a query delivers a record to a component, it also carries `$route`, the URL
 
 ## Excerpts
 
-A markdown record's `excerpt` is the first of these that exists, cut to 160 characters by default:
+In a static build, a markdown record's `excerpt` is the first of these that exists, cut to 160 characters by default:
 
 1. the record's own `excerpt:` field;
 2. the frontmatter field the query's `excerpt.field` names, such as `description`;

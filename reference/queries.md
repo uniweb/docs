@@ -287,7 +287,7 @@ groups or an author's articles.
 
 ## `excerpt` — a record's summary
 
-A markdown record gets an `excerpt` field. The query says how it is derived:
+A static build gives each markdown record an `excerpt`. The query says how it is derived:
 
 ```yaml
 articles:
@@ -298,7 +298,8 @@ articles:
 ```
 
 The first of these that exists, cut to `maxLength`: the record's own `excerpt:`, the field `field`
-names, then the body's plain text, cut at a word boundary with `...`.
+names, then the body's plain text, cut at a word boundary with `...`. A host serves each record as
+it was written, so there its `excerpt` is the one its author wrote, or none.
 
 ---
 

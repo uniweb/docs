@@ -92,7 +92,7 @@ For the three pure-data formats (YAML, JSON, BibTeX), the same authoring choice 
 
 Within a single schema folder you can mix formats, and the framework merges everything into one list. So a `bibliography/` folder can hold an exported `refs.bib` next to a hand-written `extras.yml`; a `team/` folder can hold a YAML file per member alongside an `alice.md` markdown bio for someone who needs a long prose introduction.
 
-Format-specific niceties: markdown items get auto-generated excerpts and first-image extraction. BibTeX entries are normalized to CSL-JSON fields (`author`, `title`, `issued`, `container-title`, `DOI`, …); LaTeX accents (`\"u`, `\'e`) are converted to Unicode automatically.
+Format-specific niceties: on a static site, markdown items get automatic excerpts and first-image extraction. BibTeX entries are normalized to CSL-JSON fields (`author`, `title`, `issued`, `container-title`, `DOI`, …); LaTeX accents (`\"u`, `\'e`) are converted to Unicode automatically.
 
 ---
 
@@ -166,10 +166,10 @@ A record doesn't carry where it sits, so no `where:` can name a branch: `scope:`
 - **A record belongs to one folder.** Listing the same file twice is an error, and
   the build names both entries. If you want a computed subset — "everything from
   this year", "the five most recent" — that is a **query**, not a second placement.
-- **Slugs must stay unique within a schema.** A slug is what a record's page matches
-  on, so two records with the same slug — a repeated `slug:` field, or the same entry in
-  two data files — both claim `/news/notes`, and only one can have it. The build warns
-  and names both; rename one.
+- **Names must stay unique within a schema.** A record's page is found by its name, which
+  is its file's, so two records with the same name — `notes.md` beside `notes.yml`, or one
+  cite key in two `.bib` files — both claim `/news/notes`, and only one can have it. The
+  build warns and names both; rename one.
 
 ---
 
@@ -207,7 +207,7 @@ Frontmatter is the block between `---` lines at the top of the file. It holds st
 | `draft` | Keep it off the live site (default: no) | `draft: true` |
 | `author` | Who wrote it | `author: Sarah Chen` |
 
-You can add any other fields you need — `price`, `role`, `location`, `order` — whatever makes sense for your content. The site will pass them through.
+Which fields a record can have is its schema's to say: a product's may have a `price`, an event's a `location`. A field the schema doesn't have is left out of the site, and the build tells you so; `uniweb push` stops on one.
 
 ### The Body Content
 
@@ -674,20 +674,20 @@ queries:
 
 When records are displayed as a list — blog cards, product summaries, search results — each item needs a short preview. These are called excerpts.
 
-**Automatic excerpts:** If you don't do anything special, the site generates an excerpt from the first ~160 characters of your content body. This works fine in most cases.
-
-**Explicit description:** For more control, add a `description` field to your frontmatter:
+**Write one** in the record's `excerpt` field:
 
 ```markdown
 ---
 title: Design Tips for Small Teams
-description: Practical advice for teams without a dedicated designer — constraints, borrowed patterns, and the art of shipping early.
+excerpt: Practical advice for teams without a dedicated designer — constraints, borrowed patterns, and the art of shipping early.
 ---
 ```
 
-When a `description` is present, it's used as the excerpt instead of the auto-generated one. This lets you write a polished summary rather than relying on whatever your first paragraph happens to say.
+A list's cards show it. So do the preview of a link to the article's page and a search result, unless the record has a `description` or a `summary`, which come first there.
 
-You can also configure excerpt behavior in `site.yml`:
+**If you don't write one,** a static site makes it from the first ~160 characters of the body. A site hosted by Uniweb shows each record as you wrote it, so its card has no excerpt, while a link's preview and a search result use the first words of the text.
+
+For a static site, the query can say how long an automatic excerpt is, or name a field to take it from:
 
 ```yaml
 queries:
@@ -696,7 +696,7 @@ queries:
     sort: date desc
     excerpt:
       maxLength: 200          # Characters (default: 160)
-      field: description      # Prefer this frontmatter field
+      field: description      # Use this field when the record has it
 ```
 
 ---
@@ -733,7 +733,7 @@ queries:
 | Show more beside a record | `fetch: { query: articles, current: exclude, limit: 3 }` in a section of the `[slug]/` folder |
 | Keep a record off the live site | `draft: true` in its frontmatter |
 | Add an image | Store next to the `.md` file, reference with `./` |
-| Write an excerpt | Add `description:` to item frontmatter |
+| Write an excerpt | Add `excerpt:` to its frontmatter |
 
 ---
 
