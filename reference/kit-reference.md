@@ -513,8 +513,8 @@ function SearchBox({ website }) {
 | `total` | how many matched in all — the 47 in "showing 10 of 47". `null` when the active provider cannot say |
 | `next` | where the results after these begin, or `null` when these are the last |
 | `more()` | adds as many again |
-| `isLoading` | a query is in flight |
-| `error` | the `Error` from a failed search, or `null` |
+| `isLoading` | the words are being looked for: from the first letter typed while there is nothing to show, so `!isLoading && !results.length` means that nothing was found |
+| `error` | the `Error` from a failed search, or `null`. Look at it before saying that nothing was found |
 | `loadingMore`, `moreError` | the same two, for `more()`. The list stays as it is, and calling `more()` again tries again |
 | `lastQuery` | the text of the most recent query |
 | `isEnabled` | whether search works on this site — the same answer as [`isSearchEnabled()`](#service-predicates) |
