@@ -611,7 +611,7 @@ export default function Article({ content, block }) {
 
 An old link to a record somebody removed leads here. A host that renders pages on request
 draws the page as its author composed it, with no record in it, so a type that returns
-nothing leaves the visitor a header and a footer. The page's title is set to `"Not found"`
+nothing leaves the visitor the page's other sections, and no word about the record. The page's title is set to `"Not found"`
 and `page.notFound` to `true` for you, just as the title is set from the record on a hit,
 and the answer's status is `404`. On a static site the host answers that address with the
 site's own 404 page, `pages/404/`.
