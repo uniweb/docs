@@ -70,7 +70,7 @@ It reads no site-level `fetcher:` keys. The `baseUrl` / `headers` / `envelope` /
 
 What the default deliberately does **not** do:
 
-- **Pagination** — too diverse (cursor / offset / page-number). Foundation work; `@uniweb/fetchers` middleware.
+- **Paging through an API** — too diverse (cursor / offset / page-number). Foundation work; `@uniweb/fetchers` middleware. Going further into a list of the author's records needs none of it: kit's [`useRecords`](../reference/kit-reference.md#userecords).
 - **Retries / timeouts** — middleware territory.
 - **Mutations (PUT / PATCH / DELETE)** — optimistic updates, CSRF, action semantics — different feature entirely.
 - **Query-language compilation** — the default forwards what the site author wrote; it doesn't translate between query languages.
@@ -197,9 +197,10 @@ Today's model:
 
 - `BlockRenderer` runs the block's fetch **once** per block lifecycle. The fetch effect is keyed on `[block]` — it fires at mount and re-fires on SPA navigation that changes the block, and nowhere else.
 - `page.state` / `website.state` drive React re-renders of subscribing components via kit hooks. They do **not** drive re-dispatches.
-- Filter-state patterns (academic-metrics-style) are implemented by fetching a query's records once and re-computing client-side from them as state changes.
+- **A component asks for other records of its list** when a visitor chooses them, with kit's [`useRecords`](../reference/kit-reference.md#userecords). The hook hands the choice to the entity store, `resolve(block, meta, chose)` and `fetch(block, meta, { chose })`: one of the section's keys, with a `where`, a `sort` and a count. The store takes the fetch that fills that key, joins the `where` to its `narrow`, puts the other two in place of its own, and runs the plan that filled the key the first time. So the query stays as saved, a page's record is still left out where `current: exclude` says so, briefs or whole records arrive as declared, and each has its `$route`. The request goes through the dispatcher like any other and has its own cache entry.
+- Where a section holds every record, a filter can pick from them as state changes, with no request (`academic-metrics` does).
 
-Interactive re-fetching (search boxes, pagination, drill-downs) is handled by **domain-aware components** — components that know the backend and fetch their own data with standard React (`useEffect + fetch`). The framework doesn't bridge this case because a component that knows what variables to send already has backend domain knowledge, which is definitionally outside the "runtime hands me data" contract. See [Component Data Patterns](../development/component-data-patterns.md).
+Requests to an API of a component's own (a search endpoint, that API's cursor, a drill-down) are made by **domain-aware components** — components that know the API and fetch their own data with standard React (`useEffect + fetch`). The framework doesn't bridge this case because a component that knows what variables to send already has that API's domain knowledge, which is definitionally outside the "runtime hands me data" contract. See [Component Data Patterns](../development/component-data-patterns.md).
 
 ---
 
@@ -297,7 +298,7 @@ The default fetcher reports a non-2xx response as `HTTP <status>: <statusText>` 
 
 ### Filter state doesn't re-fetch
 
-`page.state` changes trigger React re-renders of subscribing components. They do **not** trigger re-dispatches of block fetches. Sites that need re-fetching on user action use domain-aware components with standard React (`useEffect + fetch`) — see [Component Data Patterns](../development/component-data-patterns.md).
+`page.state` changes trigger React re-renders of subscribing components. They do **not** trigger re-dispatches of block fetches. A component whose visitor filters a list longer than the section holds passes the state to [`useRecords`](../reference/kit-reference.md#userecords), which asks — see [Component Data Patterns](../development/component-data-patterns.md#when-a-visitor-narrows-a-list).
 
 ---
 
@@ -310,7 +311,7 @@ From the contract's angle:
 - Pagination the default doesn't support.
 - Response retry / rate-limit policies tied to specific status codes or headers.
 - A non-JSON wire protocol.
-- Interactive re-fetching on user action. (This is a component-owned concern — domain-aware components fetch their own data with standard React; see [Component Data Patterns](../development/component-data-patterns.md).)
+- An API asked on user action, with parameters of its own. (This is a component-owned concern — domain-aware components fetch their own data with standard React; see [Component Data Patterns](../development/component-data-patterns.md).)
 
 Write a custom transport. Compose `@uniweb/fetchers` middleware around it. See [Foundation Configuration → Data Transports](../reference/foundation-config.md#data-transports).
 

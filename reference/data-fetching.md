@@ -129,7 +129,13 @@ fetch:
 | `sort` | puts them in another order — without it, the query's order holds |
 | `limit` | takes the first N of them — never more than the query selects |
 
-`where` narrows first, then `sort` orders what is left, then `limit` cuts it. With the `articles` query above, the home page's `fetch: { query: articles, where: { tags: featured }, limit: 3 }` shows the three newest featured articles **among those 100** — never an older one, even when fewer than three of the 100 are featured. The answer is the same whether the framework evaluates the query over the generated file or a host that answers queries does. The `where` language, and how `sort` orders, are in [Queries](./queries.md#where--which-records-match).
+`where` narrows first, then `sort` orders what is left, then `limit` cuts it. With the `articles` query above, the home page's `fetch: { query: articles, where: { tags: featured }, limit: 3 }` shows the three newest featured articles **among those 100** — never an older one, even when fewer than three of the 100 are featured. The `where` language, and how `sort` orders, are in [Queries](./queries.md#where--which-records-match).
+
+The answer is the same whether the framework evaluates the query over the generated file or a host that answers queries does, for every field [a list carries](./queries.md#what-a-list-carries). The generated file holds no others: on a static site, and under `uniweb dev`, a fetch's condition on a field outside the brief, such as a group's `members.role`, matches nothing, where a host finds the records. Put such a condition on the query itself, which the build checks against whole records.
+
+**On a parametric page, a fetch's `where` can use the page's URL,** as a query's can: `where: { members.member.entity: :slug }` takes the groups the page's person is in ([Parametric Pages → What links to the record](./dynamic-routes.md#what-links-to-the-record)).
+
+**A visitor can narrow it further.** A section type that lets its visitors filter, order or go on past the first page takes from the same records, within what the fetch says ([`useRecords`](./kit-reference.md#userecords)).
 
 **A query decides which records have pages; a fetch never does.** Under a [parametric page](./dynamic-routes.md), each record of the query's set gets its page and no other record does. A list's `limit: 3` still leaves every one of the 100 its page. A condition or count that should decide which pages exist belongs on the query.
 

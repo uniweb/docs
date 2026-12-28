@@ -176,6 +176,10 @@ When a step reaches a list — a CV's `education` entries, say — the path desc
 item, and the values it reaches are read as a list: `education.degree: PhD` selects a record
 any of whose `education` entries has that degree.
 
+When a step reaches a field that points at another record, the path goes on into that record's
+card, under `brief`: `speaker.brief.name: Ada Lovelace` selects the talks whose speaker has that
+name.
+
 ---
 
 ## Saved views
@@ -247,7 +251,9 @@ queries:
         max: 2025
 ```
 
-You declare what's filterable; the foundation reads the metadata and renders the controls. When the reader picks values, the foundation composes a where-object — exactly the same shape you'd write by hand — and filters the records with it. Nothing on your side changes.
+You declare what's filterable; the foundation reads the metadata and renders the controls. When the reader picks values, the foundation composes a where-object — exactly the same shape you'd write by hand — and takes the records that match it. Nothing on your side changes.
+
+A list can be longer than what it shows. When a section shows the first 24 of 7,000 members, `limit: 24` on its fetch, a foundation built for it asks for the reader's choice among all 7,000 ([`useRecords`](../reference/kit-reference.md#userecords)). Your own conditions still hold: if the fetch says `where: { active: true }`, no choice shows anyone else.
 
 Field types in the starter set:
 

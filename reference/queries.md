@@ -203,6 +203,9 @@ where:
 - **A missing field** meets `ne`, `not_in` and `exists: false`, and nothing else.
 - **A dotted key** descends into nested values: `tenure.start: { gte: 2015 }`. A step that reaches a
   list descends into each item, so `education.degree: PhD` holds when any entry has that degree.
+- **A field that points at another record** holds `{ entity, brief }`, that record's identity and its
+  card, and a dotted key goes on into either: `unit.brief.name: Law`, or `unit.entity:` with the
+  identity, a record's `$uuid`. A record has an identity once a backend holds it.
 - **A condition outside the language** — an unknown operator, an empty `and:` or `or:`, a text
   operator with empty text or text that is nothing but accents — stops the build. `like` and
   `nin` are retired: write `starts_with`, `ends_with` or `contains`, and `not_in`.
@@ -245,7 +248,8 @@ stops on `limit: "5"` or `limit: -1` rather than reading either as no limit.
 
 ## Route variables
 
-On a [parametric page](./dynamic-routes.md), a query can use the parts of the page's URL:
+On a [parametric page](./dynamic-routes.md), a query can use the parts of the page's URL, and so can
+a fetch's own `where`:
 
 | variable | is | on `/blog/rust/2025/my-post` under `[...path]` |
 |---|---|---|
@@ -273,7 +277,9 @@ news] } }` with no value asks for `news`, and a list left empty drops its condit
 such as `:dir` under a one-segment folder, counts as no value.
 
 Only `:path`, `:dir` and `:slug` are variables, and only as a whole value: `news-:slug` is text. See
-[Parametric Pages → Multi-segment routes](./dynamic-routes.md#multi-segment-routes--path).
+[Parametric Pages → Multi-segment routes](./dynamic-routes.md#multi-segment-routes--path) for
+`:dir`, and [What links to the record](./dynamic-routes.md#what-links-to-the-record) for a person's
+groups or an author's articles.
 
 ---
 
@@ -337,8 +343,9 @@ members:
 | `range` | `min`, `max`, optional `step` | a slider or a number range |
 | `text` | optional `placeholder` | a text input |
 
-A foundation reads the declaration with [`useQueryable`](./kit-reference.md#usequeryable) and renders
-its own controls; the framework passes the declaration through as written and ships no filter UI.
+A foundation reads the declaration with [`useQueryable`](./kit-reference.md#usequeryable), renders
+its own controls, and asks for what a reader picks with [`useRecords`](./kit-reference.md#userecords);
+the framework passes the declaration through as written and ships no filter UI.
 See [Predicates → Queryable surfaces](../authoring/predicates.md#queryable-surfaces-filter-uis-from-a-foundation).
 
 ---

@@ -11,7 +11,7 @@ Most Uniweb sites start with records in `records/`, named by queries in `queries
 > users create, that is the site's Application Engine, with its own guide:
 > [The SDK](../web-apps/the-sdk.md).
 
-This guide says which of four shapes you are in, and what each one asks of you. It is about **author-driven fetching** — the content author names a query in `page.yml` and the runtime fetches for the component. A component with its own domain knowledge (a search box, a pagination widget) uses standard React `useEffect + fetch`; see [Component Data Patterns](./component-data-patterns.md).
+This guide says which of four shapes you are in, and what each one asks of you. It is about **author-driven fetching** — the content author names a query in `page.yml` and the runtime fetches for the component. A component whose visitors filter those records, or go on past the first page, asks for more of them with [`useRecords`](../reference/kit-reference.md#userecords). One that knows an API of its own uses standard React `useEffect + fetch`; see [Component Data Patterns](./component-data-patterns.md).
 
 > **Audience:** site developers connecting an API, or foundation authors deciding whether they need to write a transport.
 

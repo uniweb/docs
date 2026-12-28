@@ -8,7 +8,7 @@ Your components need data — articles, team members, products. In a typical Rea
 
 This guide follows one site from its query to its components: a list, a page per record, a "more to read" section beside each record, and a teaser on the home page — four uses of one query. The reference for each piece is linked as it comes up.
 
-> **First, know which pattern you're in.** Uniweb supports two ways a component ends up with data: the content names a query and the runtime fetches it (this guide), or a domain-aware component fetches its own data with standard React. If your component has to know about backend-specific things (query parameters, pagination cursors, filter shapes), you're in the second pattern — see [Component Data Patterns](./component-data-patterns.md) for which is which.
+> **First, know which pattern you're in.** Uniweb supports two ways a component ends up with data: the content names a query and the runtime fetches it (this guide), or a domain-aware component fetches its own data with standard React. If your component has to know about an API (its query parameters, its pagination cursors), you're in the second pattern — see [Component Data Patterns](./component-data-patterns.md) for which is which.
 
 ---
 
@@ -297,6 +297,50 @@ export default {
 On the parametric page, that section receives the record whole — from the host that serves records live, from the file of its own a static build writes for every record, with nothing to configure — while a section that declares `'@std/article'` receives the brief the list holds ([Component Metadata → Briefs or whole records](../reference/component-metadata.md#briefs-or-whole-records)). **An external query** whose endpoint lists summaries names the request for one whole record with `record:` ([Queries → `record`](../reference/queries.md#one-record-record)); its records have no schema, and the page asks it for any section.
 
 Anywhere else — a hover card, a modal — a component fetches the whole record on demand with [`useWholeRecord`](../reference/kit-reference.md#usewholerecord), which returns the record it was given when the query has nothing separate to fetch.
+
+---
+
+## When a visitor filters the list
+
+A hundred articles is a long page. Show 20 at a time and let a visitor pick a tag, and most of the articles with that tag aren't on the page. The section asks for them:
+
+```markdown
+<!-- pages/blog/list.md -->
+---
+type: ArticleList
+fetch: { query: articles, limit: 20 }
+---
+
+# From the field
+```
+
+```jsx
+// src/sections/ArticleList/index.jsx
+import { Link, usePageState, useRecords } from '@uniweb/kit'
+
+export default function ArticleList({ block }) {
+  const [tag, setTag] = usePageState('tag', '')
+  const { records: articles, next, more } = useRecords({
+    block,
+    key: 'articles',          // content.data.articles
+    where: { tags: tag },     // what the visitor picked
+  })
+
+  return (
+    <>
+      <TagPicker value={tag} onChange={setTag} />
+      <ul>
+        {(articles ?? []).map((a) => (
+          <li key={a.$name}><Link href={a.$route}>{a.title}</Link></li>
+        ))}
+      </ul>
+      {next && <button onClick={more}>More</button>}
+    </>
+  )
+}
+```
+
+It takes from the same set as every other use: the articles with that tag among the 100, 20 at a time. Until a visitor picks one, `articles` are the 20 the section was given and nothing is asked. And the component still doesn't know which query, file or host they came from. The hook's options, and what it returns while an answer is on its way, are in [`useRecords`](../reference/kit-reference.md#userecords).
 
 ---
 

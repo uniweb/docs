@@ -211,13 +211,13 @@ const [value, setValue] = useWebsiteState(key, defaultValue?)
 
 The hook subscribes to the keyed slot of the active page's (or website's) state, returns the current value (or `defaultValue` if unset), and re-renders the calling component when the slot changes. The setter writes to the same slot and fires listeners across any other subscribers.
 
-**State changes drive React re-renders, not re-fetches.** Components subscribed to the changed slot re-render and recompute from already-loaded data (typically via `useMemo` keyed on the state value, or a utility like `@uniweb/core`'s `matchWhere`). The framework does not re-dispatch fetches when state changes — the Uniweb model is "fetch once, filter in place" for this pattern. Components that need to re-fetch on user action are domain-aware components that own their own fetching with standard React (`useEffect + fetch`). See [Component Data Patterns](../development/component-data-patterns.md) for the two-role framing.
+**State changes drive React re-renders, not re-fetches.** Components subscribed to the changed slot re-render; the framework does not run a section's fetches again. A component that holds every record recomputes from them, typically via `useMemo` keyed on the state value, or a utility like `@uniweb/core`'s `matchWhere`. One that shows part of a longer list passes the state to [`useRecords`](#userecords), which asks for what it selects. See [Component Data Patterns](../development/component-data-patterns.md) for which is which.
 
 **What belongs in `page.state` / `website.state`:**
 
 | State | Where it goes |
 | --- | --- |
-| Filter / sort / toggle state that reshapes already-loaded data — and that a visitor coming back to the list expects to find as they left it | `page.state` or `website.state` |
+| Filter / sort / toggle state of a list — what a visitor coming back to it expects to find as they left it | `page.state` or `website.state` |
 | Cross-section coordination on a single page (active tab across a tab group, collapsed sidebar state) | `page.state` |
 | Cross-page UI (appearance preference, authenticated user, cart open/closed) | `website.state` |
 | Component-internal UI state (modal open, input focus, hover) | React's `useState` — not these hooks |
@@ -591,6 +591,98 @@ A declared key is `null` while its fetch is pending, when it failed, and when no
 
 ---
 
+### useRecords
+
+Ask for a section's list again, narrowed by what the visitor chose, and go on past its first page.
+
+A list too long to load whole reaches its section cut short: the page's author gives it the first 24 of 7,000 people. When a visitor picks a department, the people to show are among the 7,000, not among the 24. `useRecords` asks for them. The component says which of its own keys it means and what was chosen, and never learns where the records are or what the site calls its query.
+
+```jsx
+import { Link, usePageState, useRecords } from '@uniweb/kit'
+
+// meta.js declares data: { people: '@/person' }
+export default function People({ block }) {
+  const [department, setDepartment] = usePageState('department', '')
+  const [name, setName] = usePageState('name', '')
+
+  const { records, loading, next, more } = useRecords({
+    block,
+    key: 'people',                                     // content.data.people
+    where: { department, name: { contains: name } },   // what the visitor chose
+  })
+
+  return (
+    <>
+      <DepartmentPicker value={department} onChange={setDepartment} />
+      <input type="search" value={name} onChange={(e) => setName(e.target.value)} />
+
+      <ul className={loading ? 'opacity-50' : undefined}>
+        {(records ?? []).map((p) => (
+          <li key={p.$uuid ?? p.$name}><Link href={p.$route}>{p.name}</Link></li>
+        ))}
+      </ul>
+      {next && <button onClick={more}>More</button>}
+    </>
+  )
+}
+```
+
+The author's side is an ordinary fetch, and its `limit` is how many show at a time:
+
+```markdown
+---
+type: People
+fetch: { query: people, where: { active: true }, limit: 24 }
+---
+```
+
+| Option | Description |
+|-------|---------|
+| `block`, `key` | The section, and which of the keys its `meta.js` declares |
+| `where` | The visitor's condition, a [where-object](./queries.md#where--which-records-match). A part with no value, `undefined` or an empty text, is left out, so each filter is one line whether it is chosen or not |
+| `sort` | The visitor's order, such as `'date desc'` ([one field](./queries.md#sort--in-what-order)) |
+| `limit` | How many at a time, when the section's fetch has no `limit` |
+| `query` | In place of `block` and `key`, one of the site's queries by its name ([below](#a-query-by-its-name)) |
+
+| Returns | |
+|---|---|
+| `records` | The list to draw. `[]` when nothing matches, `null` while there is nothing to show yet |
+| `loading` | An answer is on its way. Until it lands, `records` are the ones before it, so the page doesn't jump |
+| `error` | Why the last question wasn't answered, or `null`. `records` is `null` then |
+| `next` | Whether there are more to show |
+| `more()` | Shows as many again |
+| `loadingMore`, `moreError` | The same two, for `more()`. The list stays as it is, and calling `more()` again tries again |
+
+**The author's choices are its bounds.** The section above shows active people, and no choice a visitor makes brings in another. The visitor's `where` joins the fetch's own, their `sort` takes the place of its order, and nothing reaches past the query's own `limit`.
+
+**The first view asks nothing.** Until a visitor chooses, `records` are the ones in `content.data`, which are in the page's HTML. A choice made again is answered from memory.
+
+**Typing is safe.** Pass the text as the visitor types it: the hook waits for a pause before it asks.
+
+**Going back finds the list at the length the visitor had made it.** Keep what they chose in [`usePageState`](#usepagestate--usewebsitestate), as above, and the filters are as they left them too.
+
+**Records arrive as the key's do:** each with its `$route`, and as a brief or whole, as the key's declaration says. On a page about one of the query's records, a list of the others still leaves that one out. Entries the author wrote in the section, in a data block, are narrowed as well. A foundation's `data` [handler](../development/content-handlers.md) sees what the section was given, not what `useRecords` asks for.
+
+**What a condition can name.** On a host that serves records live, any field of them, one no list carries included: a group's members, say. A static site has only [what a list carries](./queries.md#what-a-list-carries) to look in, and an [external query](./queries.md#external-queries) what its address answers. A field that points at another record is chosen by that record, `'unit.entity': unit.$uuid`, or by its card, `'unit.brief.name': 'Law'` ([Queries → `where`](./queries.md#where--which-records-match)). To offer the fields a site says can be filtered, use [`useQueryable`](#usequeryable).
+
+To find words anywhere in a record, the best match first, use [`useSearch`](#usesearch) with its `schema` option instead.
+
+A key the section doesn't declare throws, since the component would draw nothing on any site.
+
+#### A query by its name
+
+A panel in a layout, or a dialog, has no list of its own to narrow. It names one of the site's queries, and passes `null` while there is nothing to ask:
+
+```jsx
+const { records, loading } = useRecords(
+  open ? { query: 'people', where: { name: { contains: text } }, limit: 8 } : null
+)
+```
+
+A component written this way works on a site that has a query of that name. None of it is in the page's HTML, so give a section's main list a key instead. The query is asked from the page the visitor is on: where its condition says `:slug`, that is this page's.
+
+---
+
 ### useWholeRecord
 
 Fetch one record whole, on demand, when a section holds less than the record — a list carries each record's brief, on a static site and on a host alike, and an external query may list summaries and name one record's request with `record:`. A section on a parametric page whose key is declared `whole: true` already receives its record whole ([Component Metadata → Briefs or whole records](./component-metadata.md#briefs-or-whole-records)); this hook is for everywhere else: a hover card, a modal, an expanding row.
@@ -599,17 +691,18 @@ Fetch one record whole, on demand, when a section holds less than the record —
 import { useState } from 'react'
 import { useWholeRecord } from '@uniweb/kit'
 
-function ArticleCard({ article }) {
+function ArticleCard({ article, block }) {
   const [open, setOpen] = useState(false)
   const { data: full, loading, error } = useWholeRecord(open ? article : null, {
-    query: 'articles',
+    block,
+    key: 'articles',        // the key the article came under
   })
 
   return (
     <div>
       <h3>{article.title}</h3>
       <button onClick={() => setOpen(true)}>Read more</button>
-      {open && (loading ? <Spinner /> : <ArticleBody article={full} />)}
+      {open && (loading ? <Spinner /> : full ? <ArticleBody article={full} /> : <p>{error}</p>)}
     </div>
   )
 }
@@ -617,32 +710,45 @@ function ArticleCard({ article }) {
 
 | Argument | Description |
 |-------|---------|
-| `record` | A record the section received. `null` or `undefined` skips the fetch |
-| `options.query` | The name of the query the record came from. Required with a record |
+| `record` | A record the section received, or one [`useRecords`](#userecords) gave. `null` or `undefined` skips the fetch |
+| `options.block`, `options.key` | The section, and the declared key the record came under |
+| `options.query` | In their place, the name of the query the record came from |
 | `options.param` | The record field its address is built from. Defaults to the one the query's parametric page matches, else `slug` |
 
-Returns `{ data, error, loading }`. `data` is the record whole, as stored — each section under its own name, the brief's included (`full.brief.title`, `full.body.content`). When the query has no separate source for one record — an external query with no `record:` — `data` is the record you passed in, so a component can call the hook unconditionally. It shares the cache with section fetches.
+Returns `{ data, error, loading }`. `data` is the record whole, as stored — each section under its own name, the brief's included (`full.brief.title`, `full.body.content`). It is `null` while the record is on its way, when the request failed, and when the query no longer has the record. When there is no separate source for one record — an external query with no `record:`, or an entry written in the section — `data` is the record you passed in, so a component can call the hook unconditionally. It shares the cache with section fetches.
 
 ---
 
 ### useQueryable
 
-Read the [`queryable:`](./queries.md#queryable--fields-a-foundation-can-filter-on) declaration of a query — the fields a site says a reader may filter on — to render filter controls.
+Read the [`queryable:`](./queries.md#queryable--fields-a-foundation-can-filter-on) declaration of the query behind one of a section's keys — the fields a site says a reader may filter on — to render filter controls. [`useRecords`](#userecords) then asks for what the reader picks.
 
 ```jsx
-import { useQueryable } from '@uniweb/kit'
+import { useState } from 'react'
+import { useQueryable, useRecords } from '@uniweb/kit'
 
-function MemberFilters() {
-  const queryable = useQueryable('members')
-  if (!queryable) return null
+function Members({ block }) {
+  const queryable = useQueryable({ block, key: 'members' })
+  const [picked, setPicked] = useState({})   // { department: 'biology', start_year: { gte: 2010 } }
+  const { records } = useRecords({ block, key: 'members', where: picked })
 
-  return Object.entries(queryable).map(([field, def]) => (
-    <FilterControl key={field} field={field} def={def} />
-  ))
+  return (
+    <>
+      {Object.entries(queryable ?? {}).map(([field, def]) => (
+        <FilterControl
+          key={field}
+          def={def}
+          value={picked[field] ?? ''}
+          onChange={(value) => setPicked({ ...picked, [field]: value })}
+        />
+      ))}
+      <MemberList members={records ?? []} />
+    </>
+  )
 }
 ```
 
-Returns the declaration as the site wrote it, or `null` when the query declares none. Kit ships no filter UI: the foundation renders controls for the types it supports and composes a [where-object](./queries.md#where--which-records-match) from the reader's choices.
+Returns the declaration as the site wrote it, or `null` when the query declares none. It also takes a query's name, `useQueryable('members')`, for a component that no section fills. Kit ships no filter UI: the foundation renders controls for the types it supports and composes a [where-object](./queries.md#where--which-records-match) from the reader's choices.
 
 ---
 

@@ -1,5 +1,5 @@
 ---
-description: "The two ways a component gets data: the author names a query and the component renders what arrives, or the component fetches its own."
+description: "The two ways a component gets data: the author names a query, which a visitor may narrow, or the component fetches from an API it knows."
 ---
 
 # Component Data Patterns
@@ -11,6 +11,7 @@ Uniweb supports two different ways a component ends up with data. They look simi
 | **Who knows the endpoint?** | The content author | The component |
 | **Who writes the fetch?** | The site author, in `page.yml` / frontmatter | The component, in React |
 | **Component's job** | Render whatever `content.data.*` arrives | Fetch its own data, render it |
+| **What a visitor picks** | Narrows the author's records, through [`useRecords`](../reference/kit-reference.md#userecords) | Goes into a request the component writes |
 | **Component's domain knowledge** | Zero — the same Hero can render any data | Full — the component knows what "search results" means |
 
 Both are valid. Neither is better. They're different tools for different situations, and they coexist cleanly in the same site.
@@ -52,12 +53,12 @@ See [Working with Data](./working-with-data.md) for the mechanics — queries, w
 
 ## When Role 2 applies
 
-The moment your component has to know about backend-specific things — a `q=` query param, a pagination cursor, a filter shape the API understands — it's not a domain-agnostic consumer anymore. It's a domain-aware component.
+The moment your component has to know an API — a `q=` query param, a pagination cursor, a filter shape that API understands — it's not a domain-agnostic consumer anymore. It's a domain-aware component.
 
 Examples:
 
 - **A search box that hits a search API.** The component knows the endpoint, knows the query parameter, knows how to parse results.
-- **Infinite-scroll pagination.** The component tracks its cursor and issues follow-up fetches.
+- **Infinite scroll over an API that pages its results.** The component tracks that API's cursor and issues follow-up fetches. (A long list of the author's own records is not this: see [When a visitor narrows a list](#when-a-visitor-narrows-a-list).)
 - **A drill-down selector.** Pick country → fetch provinces. The component knows provinces come from `/api/provinces?country=X`.
 - **A data-viz widget talking to its own analytics backend.** It knows the dimensions, the filters, the aggregation API.
 
@@ -100,12 +101,13 @@ This is not second-class. It's the right tool for the job. The `agents.md` guide
 
 ## How to tell which role you're in
 
-A simple test: **does the component know what variable values to send?**
+A simple test: **does the component know where its data is, or how to ask for it?**
 
-- **No — it just renders what arrives.** Role 1. Author writes `fetch:`; runtime fetches; component reads `content.data`.
-- **Yes — it builds queries, tracks state, issues follow-ups.** Role 2. Component fetches its own data with standard React.
+- **No — it renders what arrives.** Role 1. The author names a query; the runtime fetches; the component reads `content.data`.
+- **No — and a visitor picks some of it.** Still Role 1. The component passes on what they picked, in terms of its own key and the records' own fields.
+- **Yes — it holds an endpoint, builds that API's requests, issues follow-ups.** Role 2. The component fetches its own data with standard React.
 
-If you find yourself wanting to pass `variables` from a component into a runtime-managed re-fetch, you're trying to bridge the two roles. Don't. The moment your component knows about `variables`, it's already a Role 2 component — and Role 2 components fetch on their own. The framework doesn't need to help with that step.
+If you find yourself wanting to pass an API's `variables` from a component into a fetch the runtime makes, you're trying to bridge the two roles. Don't. The moment your component knows about those `variables`, it's already a Role 2 component — and Role 2 components fetch on their own. The framework doesn't need to help with that step.
 
 ---
 
@@ -122,13 +124,31 @@ pages/dashboard/
 
 ---
 
-## Filter-in-place: the pattern that looks like Role 2 but isn't
+## When a visitor narrows a list
 
-A common source of confusion: a page fetches a query's records once (Role 1), and the user picks a filter that narrows the view. This looks like "user interaction drives a fetch," but it's *not* — the data was already loaded; the filter just reshapes what's visible.
+A visitor picks a department, types a name, asks for more. This looks like a component fetching its own data, and it isn't: the author still says which records the section shows, and the visitor takes some of them. Which tool to use depends on how many of them the section holds.
 
-This is the academic-metrics pattern. A site fetches its members once; a filter selector writes to `page.state`; subscribing components re-render and recompute filtered results client-side (typically with a helper like `@uniweb/core`'s `matchWhere`). No new fetch. The framework's `page.state` / `website.state` + kit hooks (`usePageState`, `useWebsiteState`) exist for exactly this.
+**It holds all of them: filter in place.** A site's 40 projects arrive with the page, and a filter reshapes what's visible. Keep the choice in state and pick the records from the ones you have, with `@uniweb/core`'s `matchWhere` for a condition. Nothing is asked. The `academic-metrics` template works this way: its page fetches the members once, a selector writes to `page.state`, and each section recomputes from the members that match ([`usePageState`](../reference/kit-reference.md#usepagestate--usewebsitestate)).
 
-If your filter can be satisfied by filtering the data you already have, this is the right tool. If it needs data the browser doesn't have yet, you're in Role 2 — switch to `useEffect + fetch` in a component that knows the endpoint.
+**It holds the first of many: ask for the rest.** A directory of 7,000 people gives its section 24. The people of one department are among the 7,000, so the section has to ask, and [`useRecords`](../reference/kit-reference.md#userecords) does:
+
+```jsx
+import { usePageState, useRecords } from '@uniweb/kit'
+
+export default function People({ block }) {
+  const [department, setDepartment] = usePageState('department', '')
+  const { records, loading, next, more } = useRecords({
+    block,
+    key: 'people',            // the key its meta.js declares
+    where: { department },    // what the visitor picked
+  })
+  // …
+}
+```
+
+Look at what the component doesn't know: which query the site filled `people` from, where its records are, how a page of them is asked for. That is why it is still Role 1, and why the same section type works on the next site, whatever its author calls the query. What the author wrote holds, too: a section told to show active people never shows another, whatever a visitor picks.
+
+**In doubt, ask.** `useRecords` is right in both cases. It asks nothing until a visitor chooses, and a list that grows from 40 records to 4,000 needs no change. Filtering in place is worth it when the page holds everything and an answer without a request matters.
 
 ---
 
@@ -163,9 +183,8 @@ It is an opt-in convenience, not a requirement: a component that wants full cont
 
 For clarity, because these come up:
 
-- **The runtime does not re-dispatch Role 1 fetches when state changes.** `BlockRenderer` fetches once per block lifecycle. Filter reactivity is client-side filtering of already-loaded data (via `page.state` + React re-renders), not re-fetching.
-- **There is no `block.refetch(variables)` method.** A component that needs to refetch with variables is a Role 2 component; it uses standard React. The framework doesn't provide a bridge between the two roles because the bridge would require the component to know backend details, which is already Role 2.
-- **The runtime does not observe `page.state` for fetch inputs.** State is for UI; it doesn't trigger dispatches.
+- **The runtime does not run Role 1 fetches again when state changes.** `BlockRenderer` fetches once per block lifecycle, and it does not observe `page.state` for fetch inputs. State is for UI. A component that wants other records of its list asks for them, with `useRecords`.
+- **There is no `block.refetch(variables)` method.** What a visitor can change is what a section takes of the author's records: a condition, an order, how many. An API's own variables belong to a component that knows the API, which is Role 2 and uses standard React.
 
 ---
 
@@ -173,8 +192,8 @@ For clarity, because these come up:
 
 - **Role 1 (author-driven):** the CCA pattern. Author writes `fetch:`, runtime fetches, domain-agnostic component reads `content.data`. This is Uniweb's distinctive offering and what makes portable foundations possible.
 - **Role 2 (component-driven):** standard React. Domain-aware component fetches its own data. Fully supported; no framework machinery needed.
-- **The test:** does the component know what values to send to the backend? Yes → Role 2. No → Role 1.
-- **Filter-in-place:** looks like user-driven fetching but isn't. Client-side filtering of already-loaded Role 1 data via `page.state`.
+- **The test:** does the component know where its data is, or how to ask for it? Yes → Role 2. No → Role 1.
+- **A visitor's filter, order or "more" is Role 1.** Pick from the records the section holds when it holds them all, and ask with `useRecords` when it holds the first of many.
 - **Kit's `useFetched`:** gives a Role 2 component the shared cache, response unwrapping and abort-on-unmount. Plain React works too.
 
 ---

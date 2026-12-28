@@ -529,6 +529,56 @@ with it is the section type's decision.
 
 ---
 
+## What links to the record
+
+A person's page often lists the groups they belong to, and the person's record doesn't
+hold them: each group's record lists its members. A section of the page asks for the
+groups that point at the person:
+
+```markdown
+<!-- pages/people/[uuid]/2-groups.md -->
+---
+type: GroupList
+fetch:
+  query: groups
+  where: { members.member.entity: :slug }
+---
+```
+
+```js
+// src/sections/GroupList/meta.js
+export default {
+  title: 'Groups',
+  data: { groups: '@/group' },
+}
+```
+
+The condition reads from the group's side. `members` is its list, `member` is the field of
+each entry that points at a person, and `entity` is the identity of the person it points at.
+`:slug` is the last segment of the page's URL, and on a `[uuid]` page that is the record's
+identity. So `content.data.groups` holds the groups this person is in, each with its
+`$route`.
+
+Any reference can be followed back this way: an author's articles with
+`{ author.entity: :slug }`, a course's lessons with `{ course.entity: :slug }`.
+
+- **The page's folder is `[uuid]`.** Under `[slug]` the URL holds the record's name, and a
+  reference holds an identity, so nothing would match.
+- **The condition goes on the section's fetch,** which narrows the site's one `groups` query.
+  A second query, declared only for this, would have no parametric page of its own, and its
+  records no `$route`.
+- **It needs a host that serves records live.** To see it as you develop, use
+  `uniweb dev --published`. The file a build generates holds what a list carries, which leaves
+  out a group's members, and a record has no identity until a backend holds it. On a static
+  site, write the reference on the record the page is about instead: a person with a
+  [field that lists their groups](../development/data-schemas.md#field-types-and-formats)
+  receives each one's card.
+
+When the list is long, or visitors filter it, the section type asks for more of it with
+[`useRecords`](./kit-reference.md#userecords), as for any list.
+
+---
+
 ## Loading, failed and not-found states
 
 `block.dataLoading` is true while a fetch is outstanding:
@@ -754,6 +804,7 @@ query. Check which query that page's URL names, or point the fetch at a page wit
 
 - [Queries](./queries.md) — what a query selects: `schema`, `scope`, `where`, `sort`, `limit`, external queries
 - [Data Fetching](./data-fetching.md) — naming a query, narrowing it, what a section receives, `current:`
+- [`useRecords`](./kit-reference.md#userecords) — a list a visitor filters, orders or goes further into
 - [Working with Data](../development/working-with-data.md) — one query across a site: a list, a parametric page, a "more to read" section
 - [Working with Records](../authoring/collections.md) — records and queries, for authors
 - [Component Metadata](./component-metadata.md) — the `meta.js` reference
