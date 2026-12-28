@@ -1054,6 +1054,7 @@ function Header({ block }) {
 | `getLocaleUrl(code)` | string | Get URL for a locale |
 | `switchLocale(code)` | boolean | Show the current page in a locale: the page load a `<Link reload>` to `getLocaleUrl(code)` makes, or the switch of a host that does its own, like an editor's preview. `false` for a locale the site lacks |
 | `hasMultipleLocales()` | boolean | Check if multilingual |
+| `recordPageFor(query)` | object \| null | The page that a query's records link to, by the query's name: `{ route, paramName }`, such as `/people/:uuid` and `uuid`, with the page's address in the current language. A record a query brings has its own link already, `$route` |
 | `isSearchEnabled()` | boolean | Can this site be searched — by a server or the prebuilt index. In a component, prefer [`isSearchEnabled()`](#service-predicates) from kit |
 | `isServiceEnabled(name)` | boolean | Is there a provider for service `name`? The one implementation behind kit's [service predicates](#service-predicates); call it directly for a service kit ships no predicate for |
 
