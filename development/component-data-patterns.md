@@ -126,27 +126,27 @@ pages/dashboard/
 
 ## When a visitor narrows a list
 
-A visitor picks a department, types a name, asks for more. This looks like a component fetching its own data, and it isn't: the author still says which records the section shows, and the visitor takes some of them. Which tool to use depends on how many of them the section holds.
+A visitor picks a category, types a name, asks for more. This looks like a component fetching its own data, and it isn't: the author still says which records the section shows, and the visitor takes some of them. Which tool to use depends on how many of them the section holds.
 
 **It holds all of them: filter in place.** A site's 40 projects arrive with the page, and a filter reshapes what's visible. Keep the choice in state and pick the records from the ones you have, with `@uniweb/core`'s `matchWhere` for a condition. Nothing is asked. The `academic-metrics` template works this way: its page fetches the members once, a selector writes to `page.state`, and each section recomputes from the members that match ([`usePageState`](../reference/kit-reference.md#usepagestate--usewebsitestate)).
 
-**It holds the first of many: ask for the rest.** A directory of 7,000 people gives its section 24. The people of one department are among the 7,000, so the section has to ask, and [`useRecords`](../reference/kit-reference.md#userecords) does:
+**It holds the first of many: ask for the rest.** A catalogue of 3,000 products gives its section 24. The products of one category are among the 3,000, so the section has to ask, and [`useRecords`](../reference/kit-reference.md#userecords) does:
 
 ```jsx
 import { usePageState, useRecords } from '@uniweb/kit'
 
-export default function People({ block }) {
-  const [department, setDepartment] = usePageState('department', '')
+export default function Products({ block }) {
+  const [category, setCategory] = usePageState('category', '')
   const { records, loading, next, more } = useRecords({
     block,
-    key: 'people',            // the key its meta.js declares
-    where: { department },    // what the visitor picked
+    key: 'products',          // the key its meta.js declares
+    where: { category },      // what the visitor picked
   })
   // …
 }
 ```
 
-Look at what the component doesn't know: which query the site filled `people` from, where its records are, how a page of them is asked for. That is why it is still Role 1, and why the same section type works on the next site, whatever its author calls the query. What the author wrote holds, too: a section told to show active people never shows another, whatever a visitor picks.
+Look at what the component doesn't know: which query the site filled `products` from, where its records are, how a page of them is asked for. That is why it is still Role 1, and why the same section type works on the next site, whatever its author calls the query. What the author wrote holds, too: a section told to show what is in stock never shows anything else, whatever a visitor picks.
 
 **In doubt, ask.** `useRecords` is right in both cases. It asks nothing until a visitor chooses, and a list that grows from 40 records to 4,000 needs no change. Filtering in place is worth it when the page holds everything and an answer without a request matters.
 

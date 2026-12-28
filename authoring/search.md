@@ -121,8 +121,10 @@ Every provider returns the same result shape, so a search UI is written once.
 For a record, `group` names the query it came from and `item` holds its fields: from the built-in index, the short ones a card shows. Whether one of these arrives is a *deployment* fact, not a content fact: a search service of your own may send none of them. Render them defensively:
 
 ```jsx
-{result.item?.image && <img src={result.item.image} alt="" />}
+{result.item?.image && <Image value={result.item.image} alt="" />}
 ```
+
+Kit's [`<Image>`](../reference/kit-reference.md#image) takes the picture as its record holds it: an address, or a picture uploaded in the app.
 
 `snippetHtml` is HTML. Render it through kit's `SafeHtml`, never as plain text.
 

@@ -199,7 +199,9 @@ where:
   `d'aro` finds *Platja d´Aro*. An item of a list is matched whole and exactly.
 - **Values keep their type:** `'3'` does not equal `3`.
 - **A list field** meets a condition when any member does: `tags: featured` holds for
-  `[featured, sale]`; `tags: { ne: featured }` holds when no member is `featured`.
+  `[featured, sale]`; `tags: { ne: featured }` holds when no member is `featured`. In a list of
+  names, `contains` takes a whole one, and `starts_with` or `ends_with` a part:
+  `authors: { ends_with: lovelace }` holds for `[Ada Lovelace, Alan Turing]`.
 - **A missing field** meets `ne`, `not_in` and `exists: false`, and nothing else.
 - **A dotted key** descends into nested values: `tenure.start: { gte: 2015 }`. A step that reaches a
   list descends into each item, so `education.degree: PhD` holds when any entry has that degree.

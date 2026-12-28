@@ -553,7 +553,7 @@ Builds of one project take turns. Two sites that share a foundation can be built
 
 | Option | Description |
 |--------|-------------|
-| `--target <type>` | Force build type: `foundation` or `site` |
+| `--target <type>` | `foundation` or `site`. At a workspace's root, builds its foundations alone, or its sites alone. In a package, says which of the two it is |
 | `--prerender` | Force static HTML generation (overrides site.yml) |
 | `--no-prerender` | Skip static HTML generation (overrides site.yml) |
 | `--foundation-dir <path>` | Path to foundation (for site prerendering) |

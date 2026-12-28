@@ -8,8 +8,9 @@ Most Uniweb sites start with records in `records/`, named by queries in `queries
 
 > ⛔ **Not what you want if you mean accounts.** This guide is about **content** — records the
 > same for every visitor. If you want members who sign in, per-visitor data, or content your
-> users create, that is the site's Application Engine, with its own guide:
-> [The SDK](../web-apps/the-sdk.md).
+> users write, that is the site's Application Engine, with its own guide:
+> [The SDK](../web-apps/the-sdk.md). What they choose to make public comes back here: your
+> pages read it with a query, like any records ([an example](../web-apps/the-app-template.md)).
 
 This guide says which of four shapes you are in, and what each one asks of you. It is about **author-driven fetching** — the content author names a query in `page.yml` and the runtime fetches for the component. A component whose visitors filter those records, or go on past the first page, asks for more of them with [`useRecords`](../reference/kit-reference.md#userecords). One that knows an API of its own uses standard React `useEffect + fetch`; see [Component Data Patterns](./component-data-patterns.md).
 

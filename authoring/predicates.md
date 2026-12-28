@@ -253,7 +253,7 @@ queries:
 
 You declare what's filterable; the foundation reads the metadata and renders the controls. When the reader picks values, the foundation composes a where-object — exactly the same shape you'd write by hand — and takes the records that match it. Nothing on your side changes.
 
-A list can be longer than what it shows. When a section shows the first 24 of 7,000 members, `limit: 24` on its fetch, a foundation built for it asks for the reader's choice among all 7,000 ([`useRecords`](../reference/kit-reference.md#userecords)). Your own conditions still hold: if the fetch says `where: { active: true }`, no choice shows anyone else.
+A list can be longer than what it shows. When a section shows the first 24 of 3,000 products, `limit: 24` on its fetch, a foundation built for it asks for the reader's choice among all 3,000 ([`useRecords`](../reference/kit-reference.md#userecords)). Your own conditions still hold: if the fetch says `where: { in_stock: true }`, no choice shows anything else.
 
 Field types in the starter set:
 

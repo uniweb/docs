@@ -595,25 +595,25 @@ A declared key is `null` while its fetch is pending, when it failed, and when no
 
 Ask for a section's list again, narrowed by what the visitor chose, and go on past its first page.
 
-A list too long to load whole reaches its section cut short: the page's author gives it the first 24 of 7,000 people. When a visitor picks a department, the people to show are among the 7,000, not among the 24. `useRecords` asks for them. The component says which of its own keys it means and what was chosen, and never learns where the records are or what the site calls its query.
+A list too long to load whole reaches its section cut short: the page's author gives it the first 24 of 3,000 products. When a visitor picks a category, the products to show are among the 3,000, not among the 24. `useRecords` asks for them. The component says which of its own keys it means and what was chosen, and never learns where the records are or what the site calls its query.
 
 ```jsx
 import { Link, usePageState, useRecords } from '@uniweb/kit'
 
-// meta.js declares data: { people: '@/person' }
-export default function People({ block }) {
-  const [department, setDepartment] = usePageState('department', '')
+// meta.js declares data: { products: '@/product' }
+export default function Products({ block }) {
+  const [category, setCategory] = usePageState('category', '')
   const [name, setName] = usePageState('name', '')
 
   const { records, loading, next, more } = useRecords({
     block,
-    key: 'people',                                     // content.data.people
-    where: { department, name: { contains: name } },   // what the visitor chose
+    key: 'products',                                   // content.data.products
+    where: { category, name: { contains: name } },     // what the visitor chose
   })
 
   return (
     <>
-      <DepartmentPicker value={department} onChange={setDepartment} />
+      <CategoryPicker value={category} onChange={setCategory} />
       <input type="search" value={name} onChange={(e) => setName(e.target.value)} />
 
       <ul className={loading ? 'opacity-50' : undefined}>
@@ -631,8 +631,8 @@ The author's side is an ordinary fetch, and its `limit` is how many show at a ti
 
 ```markdown
 ---
-type: People
-fetch: { query: people, where: { active: true }, limit: 24 }
+type: Products
+fetch: { query: products, where: { in_stock: true }, limit: 24 }
 ---
 ```
 
@@ -646,24 +646,24 @@ fetch: { query: people, where: { active: true }, limit: 24 }
 
 | Returns | |
 |---|---|
-| `records` | The list to draw. `[]` when nothing matches, `null` while there is nothing to show yet |
+| `records` | The list to draw. `[]` when nothing matches. `null` when there is nothing to show: its answer is on its way (`loading`), it failed (`error`), or nothing on the page fills the key |
 | `loading` | An answer is on its way. Until it lands, `records` are the ones before it, so the page doesn't jump |
 | `error` | Why the last question wasn't answered, or `null`. `records` is `null` then |
-| `next` | Whether there are more to show |
+| `next` | Whether there are more to show. How many in all isn't known |
 | `more()` | Shows as many again |
 | `loadingMore`, `moreError` | The same two, for `more()`. The list stays as it is, and calling `more()` again tries again |
 
-**The author's choices are its bounds.** The section above shows active people, and no choice a visitor makes brings in another. The visitor's `where` joins the fetch's own, their `sort` takes the place of its order, and nothing reaches past the query's own `limit`.
+**The author's choices are its bounds.** The section above shows products in stock, and no choice a visitor makes brings in another. The visitor's `where` joins the fetch's own, their `sort` takes the place of its order, and nothing reaches past the query's own `limit`.
 
 **The first view asks nothing.** Until a visitor chooses, `records` are the ones in `content.data`, which are in the page's HTML. A choice made again is answered from memory.
 
 **Typing is safe.** Pass the text as the visitor types it: the hook waits for a pause before it asks.
 
-**Going back finds the list at the length the visitor had made it.** Keep what they chose in [`usePageState`](#usepagestate--usewebsitestate), as above, and the filters are as they left them too.
+**Going back finds the list at the length the visitor had made it.** Keep what they chose in [`usePageState`](#usepagestate--usewebsitestate), as above, and the filters are as they left them too. That lasts for the visit: a choice isn't in the page's address, so a link somebody shares opens the whole list.
 
 **Records arrive as the key's do:** each with its `$route`, and as a brief or whole, as the key's declaration says. On a page about one of the query's records, a list of the others still leaves that one out. Entries the author wrote in the section, in a data block, are narrowed as well. A foundation's `data` [handler](../development/content-handlers.md) sees what the section was given, not what `useRecords` asks for.
 
-**What a condition can name.** On a host that serves records live, any field of them, one no list carries included: a group's members, say. A static site has only [what a list carries](./queries.md#what-a-list-carries) to look in, and an [external query](./queries.md#external-queries) what its address answers. A field that points at another record is chosen by that record, `'unit.entity': unit.$uuid`, or by its card, `'unit.brief.name': 'Law'` ([Queries → `where`](./queries.md#where--which-records-match)). To offer the fields a site says can be filtered, use [`useQueryable`](#usequeryable).
+**What a condition can name.** On a host that serves records live, any field of them, one no list carries included: a team's members, say. A static site has only [what a list carries](./queries.md#what-a-list-carries) to look in, and an [external query](./queries.md#external-queries) what its address answers. A field that points at another record is chosen by that record, `'brand.entity': brand.$uuid`, or by its card, `'brand.brief.name': 'Acme'` ([Queries → `where`](./queries.md#where--which-records-match)). To offer the fields a site says can be filtered, use [`useQueryable`](#usequeryable).
 
 To find words anywhere in a record, the best match first, use [`useSearch`](#usesearch) with its `schema` option instead.
 
@@ -675,7 +675,7 @@ A panel in a layout, or a dialog, has no list of its own to narrow. It names one
 
 ```jsx
 const { records, loading } = useRecords(
-  open ? { query: 'people', where: { name: { contains: text } }, limit: 8 } : null
+  open ? { query: 'products', where: { name: { contains: text } }, limit: 8 } : null
 )
 ```
 
@@ -1734,6 +1734,27 @@ A node with no `@id` gets an id made for it (`_:1`), which holds within one resu
 such an item from one read to the next, key it by what you know of it, such as the page that states
 it. A field with no counterpart in schema.org doesn't come back. A node that lacks what its type
 requires, such as an event's date, gives nothing.
+
+### Image
+
+A picture, from wherever its address is: a content image, or the picture field of a record, written in a file or uploaded in the app.
+
+```jsx
+import { Image } from '@uniweb/kit'
+
+<Image value={content.images[0]} className="w-full" />
+<Image value={person.photo} alt={person.name} size="lg" rounded />
+```
+
+| Prop | |
+|---|---|
+| `value` | The picture as you have it: an address, or an object with `url` or `src`. A content image brings its alt text, and its `width` and `height`, which hold its place while the file loads |
+| `src`, `alt` | An address and its alt text, for a picture of the component's own |
+| `size`, `rounded`, `filter` | A size preset (`xs` to `2xl`, `full`), rounded corners, CSS filters |
+| `href` | Makes the picture a link |
+| `loading` | `lazy` by default. `eager` for the picture a page opens with |
+
+---
 
 ### LabeledImage
 

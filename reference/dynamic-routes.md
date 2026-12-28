@@ -392,6 +392,12 @@ the field the page's URL is built from — never a broken link, so a card can te
 const Card = a.$route ? Link : 'div'
 ```
 
+**A record inside another record has no `$route`.** A talk's `speaker` is a reference, and
+arrives as who they are, `{ entity, brief }`, not where their page is. To link it, give the
+section the speakers too (`query: [talks, speakers]`), find the one it names, by `$uuid`
+where the reference has an `entity`, else by a field of its card such as the name, and use
+that record's `$route`.
+
 **`detailPage:` on the fetch picks another page** — a `page:<stable_id>` reference to
 the page that renders one record. Use it when a list should link to a page other than
 the query's own, or when two parametric pages share a route query: without it, records
@@ -531,47 +537,39 @@ with it is the section type's decision.
 
 ## What links to the record
 
-A person's page often lists the groups they belong to, and the person's record doesn't
-hold them: each group's record lists its members. A section of the page asks for the
-groups that point at the person:
+An author's page often lists what they wrote, and the author's record doesn't hold it:
+each article names its author. A section of the page asks for the articles that point at
+the author:
 
 ```markdown
-<!-- pages/people/[uuid]/2-groups.md -->
+<!-- pages/authors/[uuid]/2-articles.md -->
 ---
-type: GroupList
+type: ArticleList
 fetch:
-  query: groups
-  where: { members.member.entity: :slug }
+  query: articles
+  where: { author.entity: :slug }
 ---
 ```
 
-```js
-// src/sections/GroupList/meta.js
-export default {
-  title: 'Groups',
-  data: { groups: '@/group' },
-}
-```
+The condition reads from the article's side. `author` is its field that points at a person,
+and `entity` is the identity of the person it points at. `:slug` is the last segment of the
+page's URL, and on a `[uuid]` page that is the record's identity. So `content.data.articles`
+holds this author's articles, each with its `$route`.
 
-The condition reads from the group's side. `members` is its list, `member` is the field of
-each entry that points at a person, and `entity` is the identity of the person it points at.
-`:slug` is the last segment of the page's URL, and on a `[uuid]` page that is the record's
-identity. So `content.data.groups` holds the groups this person is in, each with its
-`$route`.
-
-Any reference can be followed back this way: an author's articles with
-`{ author.entity: :slug }`, a course's lessons with `{ course.entity: :slug }`.
+Any reference can be followed back this way, one inside a list too: a course's lessons with
+`{ course.entity: :slug }`, and the teams a person is in, where each team lists its members,
+with `{ members.person.entity: :slug }`.
 
 - **The page's folder is `[uuid]`.** Under `[slug]` the URL holds the record's name, and a
   reference holds an identity, so nothing would match.
-- **The condition goes on the section's fetch,** which narrows the site's one `groups` query.
-  A second query, declared only for this, would have no parametric page of its own, and its
-  records no `$route`.
+- **The condition goes on the section's fetch,** which narrows the site's one `articles`
+  query. A second query, declared only for this, would have no parametric page of its own,
+  and its records no `$route`.
 - **It needs a host that serves records live.** To see it as you develop, use
-  `uniweb dev --published`. The file a build generates holds what a list carries, which leaves
-  out a group's members, and a record has no identity until a backend holds it. On a static
-  site, write the reference on the record the page is about instead: a person with a
-  [field that lists their groups](../development/data-schemas.md#field-types-and-formats)
+  `uniweb dev --published`. A record has no identity until a backend holds it, and the file a
+  build generates leaves out what no list carries, such as a team's members. On a static
+  site, write the reference on the record the page is about instead: an author with a
+  [field that lists their articles](../development/data-schemas.md#field-types-and-formats)
   receives each one's card.
 
 When the list is long, or visitors filter it, the section type asks for more of it with
@@ -600,10 +598,23 @@ if (block.dataError?.articles) {
 }
 ```
 
-When the URL names no record, a `single: true` key is `null`, and a list key is `[]`.
-Handle it — and note the page title is
-set to `"Not found"` and `page.notFound` to `true` for you, just as the title is set
-from the record on a hit. No `useEffect`, no `document.title`.
+When the URL names no record, a `single: true` key is `null`, and a list key is `[]`. Say
+so in the type that draws the record:
+
+```jsx
+export default function Article({ content, block }) {
+  const { article } = content.data
+  if (!article) return block.dataLoading ? <Placeholder /> : <NotHere />
+  // …
+}
+```
+
+An old link to a record somebody removed leads here. A host that renders pages on request
+draws the page as its author composed it, with no record in it, so a type that returns
+nothing leaves the visitor a header and a footer. The page's title is set to `"Not found"`
+and `page.notFound` to `true` for you, just as the title is set from the record on a hit,
+and the answer's status is `404`. On a static site the host answers that address with the
+site's own 404 page, `pages/404/`.
 
 | record field | page property |
 |---|---|

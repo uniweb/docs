@@ -326,7 +326,7 @@ The friendly type you write folds to a small set of **canonical kinds** the fram
 | `integer` | `int` | A whole number |
 | `boolean` | `bool` | `true` / `false` |
 | `date`, `datetime` | `date`, `datetime` | An ISO-8601 date — a day, or a month or a year with [`format`](#a-fields-rules) — / an instant, as RFC 3339 writes one: `2027-02-28T17:00:00-05:00` |
-| `image` | `file` | A path or URL to a file |
+| `image` | `file` | A picture: a path or an address in a record's file ([what a component receives](#field-types-and-formats)) |
 | `url`, `email` | `string` (+ `format`) | A validated string |
 | `markdown` | `text` (+ `format`) | A rich-content body (a source string) |
 | `richtext` | `json` (+ `format: richtext`) | A rich document edited in the visual app |
@@ -337,6 +337,8 @@ The friendly type you write folds to a small set of **canonical kinds** the fram
 You can always write the canonical kind directly; the friendly names just save you the folding.
 
 **References.** A `ref` field points at a record of another schema. In a record's file, write the name of the record it points at — its file's name — so `speaker: ada` points at `records/speaker/ada.yml`; a `many: true` reference is a list of names. A component receives the record it points at reduced to its brief, as `{ entity, brief }` — so `talk.speaker.brief.name` — with `entity` the record's id where it has one ([Entity Content](../reference/entity-content.md#what-a-component-receives)). A reference to a [draft](../reference/content-collections.md#draft-true) is left out, so read one as a field that may be absent: `talk.speaker?.brief.name`. With a backend, `uniweb push` sends each reference to the record it names — in the same push when that record is new too — and `uniweb pull` writes the name back.
+
+**Pictures and files.** In a record's file, an `image` or a `file` field is a path (`./ada.jpg`) or an address. A component receives an address as text, or, for one uploaded in the app, an object that holds it: `{ url, mime, size }`, and more. Kit's [`<Image value={person.photo} alt={person.name} />`](../reference/kit-reference.md#image) draws either. An `<img src={person.photo}>` works on the records you wrote as files and breaks on the ones made in the app, so where you need the address itself, read `person.photo?.url ?? person.photo`.
 
 **Lists use `many: true`.** Any field or section becomes a list by adding `many: true` — `{ type: string, many: true }` (a list of strings), `{ ref: '@/course', many: true }` (a list of references), or a `many: true` section (a repeating list of records). List-level flags like `required` ride on the list; the type describes each item.
 
