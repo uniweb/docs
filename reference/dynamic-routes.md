@@ -15,7 +15,7 @@ members' area or the document a viewer shows, the page owns the path below it wi
 
 ## Overview
 
-A folder named in brackets — `[slug]` — is a parametric page. It has a URL for each
+A directory named in brackets — `[slug]` — is a parametric page. It has a URL for each
 record of its **route query**: the query its URL names one record of, normally the one
 its **parent** page names ([which query the URL names](#which-query-the-url-names)).
 
@@ -29,14 +29,17 @@ pages/
         └── 2-related.md
 ```
 
-**After the build:**
-
 ```text
 /articles                     # the list
-/articles/getting-started     # one article  (slug: "getting-started")
-/articles/advanced-features   # one article  (slug: "advanced-features")
-/articles/best-practices      # one article  (slug: "best-practices")
+/articles/getting-started     # one article, by its name
+/articles/advanced-features
+/articles/best-practices
 ```
+
+The page is one, and its URLs follow the records. On a published site that serves them live, an
+article added in Uniweb App has its URL as soon as it is saved, with no build and no publish. The
+last part is the article's [name](./entity-content.md#names) among the site's records. The
+subfolder its editor keeps it in, or the place of its file, is no part of it.
 
 `/articles` is a **query page**: it has no parameter, and its `page.yml` names a query. The
 parametric page below it declares no query of its own here. It takes its parent's, and each
@@ -48,9 +51,9 @@ URL names one record of it.
 
 ### 1. Write the records
 
-Markdown files under `records/`, in the folder the schema names — `records/std/article/`
-for the standard `@std/article`. Every file there is a record, and its filename stem
-becomes the `slug`. `@std/article` has two sections — `brief`, its card, and
+In a project, a record is a file under `records/`, in the directory its schema names —
+`records/std/article/` for the standard `@std/article`. The file's name is the record's name.
+`@std/article` has two sections — `brief`, its card, and
 `body` — so a record is written by section, and its body is
 `body.content` ([Entity Content](./entity-content.md)):
 
@@ -210,7 +213,7 @@ export default function Article({ content, block }) {
 
 A fetch reaches four levels — section → page → parent page → site, the site's
 reaching only a top-level page — and the most specific fills each key first. The
-`[slug]` folder sits one level below `articles/`, so the parent's `query: articles`
+`[slug]` directory sits one level below `articles/`, so the parent's `query: articles`
 reaches it by the same walk that serves the list. Nothing is declared twice.
 
 ### One record, or a list of one
@@ -276,9 +279,9 @@ a picture it lacks comes from the page's own `page.yml`, then from the site.
 
 ### What the URL segment is matched against
 
-The folder's name says what the segment matches:
+The directory's name says what the segment matches:
 
-| folder | URL pattern | matched against |
+| directory | URL pattern | matched against |
 |---|---|---|
 | `[slug]` | `/blog/:slug` | the record's name, `$name` — or the field its route query binds `:slug` to |
 | `[...path]` | `/blog/:path*` | the handle, by the last segment ([below](#multi-segment-routes--path)) |
@@ -286,16 +289,16 @@ The folder's name says what the segment matches:
 | `[id]` | `/products/:id` | the record's own `id` field |
 | `[username]` | `/users/:username` | the record's own `username` field |
 
-Records compiled from `records/` carry `$name`: the file's name. A host that answers
-queries serves `$name` for the site's own records too, so a `[slug]` page matches those the
-same way on every site.
+Every record of the site's own has a `$name`: the identifier it has among the site's records,
+which the app makes from its title and a project writes as its file's name. So a `[slug]` page
+matches it the same way on every site.
 
 **A record that isn't one of the site's own has no `$name`,** so under `[slug]` it has no page
-and no `$route`, and search and the sitemap leave it out. Which folder to use depends on where
-it comes from:
+and no `$route`, and search and the sitemap leave it out. Which directory to use depends on
+where it comes from:
 
 - **An entry of your web app** that a [public query](./blueprint.md#the-keys) shows, such as a
-  member's profile, carries its identity, `$uuid`. Give its page a `[uuid]` folder.
+  member's profile, carries its identity, `$uuid`. Give its page a `[uuid]` directory.
 - **An [external query](./queries.md#external-queries)'s record** carries only its own fields.
   The query binds the URL's last segment to one of them — `where: { slug: :slug }`
   ([Queries → Which field the URL names](./queries.md#which-field-the-url-names-slug)) — and a
@@ -328,7 +331,7 @@ record's page will not exist at that URL — the static page has it.
 
 ### Pages inside a parametric page
 
-A folder inside a `[name]` folder is a page too, and a parametric one:
+A directory inside a `[name]` directory is a page too, and a parametric one:
 `pages/members/[slug]/cv/` is `/members/:slug/cv`. Its `:slug` was captured by the
 `[slug]` page, so it is about the same record: its route query is **the `[slug]`
 page's**, found by the rule above at that page — however far up it is declared —
@@ -349,9 +352,9 @@ A query the nested page names itself is delivered under its own key and changes
 nothing about what `:slug` names — `publications` above is not searched for `alice`.
 Its other keys reach it as usual, from one parent up.
 
-### Folder names
+### Directory names
 
-A parametric folder is `[...path]`, or a bracket name of letters, digits and `_` —
+A parametric page's directory is `[...path]`, or a bracket name of letters, digits and `_` —
 `[slug]`, `[id]`, `[member_id]`.
 
 The build refuses, and so does `uniweb push`:
@@ -362,8 +365,8 @@ The build refuses, and so does `uniweb push`:
 - `[dir]` and `[path]` — `:dir` and `:path` are route variables every parametric
   page already has ([below](#multi-segment-routes--path)). `[path]` is usually a
   mistyped `[...path]`.
-- Any folder inside a `[...path]` folder — the catch-all takes the rest of the URL,
-  so a page below it could never be reached. A folder that holds something other
+- Any directory inside a `[...path]` directory — the catch-all takes the rest of the URL,
+  so a page below it could never be reached. A directory that holds something other
   than a page is named with a leading `_`, which the build skips.
 
 ---
@@ -457,7 +460,7 @@ articles:
 ```
 
 `record.url` and `record.method` default to the query's; `body` and `transform` never
-carry over. The name the page's folder uses — `{slug}` for `[slug]`, `{id}` for
+carry over. The name the page's directory uses — `{slug}` for `[slug]`, `{id}` for
 `[id]` — is the value from the URL. A `record.url` you write is used as written —
 nothing of the list's URL is added to it — so a `?lang=` or a tenancy id the record
 request still needs goes in `record.url` too.
@@ -543,38 +546,15 @@ with it is the section type's decision.
 
 ## What links to the record
 
-An author's page often lists what they wrote, and a museum room's page the works that hang in it.
-The page's record doesn't hold them: each article names its author, and each work its room. A
-section of the page asks for the records that point at the page's own, by whatever the page's
-address is made of.
+An author's page often lists what they wrote, and a car model's page the cars in stock. The page's
+record doesn't hold them: each article points at its author, and each car at its model. A section of
+the page asks for the records that point at the page's own.
 
-**An address people can read.** Name the page's folder after a field that tells the records
-apart, such as a room's `number` or a car model's `code`, and match the same field on the card
-the reference carries:
+A reference holds the **identity** of the record it points at, whatever that record is called, and
+its card comes along: a component receives `{ entity, brief }`. A section's fetch can use the page's
+address, `:slug`, but not the page's record itself. So the address has to hold one of the two.
 
-```markdown
-<!-- pages/rooms/[number]/2-works.md, for /rooms/2 -->
----
-type: WorkList
-fetch:
-  query: works
-  where: { room.brief.number: :slug }
----
-```
-
-The condition reads from the work's side. `room` is its field that points at a room, `brief` is
-that room's card, and `:slug` is the last segment of the page's URL. So `content.data.works`
-holds the works of room 2, each with its `$route`. The field has to be:
-
-- **in the room's `brief`,** since the card is what a reference carries;
-- **text,** `number: '2'`: a URL is text, and a condition never matches a text with a number;
-- **different for each room.**
-
-It works on every host, with the reference in the work's own `brief`.
-
-**An address made of the record's identity.** Where no field will do, as for people, who share
-names, the page's folder is `[uuid]`, and the condition takes `entity`, the identity of the record
-that the reference points at:
+**Its identity.** The page's directory is `[uuid]`, and the condition takes `entity`:
 
 ```markdown
 <!-- pages/authors/[uuid]/2-articles.md -->
@@ -586,21 +566,41 @@ fetch:
 ---
 ```
 
-This one needs a host that serves records live. To see it as you develop, use
-`uniweb dev --published`. A record has no identity until a backend holds it, and the file a build
-generates leaves out what no list carries, such as a team's members. On a static site, write the
-reference on the record the page is about instead: an author with a
-[field that lists their articles](../development/data-schemas.md#field-types-and-formats)
-receives each one's card.
+`author` is the article's field that points at a person, and `entity` the identity it holds. So
+`content.data.articles` holds this author's articles, each with its `$route`. Names can change, and
+two people can share one; an identity stays, and is theirs alone.
 
-Either way follows a reference inside a list too: a tour's page lists its guides, and a guide's page
-the tours, with `{ guides.brief.code: :slug }` or `{ guides.entity: :slug }`.
+It needs a host that serves records live, since a record has no identity until a backend holds it.
+To see it as you develop, use `uniweb dev --published`. On a static site, write the reference on the
+record the page is about instead: an author with a
+[field that lists their articles](../development/data-schemas.md#field-types-and-formats) receives
+each one's card.
 
-- **Not under `[slug]`.** There the URL holds the record's name, which a reference doesn't carry,
-  so nothing would match.
-- **Let the fetch choose, not the component.** A section that takes every work and picks out the
-  room's own looks right, and each room's page then carries the whole collection.
-- **The condition goes on the section's fetch,** which narrows the site's one `works` query. A
+**A field of its card.** For an address people can read, name the page's directory after a field that
+tells the records apart, such as a model's `code`, and match that field on the card:
+
+```markdown
+<!-- pages/models/[code]/2-cars.md, for /models/q5 -->
+---
+type: CarList
+fetch:
+  query: cars
+  where: { model.brief.code: :slug }
+---
+```
+
+This one works on every host. The field has to be in the model's `brief`, which is the card; text,
+since an address is text and a condition never matches a text with a number; and different for each
+model. On a static site the car's reference is in its own `brief` too, the part of it a list carries.
+
+Both follow a reference inside a list as well: a guide's page finds the tours that list them, with
+`{ guides.entity: :slug }` or `{ guides.brief.code: :slug }`.
+
+- **Not under `[slug]`.** That address ends with the record's name, which is what the site calls it
+  and no part of the record. A reference doesn't hold it, so nothing matches.
+- **Let the fetch choose, not the component.** A section that takes every car and picks out the
+  model's own looks right, and each model's page then carries them all.
+- **The condition goes on the section's fetch,** which narrows the site's one `articles` query. A
   second query, declared only for this, would have no parametric page of its own, and its records
   no `$route`.
 
@@ -734,7 +734,7 @@ matched in the browser instead — and so is a route with more than one paramete
 
 ## Multi-segment routes — `[...path]`
 
-A folder named exactly `[...path]` captures **the rest of the URL**, however many
+A directory named exactly `[...path]` captures **the rest of the URL**, however many
 segments, where `[slug]` captures one. It is one fixed spelling: `[...slug]`,
 `[...rest]` and `[...]` are not the marker, because authors do not name how the URL
 is parsed.
@@ -846,13 +846,13 @@ A query must be declared in `queries.yml` or `site.yml::queries`. Records in
 `records/` are not reachable until a query names their Model.
 
 **`/articles` shows an article instead of the list.**
-The list's sections are in a subfolder. `pages/articles/index/` is the page
+The list's sections are in a directory below it. `pages/articles/index/` is the page
 `/articles/index`, not `/articles`: only the site root promotes a page to its parent's
 route. `/articles`, having no sections of its own, takes the visitor to its first child
 with content. Put the list's sections in `pages/articles/` itself, beside `page.yml`.
 
 **Records missing from the output.**
-Every record needs the field the folder names. `[slug]` and `[...path]` need a
+Every record needs the field the directory names. `[slug]` and `[...path]` need a
 `$name` on each record — or the field their route query binds `:slug` to — and
 records without it get no page, and
 the build says how many — *"3 of 5 records have no "slug""* — once per page. A record
@@ -874,7 +874,7 @@ section receives only the keys its `meta.js` `data:` names.
 The URL segment matched no record of the route query's set. Usually the right signal —
 show a proper not-found state. If it is wrong, check which query is the page's route
 query (its own, its parent's, or the site's), that the record is in that query's set,
-and that the field the folder names exists on every record. Remember a key holds a list
+and that the field the directory names exists on every record. Remember a key holds a list
 unless it is declared `single: true`: the record is `content.data.articles[0]` for a list key.
 
 **A card's link is wrong or doubled (`/blog//my-post`).**

@@ -1,12 +1,14 @@
 ---
-description: "Records are repeating structured content, one file each in records/: where they live, their folders and file formats, and what a record holds."
+description: "Records are repeating structured content, added in Uniweb App or as files in records/: where the files live, the folders that organize them, their formats, and what a record holds."
 ---
 
 # Records
 
-Blog posts, team members, schedules, references — any repeating structured content — are **records**: one file each in `records/`, reached by a query. `.md` holds rich content with body text, `.yml`/`.yaml` pure structured data, `.json` data exported from another tool, and `.bib` bibliographic references.
+Blog posts, team members, schedules, references — any repeating structured content — are **records**. A site keeps them in one pool, which people add to in Uniweb App and which a project holds as files in `records/`, one for each record. Pages reach them by a query, wherever each was written.
 
-This page covers the records themselves: where they live, how they are organized, and what a compiled record holds. What a query can say about them is [Queries](./queries.md); how a page names a query is [Data Fetching](./data-fetching.md).
+A record saved in the app is live as soon as it's saved, on a published site that serves its records. `uniweb pull` brings it into the project as a file, and `uniweb push` sends the ones written there. [Working with Records](../authoring/collections.md) starts from the app.
+
+This page covers the files: where they live, how they are organized, their formats — `.md` for rich content with body text, `.yml`/`.yaml` for pure structured data, `.json` for data exported from another tool, `.bib` for bibliographic references — and what a compiled record holds. What a query can say about them is [Queries](./queries.md); how a page names a query is [Data Fetching](./data-fetching.md).
 
 ## The Data Layer
 
@@ -14,7 +16,7 @@ Three files answer three separate questions, and keeping them apart is the whole
 
 | | question | answer |
 |---|---|---|
-| `records/{schema}/` | what does this site **have**? | one file per record; the folder names its data schema |
+| `records/{schema}/` | what does this site **have**? | one file per record; the directory names its data schema |
 | `records/folder.yml` | how is it **organized**? | optional — folders a query can read one of |
 | `queries.yml` | how is it **reached**? | named queries; a page names one |
 
@@ -34,13 +36,13 @@ There are two ways to provide data to components:
 
 ## Quick Start
 
-### 1. Put records in a schema folder
+### 1. Put records in a schema's directory
 
-Every file in `records/` is a record. The folder names the data schema —
+Every file in `records/` is a record. The directory names the data schema —
 `records/article/` is `@/article`, your foundation's own; `records/std/article/`
 is `@std/article`, a shared standard. Every record needs its schema: `@/article`
 is the foundation's `schemas/article.yml` ([Data Schemas](../development/data-schemas.md)),
-and a folder whose schema nothing defines stops the build, naming the file to write.
+and a directory whose schema nothing defines stops the build, naming the file to write.
 
 ```
 site/
@@ -91,7 +93,7 @@ The query's records reach the page's sections whose component declares `articles
 
 ## The `records/` Folder
 
-Every file in a schema folder of `records/` is a record — putting it there is what makes it one. **The folder it sits in names its data schema:**
+Every file in a schema's directory of `records/` is a record — putting it there is what makes it one. **The directory it sits in names its data schema:**
 
 | on disk | schema |
 |---|---|
@@ -175,7 +177,7 @@ Link to `file.url`, and show `file.name`, `file.mime` or `file.size` as a downlo
 
 ## Folders: `records/folder.yml`
 
-`records/folder.yml` is optional. **Folders exist so a query can read a branch**, not to build a navigation tree, and most sites need none. Every record sits at the top of the site's records folder unless `folder.yml` places it in one:
+Folders are the order someone keeps the records in: a year, an issue, a department. They are the ones people make in the app, written in a file, and `records/folder.yml` is optional, since many sites need none. A folder builds no navigation and is no part of any URL; a query can read one. Every record sits at the top of the site's records folder unless `folder.yml` places it in one:
 
 ```yaml
 # records/folder.yml
@@ -188,7 +190,7 @@ Link to `file.url`, and show `file.name`, `file.mime` or `file.size` as a downlo
       label: The launch
 ```
 
-A path under a folder is relative to `records/`, naming one file or matching many; `*` matches within one folder. A query reads one branch with [`scope: archive`](./queries.md#scope--a-branch-of-the-folder); a record does not carry its folder, and a folder is never part of a record's URL. The organization is yours to choose: it does **not** mirror the `records/` layout, which names schemas and nothing else.
+A path under a folder is relative to `records/`, naming one file or matching many; `*` matches within one directory. A query reads one folder with [`scope: archive`](./queries.md#scope--a-branch-of-the-folder); a record does not carry its folder. The organization is yours to choose: it does **not** mirror the `records/` layout, which names schemas and nothing else.
 
 **What the folder says about a record.** A record's entry can be `{ path, tags, label }` rather than a path. `tags` are the entry's own labels, kept in the order written, and `label` is its display text. A component receives them beside the record as `$tags` and `$label` — absent when the entry gives none — and a query reads them like any other key: `where: { $tags: featured }`. A pattern gives every record it matches the same tags. A folder takes `tags:` too.
 
@@ -201,7 +203,7 @@ A path under a folder is relative to `records/`, naming one file or matching man
 
 `$label` is the text for the page's language, else its base language (`fr-CA` → `fr`), else the site's language — and absent when the label has none of those.
 
-**A record sits in one folder.** Placing the same file twice is an error, and the build names both entries. A computed subset — "this year", "the five most recent" — is a **query**, not a second placement.
+**`folder.yml` places a record once.** Placing the same file twice is an error, and the build names both entries. A computed subset — "this year", "the five most recent" — is a **query**, not a second placement. In the app a record can be shown in a second folder as well: `uniweb pull` says which, your files keep the place they have, and a push leaves the other as it is.
 
 `folder.yml` never lists records at the top level — every record in `records/` is one already — so a path there is reported as an error. The exception is an entry that gives a record `tags:` or a `label:`: `- path: news/welcome.md` with `tags: [pinned]` keeps the record at the top and says what the folder knows about it. A `folder.yml` the build cannot read as a list — invalid YAML, or a mapping — stops the build.
 
@@ -213,16 +215,18 @@ It lives in the directory it organizes, the way a pages folder's `folder.yml` do
 
 | | on a build (`uniweb build`, `pnpm dev`) | on `uniweb push` |
 |---|---|---|
-| no `records/` folder | no records | the backend's records are left as they are |
-| a `records/` folder | every record in it | every record in it is sent |
-| a folder whose data schema nothing defines | the build stops, naming the folder | the push stops, naming the folder — nothing is sent |
-| an empty `records/` folder | no records | every record leaves the site's folder — the CLI asks first |
+| no `records/` directory | no records | the backend's records are left as they are |
+| a `records/` directory | every record in it | every record in it is sent |
+| a directory whose data schema nothing defines | the build stops, naming the directory | the push stops, naming the directory — nothing is sent |
+| an empty `records/` directory | no records | every record leaves the site's folder — the CLI asks first |
+
+**What people do in the app is kept.** A push that sends records is refused when one was added, removed, moved or given another identifier in the app since your last pull, and it says which. `uniweb pull` brings that into the files — a new record as a new file, another identifier as the file's new name — and the next push goes through.
 
 Records pushed to a backend are served once the site has been published with the `records` service on (`records: true` under `services:` — [Site Services](./site-services.md)). From then on, the live site reads its records from the site's folder as it stands, so a push adds, changes or removes them there with no republish. Pages, by contrast, change on the live site when you publish.
 
 A record that leaves the folder keeps living on the backend until it is deleted. It leaves because its file was deleted, it moved to another schema, or `records/` was emptied. The push that took it out offers to delete it, with a count, and so does each later push until it is answered. With `--yes` it deletes them without asking. With no terminal and no `--yes`, it keeps them and says so. A record another site's folder still places — a site that mounts this site's records — is kept, and said so: that site still shows it until its next push, and a later push of this site deletes it once no folder places it.
 
-**Moving records to another schema.** Move the files into the new schema's folder, renamed or not, and push. A record keeps its type, so each moved record goes up as a new record of the new schema, in the place the old one had in the site's folder, and the push lists them. Leave each file's `$uuid` line as it is: that is how the push knows which record moved. The backend keeps the old records, where no site serves them, and the push offers to delete them. A field holding a secret stays with the old record, so the push names any such field, to be set again in the app. A page that routes records by `[uuid]` ([Parametric Pages](./dynamic-routes.md)) gives a moved record a new address; one that routes them by `[slug]` keeps it.
+**Moving records to another schema.** Move the files into the new schema's directory, renamed or not, and push. A record keeps its type, so each moved record goes up as a new record of the new schema, in the place the old one had in the site's folder, and the push lists them. Leave each file's `$uuid` line as it is: that is how the push knows which record moved. The backend keeps the old records, where no site serves them, and the push offers to delete them. A field holding a secret stays with the old record, so the push names any such field, to be set again in the app. A page that routes records by `[uuid]` ([Parametric Pages](./dynamic-routes.md)) gives a moved record a new address; one that routes them by `[slug]` keeps it.
 ---
 
 ## File Formats
@@ -234,7 +238,7 @@ A record that leaves the folder keeps living on the backend until it is deleted.
 | `.json` | a data record | the object's fields |
 | `.bib` | bibliographic references | one record per `@entry`, named by its cite key |
 
-Every record also carries `$name`, its handle: its file's name, or a BibTeX entry's cite key. A file holds one record, so the name is always its own: a `slug:` key, or a YAML or JSON file holding a list, stops the build and a push, naming the file. A single schema folder can hold all of them: some team members with a markdown bio, others as plain YAML.
+Every record also carries `$name`, the identifier it has among the site's records. In a project that is its file's name, or a BibTeX entry's cite key, and `uniweb pull` names the file of a record made in the app by the identifier it was given there. A file holds one record, so the name is always its own: a `slug:` key, or a YAML or JSON file holding a list, stops the build and a push, naming the file. A single schema directory can hold all of them: some team members with a markdown bio, others as plain YAML.
 
 ### Markdown
 
@@ -295,7 +299,7 @@ A reference to a draft is left out with it, so a record that points at one is de
 
 | Field | Source | Notes |
 |-------|--------|-------|
-| `$name` | Filename | The record's handle: `getting-started.md` → `"getting-started"`, or a BibTeX entry's cite key. A `[slug]` or `[...path]` page matches it, on every site. A `slug:` key in the file stops the build — rename the file instead |
+| `$name` | The record's identifier: in a project, its file's name | `getting-started.md` → `"getting-started"`, or a BibTeX entry's cite key. A `[slug]` or `[...path]` page matches it, on every site. A `slug:` key in the file stops the build — rename the file instead |
 | `$branch` | `records/folder.yml` | The folder the record is placed in — `""` at the root, `"archive"` inside a `folder: archive`. The compiled file holds it for a query's [`scope:`](./queries.md#scope--a-branch-of-the-folder) to read; a component never receives it |
 | `content` | Markdown body | ProseMirror JSON. When the query's schema declares a content field, the body is that field's value instead, where the schema puts it |
 | `excerpt` | Frontmatter or body | Markdown records — see [Excerpts](#excerpts) |
@@ -408,8 +412,8 @@ A file keeps its place under `records/`: beside its record it is `/records/artic
 
 | Path | Resolution |
 |-------------|------------|
-| `./file.jpg` | The record's folder |
-| `../shared/logo.svg` | Relative to the record's folder |
+| `./file.jpg` | The record file's directory |
+| `../shared/logo.svg` | Relative to the record file's directory |
 | `/images/hero.jpg` | The site's `public/` folder |
 | `https://...` | External URL (unchanged) |
 
@@ -422,7 +426,7 @@ Co-located assets work for any media — images, `{role=video}` videos, `{role=p
 ```
 site/
 ├── queries.yml            # how it is reached
-├── records/               # every file is a record — the folder names the data schema
+├── records/               # every file is a record — the directory names the data schema
 │   └── article/
 │       ├── getting-started.md
 │       ├── design-patterns.md
@@ -448,7 +452,7 @@ title: Blog
 query: articles
 ```
 
-The `[slug]` folder is a [parametric page](./dynamic-routes.md): it takes its parent's query, and each record gets a page — `/blog/getting-started`, `/blog/design-patterns`. Its sections receive the record the URL names as a list of one, `content.data.articles[0]`. Any other page can show a few of the same records — `fetch: { query: articles, limit: 3 }` — each linking to its page through `$route`.
+The `[slug]` directory is a [parametric page](./dynamic-routes.md): it takes its parent's query, and each record gets a page — `/blog/getting-started`, `/blog/design-patterns`. Its sections receive the record the URL names as a list of one, `content.data.articles[0]`. Any other page can show a few of the same records — `fetch: { query: articles, limit: 3 }` — each linking to its page through `$route`.
 
 ---
 
@@ -468,7 +472,7 @@ During a production build (`pnpm build`), each query compiles to `public/data/<q
 
 | Situation | Behavior |
 |-----------|----------|
-| A query's schema folder is missing | Warning logged, the query has no records |
+| A query's schema directory is missing | Warning logged, the query has no records |
 | A query matching no records | Warning logged, the query answers `[]` |
 | Invalid frontmatter, YAML or JSON | Error naming the file, the file skipped |
 | A `records/folder.yml` that is not a list | The build stops, naming the problem |
@@ -478,9 +482,9 @@ During a production build (`pnpm build`), each query compiles to `public/data/<q
 | A reference to a record with `draft: true` | Left out wherever the draft is: the field is absent, and a list loses the element |
 | A record with `published: false` | The build stops, naming `draft: true` |
 | Sorting by a field some records lack | Those records sort last, in either direction |
-| A folder two levels deep in `records/` | Names an organization's schema |
+| A directory two levels deep in `records/` | Names an organization's schema |
 | A path at the top level of `records/folder.yml` | Reported as an error; every record in `records/` is one already |
-| A folder three or more levels deep | Skipped, with a warning |
+| A directory three or more levels deep | Skipped, with a warning |
 
 ---
 

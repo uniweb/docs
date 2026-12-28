@@ -600,7 +600,7 @@ type: ArticleList
 The latest from our team.
 ```
 
-**4. Give each article a page**, with a `[slug]` folder inside the blog:
+**4. Give each article a page**, with a `[slug]` directory inside the blog's:
 
 ```
 pages/blog/
@@ -631,7 +631,7 @@ fetch:
 # More from the blog
 ```
 
-- The `[slug]` folder is a parametric page: one page per article (`/blog/hello-world`). It takes the blog page's `query: articles`, and its `Article` section shows the article the URL names.
+- The `[slug]` directory is a parametric page: one page, with a URL for each article (`/blog/hello-world`), those added in Uniweb App included. It takes the blog page's `query: articles`, and its `Article` section shows the article the URL names.
 - The `more.md` section names the same query, leaves out this page's article, and keeps three.
 - These pages don't appear in navigation — they're reached from the list, and from every list of the query: each article carries `$route`, the URL of its page, which list components use for the card's link. See [Linking to a record](../reference/dynamic-routes.md#linking-to-a-record).
 - To show the latest three on the home page, add a section there with `fetch: { query: articles, limit: 3 }`.

@@ -116,8 +116,8 @@ refused without it.
 
 ## `schema` — which records
 
-`schema:` names the data schema whose records the query reads. The records of a schema are the
-files in `records/` under the folder the schema names:
+`schema:` names the data schema whose records the query reads, those added in Uniweb App and those
+written as files alike. In a project, a schema's records are the files in the directory it names:
 
 | `schema` | its records sit in | the schema comes from |
 |---|---|---|
@@ -136,8 +136,9 @@ defaults to the query name ([What a section receives](./data-fetching.md#what-a-
 
 ## `scope` — a branch of the folder
 
-`records/folder.yml` can place records in folders ([Records → Folders](./content-collections.md#folders-recordsfolderyml)).
-`scope:` reads one branch:
+People sort a site's records into folders as it suits them, in Uniweb App or in the project's
+`records/folder.yml` ([Records → Folders](./content-collections.md#folders-recordsfolderyml)).
+`scope:` reads one folder:
 
 ```yaml
 spring:
@@ -259,14 +260,14 @@ a fetch's own `where`:
 | `:dir` | everything before the last segment | `rust/2025` |
 | `:slug` | the last segment | `my-post` |
 
-Under a one-segment folder (`[slug]`, `[id]`), `:slug` and `:path` are that segment and `:dir` is
+On a one-segment page (`[slug]`, `[id]`), `:slug` and `:path` are that segment and `:dir` is
 empty. A variable is a **value** — anywhere inside `where`, or the whole of `scope` — never a key or
 an operator:
 
 ```yaml
 posts:
   schema: '@std/article'
-  scope: :dir              # the URL's directory is the folder branch
+  scope: :dir              # the URL's directory names the records folder
 ```
 
 **A variable with no value drops its clause.** On a page with no URL parameter, and on a URL with
@@ -277,7 +278,7 @@ is the condition holding the variable, and then whatever that leaves empty: an o
 `or` keeps its other conditions, and `{ not: { author: :slug } }` with no value is no condition at
 all, never one that matches nothing. In a list, the variable drops alone: `{ section: { in: [:slug,
 news] } }` with no value asks for `news`, and a list left empty drops its condition. An empty value,
-such as `:dir` under a one-segment folder, counts as no value.
+such as `:dir` on a one-segment page, counts as no value.
 
 Only `:path`, `:dir` and `:slug` are variables, and only as a whole value: `news-:slug` is text. See
 [Parametric Pages → Multi-segment routes](./dynamic-routes.md#multi-segment-routes--path) for
@@ -435,9 +436,9 @@ posts:
 
 `record.url` and `record.method` default to the query's. `body` and `transform` never carry over — a
 record response is rarely wrapped the way the list is — so a wrapped record says
-`record.transform`. In `record.url` and `record.body`, the name the page's folder uses — `{id}` for
+`record.transform`. In `record.url` and `record.body`, the name the page's directory uses — `{id}` for
 `[id]`, `{slug}` for `[slug]` — is the value from the URL, and `{param}` is the same value under any
-folder name. The query's own `url` and `body` are sent as written:
+directory name. The query's own `url` and `body` are sent as written:
 
 ```yaml
 articles:

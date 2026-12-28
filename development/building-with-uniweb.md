@@ -111,8 +111,8 @@ Without extra configuration, a Uniweb project gives you:
 - **Hot reload** on both content and component changes
 - **Pre-rendered static HTML** for every page — what search engines read and visitors see first, until the site's JavaScript renders the page in its place
 - **Localization** — locale detection, locale-aware URLs, translation extraction and matching
-- **Parametric pages** — a `[slug]` folder becomes one page per record of a query
-- **Records** — markdown, YAML or JSON files in `records/` become structured data, with automatic i18n support
+- **Parametric pages** — a page in a `[slug]` directory has a URL for each record of a query
+- **Records** — posts, people, products: added in Uniweb App, or as markdown, YAML or JSON files in `records/`, and delivered to components as structured data, with automatic i18n support
 - **Media processing** — image optimization and video poster generation
 - **Search indexing** — content is indexed at build time for client-side search
 - **Section backgrounds** — image, video, gradient, and color backgrounds rendered by the engine (components don't repeat this logic)

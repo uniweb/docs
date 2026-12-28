@@ -1,10 +1,10 @@
 ---
-description: "Manage repeating content, such as posts, team members and products, as records: one file each in records/, selected by queries and shown on pages."
+description: "Manage repeating content, such as posts, team members and products, as records: added in Uniweb App or as files, organized as you like, and shown on pages by queries."
 ---
 
 # Working with Records
 
-Records let you manage repeating content — blog posts, team members, products, case studies, bibliographic references — as a set of files (markdown, YAML, JSON, or BibTeX). You write each one in its own file (or, for BibTeX, drop in the file your reference manager already exports) in your site's `records/` folder, and the framework delivers them to your components as structured data.
+Records are the content of a site that keeps growing: blog posts, team members, products, case studies, publications. Each one is an entry with named fields, such as a title, a date and a picture. You add them in Uniweb App, or as files in the site's project, and the pages show them wherever they belong.
 
 This guide covers everything you need to know as a content author. No coding required.
 
@@ -12,11 +12,21 @@ This guide covers everything you need to know as a content author. No coding req
 
 ## What Records Are
 
-Most of your content lives in `pages/` — one folder per page, with markdown files for each section. That's your site's **static content**: a fixed composition of sections on a fixed set of pages.
+Most of your content is **pages**: a fixed set of them, each a composition of sections. Records are different. A site keeps them in one place, a pool of content you keep adding to, much like a folder in a cloud drive. The pages don't hold them. Each page asks for the ones it shows, with a **query** such as "articles, newest first". So a new article appears on the blog, on the home page and on a page of its own, and nobody edits any of those pages.
 
-Records are different. They're **a small database**. The framework loads them through the data-fetching pipeline and delivers them to components as `content.data`. The same pipeline handles remote APIs, so from a component's point of view a locally-authored record and a backend-served one look identical. Whether the data lives in files or behind an endpoint is a transport concern.
+### In Uniweb App
 
-**Three separate things**, and keeping them separate is what makes the rest simple:
+Open your site's **Records** and choose *Add content*. You get a form with the record's fields. Save it, and that's all: once your site has been published, a record you add or change shows on it within minutes, with nothing to publish again. Publishing is for your pages and your site's settings.
+
+- **Folders are yours.** Make the ones you like, by year, by issue, by whoever looks after them, and move records between them at any time. They keep your content in order, and a query can read just one of them. They are never part of an address: a record you move keeps its page where it was.
+- **A record's address comes from its title.** The app gives each record an *identifier*, which ends the address of its page: *Fog over the Breakwater* is at `/blog/fog-over-the-breakwater`. You can change it with *Rename…*, in the record's menu. The address changes with it, so do that before you share the link.
+- **Not ready to show it?** Make it a draft, in its form or, once it's saved, under its title. It stays off the site until you set it to *Ready*.
+
+### In files
+
+A site's project holds the same records as files, one each, in its `records/` directory. `uniweb push` sends them to the site's records, and `uniweb pull` brings what people added in the app back as files. Once the site has been published, a push changes its records there with no publish, as a save in the app does (`records: true`, under `services:` in `site.yml`, is what has a published site read them live). On a static host the files are all there is, and a change shows once the site is built and uploaded again.
+
+Three things in a project concern records, and keeping them separate is what makes the rest simple:
 
 ```
 site/
@@ -24,7 +34,7 @@ site/
 │   ├── home/
 │   ├── about/
 │   └── blog/
-├── records/             ← 1. YOUR RECORDS — every file in a schema folder is one
+├── records/             ← 1. YOUR RECORDS — every file in a schema's directory is one
 │   ├── article/
 │   │   ├── getting-started.md
 │   │   ├── design-tips.md
@@ -33,12 +43,12 @@ site/
 │   │   ├── alice.md
 │   │   ├── bob.md
 │   │   └── carol.md
-│   └── folder.yml       ← 3. OPTIONAL — folders a query can read one of
+│   └── folder.yml       ← 3. OPTIONAL — the folders you keep them in
 ├── queries.yml          ← 2. HOW THEY ARE REACHED
 └── site.yml
 ```
 
-**1. `records/{schema}/` — your records.** Putting a file here is what makes it a record; nothing else lists it. The folder it sits in names its **data schema**:
+**1. `records/{schema}/` — your records.** Putting a file here is what makes it a record; nothing else lists it. The directory it sits in names its **data schema**, the kind of record it is, and says nothing about any page or address:
 
 | on disk | schema |
 |---|---|
@@ -46,7 +56,7 @@ site/
 | `records/std/person/…` | `@std/person` — the shared standard set |
 | `records/acme/project/…` | `@acme/project` — an organization's |
 
-Keep those folders flat. `records/article/design-tips.md` works; `records/article/2025/design-tips.md` is read as the `2025` schema of an `article` organization, which is not what you meant. A file whose name starts with `_` is not a record — somewhere to keep work in progress.
+Keep those directories flat. `records/article/design-tips.md` works; `records/article/2025/design-tips.md` is read as the `2025` schema of an `article` organization, which is not what you meant. A file whose name starts with `_` is not a record — somewhere to keep work in progress.
 
 **2. `queries.yml` — how content is reached.** A page never walks the records; it asks a **named query** for a set of them. A query names a schema, and the site's records of that schema are its rows:
 
@@ -62,17 +72,17 @@ team:
   sort: order asc
 ```
 
-**3. `records/folder.yml` — folders, when a query needs a slice.** Most sites have none. It sits in `records/` beside the schema folders, the one file there that is not a record, and sorts records into folders so a query can read one of them — see [Organizing Records into Folders](#organizing-records-into-folders).
+**3. `records/folder.yml` — the folders you keep them in.** The ones you make in the app, written in a file. It is optional, and the one file in `records/` that is not a record — see [Organizing Records into Folders](#organizing-records-into-folders).
 
-The file `getting-started.md` becomes the article "Getting Started." The file `alice.md` becomes the team member "Alice." Neither reaches a page until a query asks for it.
+None of these reaches a page until a query asks for it.
 
-> **With a backend**, `uniweb push` sends every record in `records/`, and they are served once the site is published. A site with no `records/` folder leaves the backend's records alone; an *empty* `records/` folder removes them — the CLI asks before it does that.
+> **An empty `records/` directory removes the site's records** at the next push, and the CLI asks before it does that. A project with no `records/` directory leaves them alone.
 
 ---
 
 ## Choosing a File Format
 
-A record can be markdown, YAML, JSON, or BibTeX. Pick the format that matches the content:
+In a project, a record's file can be markdown, YAML, JSON, or BibTeX. Pick the format that matches the content:
 
 | Format | Best for | Why |
 |---|---|---|
@@ -87,10 +97,10 @@ All four produce the same shape at runtime — the foundation components see rec
 
 For the three pure-data formats (YAML, JSON, BibTeX), the same authoring choice applies:
 
-- **One record per file** — write a single mapping at the top of the file. The file's name is the record's name: `team/alice.yml` is `alice`, and so is its URL on a `[slug]` page. To rename a record, rename its file — a `slug:` key inside it stops the build, and so does a file holding a list of records.
+- **One record per file** — write a single mapping at the top of the file. The file's name is the record's identifier: `alice.yml` is `alice`. To change it, rename the file — a `slug:` key inside it stops the build, and so does a file holding a list of records.
 - **BibTeX** — a `.bib` file holds many entries, each named by its cite key. This is the typical pattern for an exported bibliography (a Zotero `.bib`).
 
-Within a single schema folder you can mix formats, and the framework merges everything into one list. So a `bibliography/` folder can hold an exported `refs.bib` next to a hand-written `extras.yml`; a `team/` folder can hold a YAML file per member alongside an `alice.md` markdown bio for someone who needs a long prose introduction.
+Within a single schema's directory you can mix formats, and the framework merges everything into one list. So a `bibliography/` directory can hold an exported `refs.bib` next to a hand-written `extras.yml`; a `team/` directory can hold a YAML file per member alongside an `alice.md` markdown bio for someone who needs a long prose introduction.
 
 Format-specific niceties: on a static site, markdown items get automatic excerpts and first-image extraction. BibTeX entries are normalized to CSL-JSON fields (`author`, `title`, `issued`, `container-title`, `DOI`, …); LaTeX accents (`\"u`, `\'e`) are converted to Unicode automatically.
 
@@ -98,13 +108,17 @@ Format-specific niceties: on a static site, markdown items get automatic excerpt
 
 ## Organizing Records into Folders
 
-Most sites need none of this. The records are usually flat, and **queries do the
-organizing** — a `sort:`, a `where:`, a `limit:` is how you show one slice of them.
+Folders are how you keep your records in order, for reasons of your own: a year, an issue, a
+department. Make them in the app, under your site's *Records*, or in a project, in
+`records/folder.yml`. Many sites need none, since **queries do the choosing**: a `sort:`, a `where:`
+or a `limit:` decides what a page shows.
 
-Folders exist for one thing: so a query can ask for a **slice of the site's
-records** rather than all of them. They are declared in `records/folder.yml`, not as directories.
-Every record sits at the top unless `folder.yml` places it in a folder, so a record
-that belongs at the top needs no line:
+A folder is never part of an address, and it doesn't split anything: a query over your articles
+finds them all, in whatever folder they are. When a page should show one folder's records only, its
+query [reads that folder](#reading-one-folder).
+
+In a project, folders are declared in `records/folder.yml`, not as directories. Every record sits at
+the top unless `folder.yml` places it in a folder, so a record that belongs at the top needs no line:
 
 ```yaml
 # records/folder.yml — news/announcement.md sits at the top
@@ -120,9 +134,6 @@ that belongs at the top needs no line:
   records:
     - news/retrospective.md     # in 2023
 ```
-
-They all stay records of the site — a query over `@/news` still reaches all of them.
-Folders do not split anything, and a folder is never part of a record's URL.
 
 A record's entry can also say something about the record: write it as
 `{ path, tags, label }` rather than a path.
@@ -147,7 +158,9 @@ text per language, and each page shows the one for its language:
       label: { en: Spring update, fr: Nouvelles du printemps }
 ```
 
-To ask for one branch, give the query a `scope:` — it belongs to the query, so a
+### Reading one folder
+
+To ask for the records of one folder, give the query a `scope:` — it belongs to the query, so a
 `fetch:` that names the query can't carry one:
 
 ```yaml
@@ -157,19 +170,20 @@ queries:
     scope: '2024'                      # 2024 and everything inside it
 ```
 
-A record doesn't carry where it sits, so no `where:` can name a branch: `scope:` is the only way to read one. See [Predicates](./predicates.md) for `scope:` and the rest of the query language.
+A record doesn't carry where it sits, so no `where:` can name a folder: `scope:` is the only way to read one. See [Predicates](./predicates.md) for `scope:` and the rest of the query language.
 
 **Three things to know.**
 
-- **The question is never "does this want sub-pages?"** It is "will a query ever
-  ask for a *slice*?" If none will, do not make the folder.
-- **A record belongs to one folder.** Listing the same file twice is an error, and
-  the build names both entries. If you want a computed subset — "everything from
-  this year", "the five most recent" — that is a **query**, not a second placement.
-- **Names must stay unique within a schema.** A record's page is found by its name, which
-  is its file's, so two records with the same name — `notes.md` beside `notes.yml`, or one
-  cite key in two `.bib` files — both claim `/news/notes`, and only one can have it. The
-  build warns and names both; rename one.
+- **A folder makes no page.** Pages are in `pages/`, and folders are for whoever looks after the
+  records.
+- **`folder.yml` places a record once.** Listing the same file twice in it is an error, and
+  the build names both entries. In the app you can show a record in a second folder too: a pull says
+  so, your files keep the place they have, and a push leaves the other as it is. A computed subset —
+  "everything from this year", "the five most recent" — is a **query**, not a second placement.
+- **Give each record of a kind its own identifier.** Two news items called `notes` both claim
+  `/news/notes`, whatever folders they are in, and only one can have it. In a project, that is
+  `notes.md` beside `notes.yml`, or one cite key in two `.bib` files: the build warns and names
+  both, and you rename one.
 
 ---
 
@@ -179,7 +193,7 @@ Records and items-in-a-section can both show repeating content. Here's how to ch
 
 | | Items in a section | Records |
 |---|---|---|
-| **Where content lives** | All in one `.md` file | Each item in its own file |
+| **Where content lives** | In the section, with the page | In the site's records, each an entry of its own |
 | **Best for** | A few items that belong together (3–6 features, a short FAQ) | Many items that grow over time (blog posts, team members) |
 | **Individual pages** | No | Yes — each item can have its own URL |
 | **Sorting and filtering** | No | Yes — by date, tags, or any field |
@@ -191,7 +205,7 @@ Records and items-in-a-section can both show repeating content. Here's how to ch
 
 ## Writing a Record
 
-A markdown item has two parts: **frontmatter** (the metadata at the top) and **body content** (the text below). A YAML or JSON item is a single structured record — no frontmatter/body split, just the fields.
+In the app, a record is a form. In a project it is a file, and a markdown one has two parts: **frontmatter** (the metadata at the top) and **body content** (the text below). A YAML or JSON item is a single structured record — no frontmatter/body split, just the fields.
 
 ### The Frontmatter
 
@@ -369,7 +383,7 @@ queries:
       url: https://api.example.com/articles/{slug}    # how to fetch one full record
 ```
 
-`where: { slug: :slug }` says which field the page's URL names — the site's own records are named by their files, and an API's are named by nothing until the query says so.
+`where: { slug: :slug }` says which field the page's URL names — the site's own records have an identifier each, and an API's have none until the query says so.
 Both the `[slug]` page and `useWholeRecord` use `record:` when it's set. See [Data Fetching → External queries](../reference/queries.md#external-queries).
 
 > **Removed:** `detailUrl:` — its case is `record: { url }`.
@@ -440,7 +454,7 @@ This pulls just three articles, sorted newest first, for a teaser section. The f
 A `fetch:` like this narrows the query for one section: its `where:` keeps the records that also
 match, its `sort:` puts them in another order, and its `limit:` takes the first few. It can never
 add a record the query leaves out — a `limit:` larger than the query's still shows only what the
-query selects — and it cannot change the query's `scope:`: for another folder branch, declare
+query selects — and it cannot change the query's `scope:`: for another folder, declare
 another query.
 
 ---
@@ -449,16 +463,16 @@ another query.
 
 Records become even more useful when each one gets its own page — like `/blog/design-tips` for a blog article or `/team/alice` for a team member.
 
-### The [slug] folder
+### The [slug] page
 
-A folder with square brackets in its name is a **parametric page** — one page with a URL for each record (other tools call these dynamic routes). Create it inside the page that names the query:
+A page whose name is in square brackets is a **parametric page** — one page with an address for each record (other tools call these dynamic routes). It sits under the page that names the query:
 
 ```
 pages/
 └── blog/
     ├── page.yml          ← The blog page: names the query
     ├── list.md
-    └── [slug]/           ← Creates a page for each article
+    └── [slug]/           ← One page, with an address for each article
         ├── page.yml
         └── article.md
 ```
@@ -469,7 +483,7 @@ title: Blog
 query: articles
 ```
 
-The `[slug]` folder tells the site: "For each record the query returns, create a page." The article at `records/article/design-tips.md` becomes the page `/blog/design-tips`. The one at `records/article/getting-started.md` becomes `/blog/getting-started`.
+`[slug]` stands for the record's identifier. The article whose identifier is `design-tips` is at `/blog/design-tips`, and one added in the app tomorrow has its address as soon as it's saved. You make the page once: its sections show whichever article the address names.
 
 **The query decides which records get a page.** A query with `limit: 100` gives the 100 records it selects a page each, and no other; a `where:` on the query does the same. A `limit:` or `where:` on a section's `fetch:` only changes what that section shows.
 
@@ -482,11 +496,11 @@ type: Article
 ---
 ```
 
-These generated pages don't appear in navigation menus. They're meant to be reached through the list or direct links — and every list of the query links each record to its page, wherever the list appears.
+These addresses don't appear in navigation menus. They're meant to be reached through the list or direct links — and every list of the query links each record to its page, wherever the list appears.
 
 ### More from the same query, beside a record
 
-A record's page often shows a few of its siblings — "more articles", "related posts". Add a section to the `[slug]` folder that names the same query and leaves out the record the page is about:
+A record's page often shows a few of its siblings — "more articles", "related posts". Add a section to the `[slug]` page that names the same query and leaves out the record the page is about:
 
 ```markdown
 <!-- pages/blog/[slug]/more.md -->
@@ -501,15 +515,15 @@ fetch:
 # More from the blog
 ```
 
-`current: exclude` works on a section inside a `[slug]` folder. `current: include` shows all of them, this one included — for a previous / next pager.
+`current: exclude` works on a section of a `[slug]` page. `current: include` shows all of them, this one included — for a previous / next pager.
 
-For the full blog recipe with step-by-step setup, see [Recipes](./recipes.md). For everything about these pages — nested folders, `[...path]`, what the URL matches — see [Parametric Pages](../reference/dynamic-routes.md).
+For the full blog recipe with step-by-step setup, see [Recipes](./recipes.md). For everything about these pages — pages below one, `[...path]`, what the URL matches — see [Parametric Pages](../reference/dynamic-routes.md).
 
 ---
 
 ## Drafts
 
-To keep a record off your live site without deleting it, set `draft: true` in its frontmatter:
+To keep a record off your live site without deleting it, make it a draft. In the app you choose under the record's title, *Ready* or *Draft*. In its file it is `draft: true`, in the frontmatter:
 
 ```markdown
 ---
@@ -705,9 +719,9 @@ queries:
 
 - **Start with two or three items.** You can always add more later. Starting small lets you settle on the right frontmatter fields before writing dozens of files.
 
-- **Filenames become URLs.** The file `design-tips.md` creates the slug `design-tips`, which becomes part of the URL (`/blog/design-tips`). Use lowercase, hyphen-separated names.
+- **Choose identifiers people can read.** A record's identifier ends its address (`/blog/design-tips`). The app makes one from the title; in a project it is the file's name, so use lowercase words joined by hyphens.
 
-- **Keep schema folders flat.** Put every file directly in its schema folder. `records/article/design-tips.md` works; `records/article/2025/design-tips.md` is read as the `2025` schema of an `article` organization, which is not what you meant. Group in `records/folder.yml` instead.
+- **Keep schema directories flat.** Put every file directly in its schema's directory. `records/article/design-tips.md` works; `records/article/2025/design-tips.md` is read as the `2025` schema of an `article` organization, which is not what you meant. Group in `records/folder.yml` instead.
 
 - **Items vs. records — a rule of thumb.** If you're writing content that fits naturally in one section (a few feature cards, a short FAQ), use items in a single markdown file. If the content is a growing catalog (blog posts, team members, products), use records.
 
@@ -721,17 +735,19 @@ queries:
 
 | What you want to do | How to do it |
 |---------------------|-------------|
-| Add records | Put files in `records/<schema>/` — every file there is a record |
+| Add a record | In Uniweb App: your site's *Records*, *Add content*. In a project: a file in `records/<schema>/` |
+| Have it show on the site | Nothing more, once the site has been published: it shows within minutes. A static host needs a new build |
+| Change its address | In the app: *Rename…*, *Identifier*. In a project: rename the file |
 | Keep a file out | Start its name with `_` |
-| Organize them into folders | `- folder: archive` in `records/folder.yml` (optional) |
+| Organize them into folders | In the app: *New subfolder*. In a project: `- folder: archive` in `records/folder.yml` |
 | Reach them | Add a query to `queries.yml` — `recent: { schema: '@/article' }` |
 | Sort them | `sort: date desc` or `sort: title asc` on the query |
 | Filter them | `where: { tags: featured }` on the query |
 | Show on a page | `query: articles` in `page.yml` |
 | Show a subset | `fetch: { query: articles, limit: 3 }` in section frontmatter |
-| Give each record a page | Add a `[slug]/` folder inside the page that names the query |
-| Show more beside a record | `fetch: { query: articles, current: exclude, limit: 3 }` in a section of the `[slug]/` folder |
-| Keep a record off the live site | `draft: true` in its frontmatter |
+| Give each record a page | Add a `[slug]/` page under the page that names the query |
+| Show more beside a record | `fetch: { query: articles, current: exclude, limit: 3 }` in a section of the `[slug]/` page |
+| Keep a record off the live site | Make it a draft: under its title in the app, `draft: true` in its file |
 | Add an image | Store next to the `.md` file, reference with `./` |
 | Write an excerpt | Add `excerpt:` to its frontmatter |
 

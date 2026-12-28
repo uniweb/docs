@@ -40,7 +40,7 @@ A new language can stay a draft until its translation is ready. Translations are
 
 ## Content that others keep up to date
 
-News, people, events, publications: content that changes often becomes **records**, each one a short file of named fields, described by a data schema. A section type, the code behind one kind of section, declares the records it shows and draws them wherever they come from: the site's files, or live from Uniweb hosting. In Uniweb App, records are edited as forms built from their schema, and with live records, a change shows on the site at once ([Working with Records](../authoring/collections.md)).
+News, people, events, publications: content that changes often becomes **records**, a pool of entries people keep adding to, each with named fields that a data schema describes. In Uniweb App a record is a form, and in the site's files a short file of its own. A section type, the code behind one kind of section, declares the records it shows and draws them wherever they come from: the site's files, or live from Uniweb hosting. With live records, one added or changed in the app shows on the site within minutes, with nothing to publish ([Working with Records](../authoring/collections.md)).
 
 Records are the site's content, kept by the people who edit it. What a web app's members create, and anything the site sells, belong to its engine instead ([below](#members-and-payments)).
 

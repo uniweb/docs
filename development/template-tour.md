@@ -99,7 +99,7 @@ A multilingual site (English, Spanish, French) with a blog and team pages.
 
 **Declared data.** The blog's `page.yml` names `query: articles`. `ArticleList` declares `data: { articles: '@std/article' }` in its `meta.js`, and that declaration is what the section receives: the articles, under `articles`, each as its record holds it, typed by the shared `@std/article` schema. The about page's `Team` section names `query: team` in its own frontmatter and declares `data: { team: '@/member' }`, a schema of the foundation's own. This is the CCA data layer pattern: the content names the query, the component declares what it renders.
 
-**Parametric pages with i18n.** The `site/pages/blog/[slug]/` folder is a parametric page — one page per article — and translations apply to the records it renders. This shows how CCA's routing and i18n systems compose.
+**Parametric pages with i18n.** The `site/pages/blog/[slug]/` directory is a parametric page — one page, with a URL for each article — and translations apply to the records it renders. This shows how CCA's routing and i18n systems compose.
 
 **Semantic theming.** Components use semantic classes (`text-heading`, `bg-primary`), and the site's `theme.yml` sets the actual colors and fonts — swap the palette and every component adapts.
 
@@ -127,7 +127,7 @@ The component doesn't fetch data, manage cache, or handle errors — the runtime
 
 **External queries, named per section.** Every live API the site reads is a named query in `site/site.yml` — `weather`, `sightings`, `papers` and the rest — with its `url:` and, where the records sit inside the response, a `transform:` that points at them. Each section's frontmatter names the query it shows: the home page's hero names `weather`, its sightings section names `sightings` (iNaturalist), and the research page's publications name `papers` (Crossref). The runtime resolves each independently.
 
-**Parametric pages over an external query.** The `blog/[id]` folder is a parametric page for individual field notes. The parent `blog/page.yml` names the `posts` query, which lists posts from JSONPlaceholder and declares `record: { url: https://jsonplaceholder.typicode.com/posts/{id} }` — the request for one whole post, `{id}` being the page's URL segment. The home page's notes section names the same query, narrowed: `fetch: { query: posts, limit: 3 }`. And `logbook/[...path]` is a parametric page over the site's own records, placed in folders by `records/folder.yml`, so each entry's URL is its folder plus its slug.
+**Parametric pages over an external query.** The `blog/[id]` directory is a parametric page for individual field notes. The parent `blog/page.yml` names the `posts` query, which lists posts from JSONPlaceholder and declares `record: { url: https://jsonplaceholder.typicode.com/posts/{id} }` — the request for one whole post, `{id}` being the page's URL segment. The home page's notes section names the same query, narrowed: `fetch: { query: posts, limit: 3 }`. And `logbook/[...path]` is a parametric page over the site's own records, placed in folders by `records/folder.yml`, so each entry's URL is its folder plus its slug.
 
 ### Why it's the data reference
 
