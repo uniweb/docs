@@ -266,8 +266,8 @@ article none, whatever a list elsewhere shows. A `where` or `limit` on a list's
 ### What the page is called, and how a link to it looks
 
 The record gives the page its title, its description and the picture a shared link shows: by default its `title` or
-`name`, its `description` or `excerpt`, else the first words of its text, and its `image`. A type whose fields have other
-names says which they are, with
+`name`, its `description`, `summary` or `excerpt`, else the first words of its text, and its `image`. A type whose fields
+have other names says which they are, with
 [`preview` in its data schema](../development/data-schemas.md#what-stands-for-an-entry-preview). A record with no title
 goes by the [label](./content-collections.md#folders-recordsfolderyml) the site gives it, else by its
 [name](./entity-content.md#names); one that isn't the site's own has neither, and the page keeps its own title. A line or
@@ -619,7 +619,7 @@ site's own 404 page, `pages/404/`.
 | record field | page property |
 |---|---|
 | the fields its data schema gives as its title ([`preview`](../development/data-schemas.md#what-stands-for-an-entry-preview)); else `title`, `name`, its folder entry's `label`, or the record's handle, the first there is | page title (browser tab) |
-| the fields it gives as its description; else `description` or `excerpt`; else the first words of its text | meta description |
+| the fields it gives as its description; else `description`, `summary` or `excerpt`; else the first words of its text | meta description |
 | the picture it gives; else `image` | the picture a shared link shows |
 
 The title rule is the same everywhere a record is named — the page in the browser, the
