@@ -267,7 +267,7 @@ A page's canonical URL, its `og:url`, its social image, its `hreflang` alternate
 
 A page's URL is the one its host answers with. A built page is a `<route>/index.html` file, which a static host serves at `<route>/`, so its canonical and its sitemap entry end in `/`. With no address, pages state no canonical or `og:url`, no `sitemap.xml` is written, and the social image and `llms.txt` links are root-relative — `uniweb doctor` says when that is the case.
 
-`sitemap.xml` and `robots.txt` are **static-host artifacts**: `uniweb export` and `uniweb deploy --host <adapter>` write them into `dist/`, from the pages the build wrote — each record page of a parametric page included. A crawler reads `robots.txt` only at a host's root, so a site served under a base path, like a GitHub project site, gets none; submit its sitemap to search engines directly. A site's own `public/robots.txt` or `public/sitemap.xml` is served as it is. A site published to a backend does not get them from the build — what that host serves is the host's.
+`sitemap.xml` and `robots.txt` are **static-host artifacts**: `uniweb export` and `uniweb deploy --host <adapter>` write them into `dist/`, from the pages the build wrote — each URL of a parametric page included. A crawler reads `robots.txt` only at a host's root, so a site served under a base path, like a GitHub project site, gets none; submit its sitemap to search engines directly. A site's own `public/robots.txt` or `public/sitemap.xml` is served as it is. A site published to a backend does not get them from the build — what that host serves is the host's.
 
 ---
 

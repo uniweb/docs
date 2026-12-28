@@ -261,7 +261,7 @@ The academic template's `SearchModal` includes keyboard support:
 
 ## Multi-Locale Support
 
-A site in several languages gets one search index per language, holding that language's pages and its record pages:
+A site in several languages gets one search index per language, holding that language's pages, the ones for each post or book included:
 
 ```
 dist/

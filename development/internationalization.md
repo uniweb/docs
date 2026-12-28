@@ -667,7 +667,7 @@ A key declared with no shape (`logos: {}`) leaves its blocks to a heuristic. It 
 
 **A picture's words** can be drawn over it as text instead of being part of it, so one picture serves every language. A section gives them in a block of the standard type `@std/overlay`, and kit's [`LabeledImage`](../reference/kit-reference.md#labeledimage) draws them: each label's `text` is translated like the page's other words, and nothing else in the block is offered. `baked` lists the languages whose picture shows its words itself, which then show the picture as drawn. `uniweb label` places the labels in a browser. [A Picture in Every Language](./words-over-a-picture.md) works through a real case.
 
-A record's system fields — `$name` and every other `$` key — are never extracted. The file a query writes for each record — the record whole — is translated with the same strings as the list, so a translated record page shows its translated body.
+A record's system fields — `$name` and every other `$` key — are never extracted. The file a query writes for each record — the record whole — is translated with the same strings as the list, so the URL of a translated record shows its translated body.
 
 ---
 
@@ -720,7 +720,7 @@ Each language's HTML includes the correct `lang` attribute:
 
 ## Search Index
 
-With i18n enabled, each language gets its own search index, holding its pages and its record pages (a post, a book) in that language:
+With i18n enabled, each language gets its own search index, holding its pages in that language, the URL of each record (a post, a book) included:
 
 ```
 dist/
@@ -733,7 +733,7 @@ dist/
 
 The search client automatically uses the correct index for the active language.
 
-Each language gets its own [agent-readable files](../reference/site-configuration.md#agent-readable-artifacts) the same way: `/es/llms.txt` lists the Spanish pages, record pages included, and links each one's markdown at its Spanish address (`/es/acerca-de.md`).
+Each language gets its own [agent-readable files](../reference/site-configuration.md#agent-readable-artifacts) the same way: `/es/llms.txt` lists the Spanish pages, the URL of each record included, and links each one's markdown at its Spanish address (`/es/acerca-de.md`).
 
 ---
 
