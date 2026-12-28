@@ -27,7 +27,7 @@ This guide says which of four shapes you are in, and what each one asks of you. 
 | **a public JSON endpoint** | an **external query** — a query with `url:` — named the same way | the framework, over what arrived |
 | **an API with its own base, headers, wire or query language** | a **transport** in the foundation, selected by the site | the transport |
 
-The first two rows are one declaration: name a query, develop against the file a local build generates from it, publish, and the page reads the host's live records with nothing changed.
+The first two rows are one declaration: name a query, develop against the file a local build generates from it, publish, and the page reads the host's live records with nothing changed. A site whose records are what a university's people keep in the university's own Uniweb asks for them the same way, and has [pages of its own](../institutional-sites/overview.md).
 
 There is no site-level vocabulary that turns the default fetcher into a client for your API. Earlier releases had one (`fetcher.baseUrl`, `headers`, `envelope`, `supports`, `request.style` / `rename`); it was retired because a third party's conventions belong in code that only the sites using that backend load — a transport — not in the runtime every site loads. A site that still declares those keys gets a warning at build time and they are ignored.
 

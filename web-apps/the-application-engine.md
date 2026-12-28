@@ -19,7 +19,7 @@ Uniweb is four parts that work together:
 - **Uniweb App**, where authors edit the site visually, and where you publish and manage the site and its engine.
 - **Uniweb hosting**, which serves the site at the edge.
 
-Only the framework is required. A website needs no engine, and a web app needs no visual editing: your members' area can be entirely your own design.
+Only the framework is required. A website needs no engine, and a web app needs no visual editing: your members' area can be entirely your own design. A website that shows what a university's people keep in the university's own Uniweb needs none either: see [Institutional Sites](../institutional-sites/overview.md).
 
 ---
 

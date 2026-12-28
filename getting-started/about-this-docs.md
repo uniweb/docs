@@ -20,6 +20,8 @@ uniweb/docs/                  # Public repo — content only
 │   └── about-this-docs.md   # ← This file
 ├── authoring/
 ├── development/
+├── web-apps/
+├── institutional-sites/
 ├── marketing/
 ├── reference/
 ├── architecture/

@@ -7,13 +7,14 @@ Source content for the [Uniweb documentation site](https://uniweb.io/docs).
 Pure markdown files organized by topic — no build configuration, no dependencies. The site that renders this content lives elsewhere.
 
 ```
-getting-started/    Introduction, quickstart, templates
-authoring/          Writing content, theming, records, translations
-development/        Building foundations, component patterns, data fetching
-web-apps/           The Application Engine, the entity model, members and the SDK
-marketing/          Measuring visits, conversions, advertising
-reference/          Configuration files, kit API, CLI commands
-architecture/       How content, components and data fit together
+getting-started/      Introduction, quickstart, templates
+authoring/            Writing content, theming, records, translations
+development/          Building foundations, component patterns, data fetching
+web-apps/             The Application Engine, the entity model, members and the SDK
+institutional-sites/  A university's websites, on what its people keep in its own Uniweb
+marketing/            Measuring visits, conversions, advertising
+reference/            Configuration files, kit API, CLI commands
+architecture/         How content, components and data fit together
 ```
 
 ## Using these docs
