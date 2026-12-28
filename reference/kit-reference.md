@@ -524,6 +524,8 @@ function SearchBox({ website }) {
 
 **The rest of the results.** What a visitor is after isn't always among the first ones. While there are more, `next` isn't `null` and `more()` adds as many again, each result once. Draw a button that calls it, or call it when the end of the list comes into view.
 
+A list that scrolls inside a box of its own, as in a search window, stays where it was when the words change, so the new results would show from the middle. Take the box back to its top as the visitor types: `boxRef.current?.scrollTo(0, 0)`.
+
 Someone who opens a result and goes Back finds the list as long as they had made it, once the component searches for the same words. So keep the words where they last: in the page's address, or in [`usePageState`](#usepagestate--usewebsitestate).
 
 Numbered pages need a `total`, which not every provider gives, so `more()` is the way that works everywhere. Where there is one, `offset` says where a page begins, and its results take the place of the ones before:
