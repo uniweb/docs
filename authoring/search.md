@@ -75,25 +75,63 @@ services:
 
 A host that serves your site may offer search itself: `search: true` under `services:` asks for it, and the host supplies the address. A server endpoint of your own is the other way round — it asks your host to leave its own search off, so yours answers.
 
-**What the server is asked.** The visitor's words, the language and how many results to show. A search of part of the site says which part too:
+**What the server is asked.** The visitor's words (`q`), the language (`lang`) and how many results to give (`limit`). The rest only when it applies:
 
 ```
-GET /_search?q=ada&lang=en&limit=10&schema=@acme/person
+GET /_search?q=ada&lang=en&limit=10&offset=10&schema=@acme/person
 ```
 
 | Parameter | |
 |---|---|
+| `offset` | where to begin in the list, counted from the best. It is there when a visitor asks for the results after the first ones |
 | `schema` | only the records of one type, spelled as the site's [queries](../reference/queries.md) spell it |
 | `route` | only one page and what is under it, at the address that language shows |
 | `type` | only `page`, `section` or `record` |
 
-A server that looks only there gives the best results of that part, and a `total` of what matches in it. One that ignores these still works: the browser leaves out what wasn't asked for, so there can be fewer results than match. For `schema`, that goes by each result's `group`, the name of the query its record came from.
+**What it answers:**
 
-The response envelope is read leniently — `{ results: [...] }`, `{ hits: [...] }`, `{ items: [...] }`, or a bare array all work — so a self-hosted search backend usually needs no adapter.
+```json
+{ "results": [ … ], "total": 47, "next": 20 }
+```
+
+| Key | |
+|---|---|
+| `results` | the best first, each in the [shape below](#search-results) |
+| `total` | how many match in all, if the server counts them |
+| `next` | the `offset` of the results after these, a number. Leave it out when these are the last |
+
+**The rest of the results.** A search box can go on past the first results only where the answer has a `next`, so a server that knows no `offset` gives none, and its visitors see its first results alone. The parts put together have to be one list: each result once, in one order, whatever the `limit`. A part the server can't give right now is an error, such as a `503`: the visitor keeps the results they have, and can ask again.
+
+**Part of the site.** A server that looks only where `schema`, `route` or `type` says gives the best results of that part, and a `total` of what matches in it. One that ignores them still works. The browser leaves out what wasn't asked for, and makes up for it from the results after those, where there is a `next`. Without one, there can be fewer results than match. For `schema`, that goes by each result's `group`, the name of the query its record came from.
+
+The answer is read leniently: `hits` or `items` in place of `results`, or a bare array, work too. So a search server of your own usually needs no adapter.
+
+### Using a transport of your foundation
+
+For a service with an API of its own, the foundation asks it. A transport is an object with a `query`, given to kit's [`useSearch`](../reference/kit-reference.md#usesearch) under the name that `site.yml` says:
+
+```yaml
+services:
+  search:
+    provider: typesense
+```
+
+```jsx
+const typesense = {
+  async query(text, { limit, offset, schema, route, type, signal }) {
+    // …ask the service, and put what it answers in the shape below
+    return { results, total, next }
+  },
+}
+
+const search = useSearch(website, { transports: { typesense } })
+```
+
+`limit`, `offset`, `total` and `next` mean what they do for a server. A transport that returns an array of results works too: a visitor sees those, and no more after them.
 
 ### Graceful degradation
 
-If a declared provider fails — the endpoint is unreachable, or the site moved to a host that doesn't serve one — the client falls back to the local index when one exists, and otherwise returns no results with a console warning. A search box never throws at a visitor.
+If a declared provider fails — the endpoint is unreachable, or the site moved to a host that doesn't serve one — the client falls back to the local index when one exists. With none, the search gives no results and says that it failed ([`error`](../reference/kit-reference.md#usesearch)), and the next one asks the provider again. A search box never throws at a visitor.
 
 This means moving a site between hosts is safe: search quietly returns to the built-in index.
 
@@ -179,7 +217,7 @@ Or simply omit the `search` configuration—search is enabled by default.
 
 ## Foundation Requirements
 
-To use search, your foundation needs **a search UI component** that uses the search client from `@uniweb/kit` — nothing to install beyond kit. The engine that ranks the local index is loaded on demand, only when a site actually queries it, so a site using `provider: endpoint` never downloads it.
+To use search, your foundation needs **a search UI component** that uses kit's [`useSearch`](../reference/kit-reference.md#usesearch) — nothing to install beyond kit. The engine that ranks the local index is loaded on demand, only when a site actually queries it, so a site using `provider: endpoint` never downloads it.
 
 The academic template includes a search UI ready to use.
 

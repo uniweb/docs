@@ -486,10 +486,10 @@ Search the site. Which engine answers is a **deployment** choice — a local ind
 downloads, or an endpoint the host serves — and a component is written once against both.
 
 ```jsx
-import { useSearch } from '@uniweb/kit'
+import { Link, useSearch } from '@uniweb/kit'
 
 function SearchBox({ website }) {
-  const { query, results, total, isLoading, isEnabled } = useSearch(website)
+  const { query, results, total, next, more, isLoading, isEnabled } = useSearch(website)
 
   if (!isEnabled) return null
 
@@ -499,8 +499,9 @@ function SearchBox({ website }) {
       {isLoading && <span>Searching…</span>}
       {total !== null && <span>Showing {results.length} of {total}</span>}
       {results.map((r) => (
-        <a key={r.id} href={r.href}>{r.title}</a>
+        <Link key={r.id} href={r.href}>{r.title}</Link>
       ))}
+      {next && <button onClick={more}>More</button>}
     </div>
   )
 }
@@ -508,15 +509,32 @@ function SearchBox({ website }) {
 
 | Returns | |
 |---|---|
-| `results` | matches, capped at `limit` (default 10) |
-| `total` | how many matched **before** the cap — the 47 in "showing 10 of 47". `null` when the active provider cannot say |
+| `results` | what was found, the best first: `limit` of them (10 by default), then those `more()` adds |
+| `total` | how many matched in all — the 47 in "showing 10 of 47". `null` when the active provider cannot say |
+| `next` | where the results after these begin, or `null` when these are the last |
+| `more()` | adds as many again |
 | `isLoading` | a query is in flight |
 | `error` | the `Error` from a failed search, or `null` |
+| `loadingMore`, `moreError` | the same two, for `more()`. The list stays as it is, and calling `more()` again tries again |
 | `lastQuery` | the text of the most recent query |
 | `isEnabled` | whether search works on this site — the same answer as [`isSearchEnabled()`](#service-predicates) |
 | `query(text, options?)` | run a search (debounced); resolves with the results array |
 | `clear()` | drop results and reset |
 | `preload()` | warm the index ahead of first use — a no-op for providers with nothing to warm |
+
+**The rest of the results.** What a visitor is after isn't always among the first ones. While there are more, `next` isn't `null` and `more()` adds as many again, each result once. Draw a button that calls it, or call it when the end of the list comes into view.
+
+Someone who opens a result and goes Back finds the list as long as they had made it, once the component searches for the same words. So keep the words where they last: in the page's address, or in [`usePageState`](#usepagestate--usewebsitestate).
+
+Numbered pages need a `total`, which not every provider gives, so `more()` is the way that works everywhere. Where there is one, `offset` says where a page begins, and its results take the place of the ones before:
+
+```jsx
+const SIZE = 20
+query(text, { limit: SIZE, offset: (page - 1) * SIZE })
+
+// One page where there is no `next`: some search servers count more than they can give.
+const pages = next || page > 1 ? Math.ceil(total / SIZE) : 1
+```
 
 **Searching part of a site.** `query` takes options that say where to look:
 
@@ -525,7 +543,8 @@ function SearchBox({ website }) {
 | `schema` | only the records of one type, named as your foundation names it elsewhere: `'@/person'`, `'@std/article'`. A type none of the site's [queries](./queries.md) reads finds nothing |
 | `route` | only one page and what is under it: `'/docs'` |
 | `type` | only one kind of result: `'page'`, `'section'` or `'record'` |
-| `limit` | how many results at most, 10 by default |
+| `limit` | how many results at a time, 10 by default |
+| `offset` | where to begin in the list, for numbered pages |
 
 ```jsx
 // On a page of people, search the people
@@ -540,9 +559,10 @@ always knows the count; an endpoint knows it only if it reports one. Whether a c
 property of how the site is deployed, not of its content — so render the count conditionally and the
 results unconditionally.
 
-⚠️ `total` is also `null` when a search of part of the site was answered by a search server that
-can't look in one part. Such a server answers from the whole site, and `useSearch` leaves out what
-wasn't asked for, so the list can be short, and the server's count is of something else.
+⚠️ `total` is also `null` where a search server counts more than the visitor is shown: it can't look
+in the one part of the site you asked for, or the site has several versions of its docs. `useSearch`
+leaves out what wasn't asked for, and another version's pages, so the server's count is of something
+else.
 
 Every result carries a guaranteed core — `id`, `type`, `route`, `href`, `title`, `pageTitle`,
 `excerpt`, `snippetHtml` — so a component may render those unconditionally. Everything else
@@ -551,8 +571,9 @@ for the same reason `total` is. `snippetHtml` contains `<mark>` elements: render
 `SafeHtml`, never as text. A result for a record has the title its page has
 ([which fields make it](../development/data-schemas.md#what-stands-for-an-entry-preview)), and its fields in `item`.
 
-For a count outside React, `createSearchClient(website).queryWithTotal(text, options)` returns
-`{ results, total }`; plain `query()` returns the results array.
+Outside React, `createSearchClient(website).queryWithTotal(text, options)` returns
+`{ results, total, next }`, with an `error` when the search failed. Pass `next` back as `offset` for
+the results after those. Plain `query()` returns the results array.
 
 ---
 

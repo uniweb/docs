@@ -251,7 +251,7 @@ export function Role({ value }) {
 
 ## Search
 
-With `search: true`, kit's [`useSearch`](../reference/kit-reference.md#usesearch) finds people, projects, groups and articles by any word of theirs, the best match first, in the page's language. Its `schema` option keeps to one type. It gives the best 20 at most and has no next page: it is for finding, and a list with `useRecords` is for going through everyone.
+With `search: true`, kit's [`useSearch`](../reference/kit-reference.md#usesearch) finds people, projects, groups and articles by any word of theirs, the best match first, in the page's language. Its `schema` option keeps to one type, and `more()` goes on past the first results, to the last.
 
 An entry is found where it has a page. On a site whose publications have none, no publication comes up in a search.
 
