@@ -38,7 +38,8 @@ pages/
 /articles/best-practices      # one article  (slug: "best-practices")
 ```
 
-The parametric page declares no query of its own here. It takes its parent's, and each
+`/articles` is a **query page**: it has no parameter, and its `page.yml` names a query. The
+parametric page below it declares no query of its own here. It takes its parent's, and each
 URL names one record of it.
 
 ---
@@ -574,6 +575,30 @@ with `{ members.person.entity: :slug }`.
 
 When the list is long, or visitors filter it, the section type asks for more of it with
 [`useRecords`](./kit-reference.md#userecords), as for any list.
+
+### A page for each topic
+
+The articles about one topic are found the same way, by a tag. Write each topic as a record, declare
+a query over the topics, and name it on the page, so that the page's URLs name topics:
+
+```text
+records/topic/
+├── design.md
+└── travel.md
+pages/topics/
+├── page.yml          # query: topics
+├── topics.md         # the topics, at /topics
+└── [slug]/           # the parametric page → /topics/design, /topics/travel
+    ├── 1-topic.md    # the topic's own words
+    └── 2-articles.md # fetch: { query: articles, where: { tags: :slug } }
+```
+
+`/topics/design` takes its title from the topic, and its second section holds the articles whose
+`tags` include `design`, each with its `$route`. A tag that no record names has no page.
+
+The `topics` query is what makes the URLs name topics. Without it, the page has the one query its
+sections name, `articles`, so its URLs would name articles, and `/topics/design` would be looked
+for among them.
 
 ---
 

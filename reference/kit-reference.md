@@ -2129,7 +2129,7 @@ With no `title`, a link to a social service, an email address or a phone number 
 
 #### A link back to a list
 
-A link opens its page at the top, as a new step in the visitor's history, even the page they just left. The runtime brings a page back where the visitor left it only when they go back or forward. So on a detail page, a link to its list should be a `back` link:
+A link opens its page at the top, as a new step in the visitor's history, even the page they just left. The runtime brings a page back where the visitor left it only when they go back or forward. So on a page that a list leads to, the link back to the list should be a `back` link:
 
 ```jsx
 <Link to="/store" back>All solutions</Link>

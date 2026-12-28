@@ -89,6 +89,9 @@ What a site's blueprint opens to visitors who aren't signed in: entries of one t
 **Query**
 A named question over the site's records, declared in `queries.yml` (or under `queries:` in `site.yml`): which records (`schema`, `scope`, `where`), in what order (`sort`), how many (`limit`) — or a public JSON endpoint (`url:`). The records it selects are its set. Pages and sections name queries; they never read a file or a URL. See [Queries](./queries.md).
 
+**Query page**
+A page with no parameter in its URL whose `page.yml` names a query, such as `/blog` with `query: articles`. Its sections receive the query's records, and so do the sections of its child pages: the parametric page below it takes one of them for each URL. See [Parametric Pages](./dynamic-routes.md#overview).
+
 **Record**
 One item of the site's repeating content — a blog post, a team member, a product — written as a file in `records/`, in the folder named for its data schema (`records/std/article/`). Putting a file there is what makes it a record, and records are what a query returns. A component receives records as a list under a `content.data` key, each carrying `$route`, the URL of the page that shows it. See [Records](./content-collections.md).
 

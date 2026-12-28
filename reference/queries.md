@@ -270,9 +270,10 @@ posts:
 ```
 
 **A variable with no value drops its clause.** On a page with no URL parameter, and on a URL with
-no directory, `scope: :dir` reads the whole folder — so one query serves a query page and its
-parametric page alike. Inside `where`, what drops is the condition holding the variable, and then
-whatever that leaves empty: an operator, an `and` or `or` with no condition left, a `not`. So an
+no directory, `scope: :dir` reads the whole folder — so one query serves a
+[query page](./dynamic-routes.md#overview) and its parametric page alike. Inside `where`, what drops
+is the condition holding the variable, and then whatever that leaves empty: an operator, an `and` or
+`or` with no condition left, a `not`. So an
 `or` keeps its other conditions, and `{ not: { author: :slug } }` with no value is no condition at
 all, never one that matches nothing. In a list, the variable drops alone: `{ section: { in: [:slug,
 news] } }` with no value asks for `news`, and a list left empty drops its condition. An empty value,

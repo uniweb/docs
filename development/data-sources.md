@@ -78,7 +78,7 @@ articles:
     query: |
       query Articles { articles { id slug title excerpt } }
   transform: data.articles
-  # /articles/[slug] names each article by its `slug` field — on the list page the clause drops
+  # /articles/[slug] names each article by its `slug` field — on /articles itself the clause drops
   where: { slug: :slug }
 
   # the record on /articles/[slug] — url and method are the query's; body and transform are its own
