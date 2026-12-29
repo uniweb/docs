@@ -120,7 +120,7 @@ id: installation
 title: Installation Guide
 ```
 
-Now `[Install](page:installation)` works regardless of where the page moves.
+Now `[Install](page:installation)` works regardless of where the page moves. On a site that people also edit in Uniweb App, the `id:` tells [`uniweb push`](cli-commands.md#uniweb-push) that a page you moved is the same one, however much of it you rewrote.
 
 IDs can be descriptive (like `installation`) or opaque (like `a7f3e2b1`); a descriptive one makes a meaningful `page:` link target.
 
