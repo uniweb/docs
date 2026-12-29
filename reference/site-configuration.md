@@ -1561,7 +1561,7 @@ A pull writes into a mounted folder wherever it can merge the change with your w
 
 A link one of its files writes as a file, `[the guide](./guide/start.md)`, which works on GitHub and in an editor, stays as written: a pull changes a link only where the app changed it.
 
-The mounted route itself, `/docs`, is named by its key in `paths:` and its local folder. Where an author renames it in the app, a pull renames both, `pages/docs` to `pages/help`; where an author removes it, a pull removes the entry and the local folder. Either way the mounted folder is left as it is.
+The mounted route itself, `/docs`, is named by its key in `paths:` and its local folder. Where an author renames it in the app, a pull renames both, `pages/docs` to `pages/help`; where an author removes it, a pull removes the entry and the local folder. Either way the mounted folder is left as it is. The order an author gives the site's pages, this route among them, comes back even where a pull can't write into the folder: it goes in the site's own `pages:` then.
 
 #### A mount that is its own repository
 
