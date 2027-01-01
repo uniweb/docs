@@ -1795,6 +1795,8 @@ The **first** publish of a site also creates it on the backend, in the workspace
 
 For a change that charges, Enter cancels and only you can confirm it. `--yes` doesn't answer it, and with `--yes` or no one at the terminal (`--non-interactive`, CI, or no TTY) nothing is asked: `publish` prints the message and the link and exits non-zero. A change that only lowers what the site pays asks *Continue and publish?* instead, and Enter continues; `--yes` answers it without asking, with or without a terminal.
 
+**When it can't go live yet.** `publish` shows any other refusal in the backend's own words: only an administrator of the site may settle what it pays for, say, or its own [Application Engine](../web-apps/the-application-engine.md) is still starting. Nothing goes live, and what you pushed stays on the backend as a draft. Once that is settled, run `uniweb publish` again. If the refused publish had already changed what the site pays for, it says so, since the next one won't ask for it again.
+
 ### Where it goes: the backend you are logged in to
 
 `uniweb publish` goes live on **the backend you are logged in to** — the one you last chose with [`uniweb login`](#uniweb-login), as `push` and `pull` do. To go live somewhere else, log in there (`uniweb login --server <url>`); a script can aim a single run with `UNIWEB_SERVER`. Not logged in, it asks you to log in first — to https://uniweb.app unless you pass `--server`.

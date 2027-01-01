@@ -243,7 +243,11 @@ names it.
 
 Once, when an engine is started for the site. That can be the site's own engine, the engine of a
 site copied from it when it is a template, or an engine started again after the site's was
-destroyed. After that, the site's owner changes these settings in the Solution Owner Console, and
+destroyed. So send the file before the engine is bought. A first `uniweb publish` does, since it
+sends the site before it asks for the payment; an engine bought in Uniweb App before that starts
+without the file.
+
+After that, the site's owner changes these settings in the Solution Owner Console, and
 those changes are what the engine holds. An edited file is still checked and carried with each
 push and pull, but it reaches no backend that is already running. Once the site's backend has
 started, `uniweb push` and `uniweb publish` say so when they send a changed file, and
