@@ -323,6 +323,23 @@ words the page can change.
 This is what lets one foundation serve a marketing site and a members' portal without a flag:
 the components that need a session are simply not rendered on the site that has none.
 
+### An engine that can't be reached
+
+A site that has an engine can still fail to reach it, while it's being updated, say, or after it was
+stopped. `isBackendEnabled()` answers whether the site has one, not whether it answers now, so it stays
+`true`. `useSession()` is the one that knows: the visitor is `anonymous`, and `error` says why.
+
+```jsx
+const { status, error, refresh } = useSession()
+if (error) return <CantBeReached onRetry={refresh} />   // error.kind === 'unavailable'
+if (status === 'anonymous') return <SignIn />
+```
+
+Ask it on the app's own page, before the sign-in form, which would fail the same way. Say that the app
+can't be reached right now, in words the page can change, and offer to try again. A read answers
+`absent` meanwhile, as it does for any visitor who isn't signed in. Your public sections need nothing:
+they draw what they draw for a visitor.
+
 ---
 
 ## See also
