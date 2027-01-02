@@ -246,7 +246,7 @@ seo:
 | `seo.ogTitle` | string | The home page's social title, and the default for a page with no title. A page's own `seo.ogTitle` wins, and elsewhere so does its title |
 | `seo.ogDescription` | string | Default social description; a page's description or `seo.ogDescription` wins |
 | `seo.twitterHandle` | string | The site's X (Twitter) account, written as `twitter:site` |
-| `seo.noindex` | boolean | Keep the entire site out of search engines (cascades to every page) |
+| `seo.noindex` | boolean | Keep the entire site out of search engines (cascades to every page). It then has no `sitemap.xml`, no `llms.txt` and no page markdown. Its own [search](../authoring/search.md) still works |
 | `seo.verification` | object | Verification tags, for a search engine's webmaster tools, an ad network, or any service that asks a site's owner to show they control it by a tag on the home page: each tag's name as the service gives it, with its code, or a list of codes when several accounts verify the same site. They are written into the home page's prerendered `<head>`, in each language and on every host, as `<meta name="…" content="…">`, and on no other page. A name the framework's own tags use, such as `description`, is left out |
 | `seo.publisher` | object | Who the site is for, stated in every page's structured data: `type`, a schema.org type such as `Organization` (the default), `LocalBusiness`, `Dentist` or `Person`; `name`, the site's name when left out; `logo`; `profiles`, the addresses of its accounts elsewhere; and `memberOf`, the organizations it belongs to, such as an association or a network whose site lists its members: each by its address, its name, or `{ name, url }` |
 
@@ -658,7 +658,8 @@ exclude `/internally-facing`. **Wildcards are not supported**: `/internal*` matc
 and silently excludes nothing.
 
 `seo.noindex` pages, `hidden` pages, `_`-prefixed drafts, parametric page templates and
-[knowledge pages](./page-configuration.md#agent-content-knowledge) are excluded already.
+[knowledge pages](./page-configuration.md#agent-content-knowledge) are excluded already. With
+`seo.noindex` in `site.yml`, every page is one of them, so the site has neither artifact.
 
 A page's markdown is what its author wrote. When the build prerenders it (`build.prerender: true`),
 the page's markdown also carries, after each section, the records that section shows, as JSON under
