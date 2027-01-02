@@ -661,7 +661,7 @@ A tagged data block follows the same rule when its section's component declares 
 data: { logos: { name: 'string', style: { type: 'string', enum: ['display-black', 'serif-italic'] } } }
 ```
 
-A key declared with no shape (`logos: {}`) leaves its blocks to a heuristic. It skips fields such as `href`, `icon` and `slug` and values such as URLs and colors, and offers every other string — a `style: display-black` included, which a translated file would turn into a look the component does not have. Declare the shape of any block a translator will see.
+A key declared with no shape (`logos: {}`) leaves its blocks to a heuristic. It skips fields such as `href`, `icon` and `slug` and values such as URLs and colors, and offers every other string — a `style: display-black` included, which a translated file would turn into a look the component does not have. Declare the shape of any block a translator will see. A site that names a foundation by its registered version (`foundation: '@acme/marketing@1.2.0'`) reads these declarations at a `uniweb push` or a `uniweb pull`. Until its first one the same heuristic reads every block, and `extract` says so: push, then extract again.
 
 **A section type's own words** (a search box's placeholder, "No results") are such a block: the type declares it with an inline field map whose `default:` values are the words in the foundation's language. Only what a section holds is translated, so a section that leaves the block out shows those defaults on every language's page, and the build says nothing. `uniweb i18n words` names those sections, and `extract` and `status` say how many there are; `uniweb i18n words --write` writes the type's words into each one as its block, so they are translated with the page.
 
