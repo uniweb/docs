@@ -868,11 +868,11 @@ The doctor command checks your workspace and reports errors (✗), warnings (⚠
 - Discovers all foundations, extensions, and sites
 
 **For each site:**
-- `site.yml` exists and references a valid foundation
-- Foundation dependency in `package.json` (correct `file:` path)
+- `site.yml` exists, and names a foundation there is: one in your workspace, a released version (`@acme/marketing@1.2.0`) or a URL
+- For a foundation in your workspace, its dependency in `package.json` (correct `file:` path)
 - The installed foundation is the one in your workspace, and resolves the `@uniweb/*` versions it declares — a `file:` dependency satisfied by a copy rather than a link leaves the dev server serving code your builds never see
-- Foundation is built (`dist/entry.js` exists)
-- Where the site lives: an address for its canonical URLs, `sitemap.xml` and social image, from its host or `seo.origin`
+- That foundation is built (`dist/entry.js` exists)
+- Where the site lives: an address for its canonical URLs, `sitemap.xml` and social image, from its host or `seo.origin`. A site you pushed to Uniweb, or cloned from it, has one: Uniweb hosting states it
 - What a link to it shows: the social image (`seo.image`, the site's or a page's) is in the project, in a format link previews draw, and close to 1200×630; each page has a description, under about 160 characters
 - The favicon `site.yml` names is in the project, and one in `public/` is named in `site.yml`
 - The touch icon `site.yml` names is in the project: a PNG, square, at least 180×180, with no transparent pixels; an `apple-touch-icon.png` in `public/` is named in `site.yml`, and a site with none is recommended one
