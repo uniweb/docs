@@ -32,7 +32,7 @@ flowchart LR
 ```
 
 - **The people write in the app,** not in your site. Each entry is public unless its owner makes it *Private*.
-- **An administrator of the institution lets your site show them,** in the app, under *Admin* and then *Institutional sites*. It is one setting for each site, and the only step that isn't yours.
+- **An administrator of the institution lets your site show them,** in the app, under *Admin* and then *Institutional sites*. It is one setting for each site, and the only step that isn't yours. Your next publish after it shows them.
 - **Your site asks for them with [queries](../reference/queries.md),** as any site asks for its records. Its host answers with what is public at that moment.
 
 What you build is what a visitor sees, and it is a Uniweb site like any other: a foundation with section types, pages composed in Markdown or in the app, a theme, languages. The accounts, the forms people fill in, who may see what, and the search are there already.

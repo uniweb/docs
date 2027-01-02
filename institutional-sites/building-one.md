@@ -269,7 +269,7 @@ uniweb dev --published
 
 The address and the organization are the institution's, and you sign in as its people do. The first publish releases your foundation under that organization, and writes the full name, `@example/hub`, in `main.js`.
 
-**Then an administrator turns the site on.** In the app, under *Admin* and then *Institutional sites*, they pick it as the institution's Research Hub or add it under *Other websites*. Until they do, the site asks and gets nothing: its lists are empty, and nothing says why.
+**Then an administrator turns the site on.** In the app, under *Admin* and then *Institutional sites*, they pick it as the institution's Research Hub or add it under *Other websites*. Then publish once more, and its lists fill. Until both are done, the site asks and gets nothing: its lists are empty, and nothing says why.
 
 **After that, only your own changes need a publish.** A profile somebody edits, or makes private, changes on the site by itself, within about five minutes on a page that was just visited.
 
